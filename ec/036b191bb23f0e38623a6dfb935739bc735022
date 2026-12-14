@@ -1,0 +1,35 @@
+tools/audit-v0.1.mjs
+  s_b9ff2d874031ee::t_ae2096b7198760 1-36
+AGENTS.md
+  s_b9ff2d874031ee::t_a9b365392fce8b 10-16
+docs/audits/v0.1/README.md
+  s_b9ff2d874031ee::t_9f55854b582411 1-37
+docs/audits/v0.1/sources.json
+  s_b9ff2d874031ee::t_ae2096b7198760 1-172
+README.md
+  s_b9ff2d874031ee::t_a9b365392fce8b 5
+docs/audits/v0.1/PROCESS.md
+  s_b9ff2d874031ee::t_a9b365392fce8b 1-42
+CHANGELOG.md
+  s_b9ff2d874031ee::t_a9b365392fce8b 3-7
+STATUS.md
+  s_b9ff2d874031ee::t_a9b365392fce8b 3,8,14
+TASKS.md
+  s_b9ff2d874031ee::t_a9b365392fce8b 3,10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "ec036b191bb23f0e38623a6dfb935739bc735022",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
