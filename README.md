@@ -2,11 +2,13 @@
 
 [对话与改动记录](docs/history/README.md) · [GitHub 推送规则](docs/PUSH.md) · 接手时先核对最后一轮，交付前追加本轮记录。
 
-**让 iPhone SE2 原生运行 Linux。插入底座，外屏显示工作桌面，手机横屏变成键盘和触摸板。**
+**当前版本 v0.2.1** · [新 Agent 从这里开始](HANDOFF.md) · [研发计划 v0.5](iPhoneDock.md)
 
-**当前版本 v0.2.0** · **[新 Agent 从这里开始](HANDOFF.md)** · [D79 独立冷启动调研](research/BOOT-D79.md) · P0 独立启动受阻。[D79 设备树构建记录](docs/results/T03-D79.md)已发布，完整内核待构建。
+[J210 验证计划](docs/J210.md) · 机主已有 iPad mini 5 Wi-Fi 64 GB，报告 iPadOS 26。预期 iPad11,1，待只读核实。M1 先从 Mac 经 USB 网络 SSH 登录原生 Linux 并重连，M2 再在内屏展示可操作的本机 GNU/Linux 桌面。两项均待测，软件渲染可用于 M2。独立启动与 GPU 加速单独验收。
 
-**[v0.1 源码审计已完成](docs/audits/v0.1/README.md)** · [审计过程](docs/audits/v0.1/PROCESS.md)。这里提供研发计划、上游研究与测试基线，尚无可刷写镜像或已验证的 D79 驱动。主计划的 v0.4 是文档修订号。
+## SE2 对照设备与远期底座构想
+
+**[v0.1 源码审计已完成](docs/audits/v0.1/README.md)** · [审计过程](docs/audits/v0.1/PROCESS.md)。这里提供研发计划、上游研究与测试基线，尚无可刷写镜像或已验证的 D79 驱动。[D79 设备树构建记录](docs/results/T03-D79.md)仅适用于 SE2。
 
 ```text
                      1080p 外接显示器
@@ -32,7 +34,7 @@
 | 首轮开发和实机操作 | [任务清单](TASKS.md) · [实机记录模板](docs/TEST-REPORT.md) |
 | AI 交接、测试和代码边界 | [协作规则](AGENTS.md) · [变更记录](CHANGELOG.md) |
 
-## 第一版如何判断成功
+## SE2 原方案的日用验收目标
 
 1. SE2 不接主机、无需引导板，连续五次完整关机后自主进入原生 Linux 桌面，Lightning 留给扩展坞。
 2. 真实应用由 A13 GPU 渲染，能在独立外屏工作，手机触控可完成输入和窗口操作。

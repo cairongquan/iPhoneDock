@@ -1,4 +1,25 @@
 {
+  "primaryTarget": "J210",
+  "comparisonTarget": "D79",
+  "j210": {
+    "reported": {
+      "model": "iPad mini 5 Wi-Fi",
+      "storageGB": 64,
+      "ipadOSMajor": 26
+    },
+    "expected": {
+      "modelNumber": "A2133",
+      "productType": "iPad11,1",
+      "board": "J210",
+      "soc": "A12 T8020",
+      "dtb": "t8020-j210.dtb"
+    },
+    "verified": false,
+    "measurements": {
+      "osVersion": null,
+      "osBuild": null
+    }
+  },
   "expected": {
     "model": "iPhone SE (2020)",
     "productType": "iPhone12,8",
