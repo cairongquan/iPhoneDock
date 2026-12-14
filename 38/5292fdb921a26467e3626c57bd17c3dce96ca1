@@ -1,0 +1,62 @@
+tools/arm64-lab/pack.sh
+  s_b9ff2d874031ee::t_0e5d772276f7ab 1-23,26-28
+  s_b9ff2d874031ee::t_249f3b2e6abb2f 24-25
+STATUS.md
+  s_b9ff2d874031ee::t_bf0ef7d6252add 3,28
+  s_b9ff2d874031ee::t_7ab3c93d8a25a7 5
+  s_b9ff2d874031ee::t_dbd4721235d60b 4
+docs/history/README.md
+  s_b9ff2d874031ee::t_f9a35fcceb9062 46
+  s_b9ff2d874031ee::t_7ab3c93d8a25a7 48
+  s_b9ff2d874031ee::t_8330fa3584e895 47
+HANDOFF.md
+  s_b9ff2d874031ee::t_7ab3c93d8a25a7 9
+  s_b9ff2d874031ee::t_bf0ef7d6252add 7,67
+  s_b9ff2d874031ee::t_bad1f797bd71fa 8
+tools/arm64-lab/launch.m
+  s_b9ff2d874031ee::t_e44a680392d67a 1-63
+ROADMAP.md
+  s_b9ff2d874031ee::t_bf0ef7d6252add 3
+tools/arm64-lab/guest.sh
+  s_b9ff2d874031ee::t_9b855b31473df9 49-73
+  s_b9ff2d874031ee::t_8f55b90935e12f 1-48,74
+TASKS.md
+  s_b9ff2d874031ee::t_7ab3c93d8a25a7 20-21
+  s_b9ff2d874031ee::t_bf0ef7d6252add 19
+tools/arm64-lab/status.py
+  s_b9ff2d874031ee::t_1f28890b8ba8a1 1-74
+README.md
+  s_b9ff2d874031ee::t_bf0ef7d6252add 7
+docs/results/T03-J210-LAB.md
+  s_b9ff2d874031ee::t_5c6ef9c227904d 1-56
+  s_b9ff2d874031ee::t_7ab3c93d8a25a7 57-64
+CHANGELOG.md
+  s_b9ff2d874031ee::t_7ab3c93d8a25a7 5
+tools/arm64-lab/init
+  s_b9ff2d874031ee::t_0e5d772276f7ab 1-18,20-36
+  s_b9ff2d874031ee::t_edc83726deb2e3 19
+tools/arm64-lab/build.sh
+  s_b9ff2d874031ee::t_518f881752af96 50-58
+  s_b9ff2d874031ee::t_7ab3c93d8a25a7 66
+  s_b9ff2d874031ee::t_95ae81f385e2a0 1-49,59-65,67
+tools/arm64-lab/sources.py
+  s_b9ff2d874031ee::t_7bbf49e14f3efa 1-49
+tools/arm64-lab/run.py
+  s_b9ff2d874031ee::t_7a0e60d1426bdb 1-64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "385292fdb921a26467e3626c57bd17c3dce96ca1",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
