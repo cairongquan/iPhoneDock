@@ -1,0 +1,172 @@
+{
+  "repos": {
+    "o": {
+      "url": "https://github.com/OrchardLinux/orchard",
+      "commit": "9e8d497534457ae0acea42be37a12c58dbd9f2df"
+    },
+    "c": {
+      "url": "https://github.com/rzxvx/Project-Cascadia",
+      "commit": "c277add24f9b5e5606a116595e59d653fa18f8a0"
+    },
+    "h": {
+      "url": "https://github.com/yhavry/Hoolock-Docs-A13",
+      "commit": "96a110bc680f085f5744bb97679abbf41e2f0df5"
+    },
+    "k": {
+      "url": "https://github.com/OrchardLinux/linux",
+      "commit": "6f022a996b9d5a4696cd5aa183085788641af508"
+    }
+  },
+  "files": [
+    {
+      "repo": "o",
+      "path": "LICENSE",
+      "sha256": "b37f4d83367253e90e34396b5ebd981c8d4c88754e1ea6e54aa83d7cc4d85a34"
+    },
+    {
+      "repo": "o",
+      "path": "devices/d79/device.toml",
+      "sha256": "aae91ae6aa99231c34dbad48afcc13f1d2980533071113e090644e0a83a27d30"
+    },
+    {
+      "repo": "o",
+      "path": "devices/n104/device.toml",
+      "sha256": "0bc117897ed3b23018edb70bc16336cb7f6720061554ce909c99ea72342a7b8f"
+    },
+    {
+      "repo": "o",
+      "path": "devices/d79/firmware.json",
+      "sha256": "cd9e3f16826fe3de2119d8f3f3c8197add4005687975a7c76e5513a7c1069f24"
+    },
+    {
+      "repo": "o",
+      "path": "chips/t8030.toml",
+      "sha256": "b87f9918ec33f1ec565c4a19a58382ca2008b0d1d7f47a48c450c743b91e6d37"
+    },
+    {
+      "repo": "o",
+      "path": "platforms/apple-16k.toml",
+      "sha256": "4419272bd4607268037b026f84eac5b6bf452cd6291296d3f0a235dc62dd92af"
+    },
+    {
+      "repo": "o",
+      "path": "kernel/series.py",
+      "sha256": "1f902d8a21d5e2d2bd166fdf7254688e637bea13506348753935a2799337dbc4"
+    },
+    {
+      "repo": "o",
+      "path": "kernel/upstream.lock",
+      "sha256": "c222c6498030800e348dfd0f2c4b17ba1f1171463a125389cae4473c2429a96a"
+    },
+    {
+      "repo": "o",
+      "path": "kernel/build",
+      "sha256": "c9d6f8fc7158758520cce5f6d1a414969ff0222aa6e0d3ca6a041ee5e3afa46a"
+    },
+    {
+      "repo": "o",
+      "path": "producers/platform_layer.py",
+      "sha256": "d52fd99df7f8d7b31da39459a3eea3f6eb546a82a25d49666f40c8d4605d7287"
+    },
+    {
+      "repo": "o",
+      "path": "producers/assemble.py",
+      "sha256": "e0d446ceeac42e7e2fae75bdf8a8d8bb90d6506e8fb40ff040b8c7876b50cef1"
+    },
+    {
+      "repo": "o",
+      "path": "docs/bring-up/a13.md",
+      "sha256": "c948edb3c1f70029a084aab9f35dac971b5451387ed9e32e0939948f80a304e1"
+    },
+    {
+      "repo": "c",
+      "path": "LICENSE",
+      "sha256": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4"
+    },
+    {
+      "repo": "c",
+      "path": "devices/a13/README.md",
+      "sha256": "b32d57177d21409f0ff12cb15545cdded755de72081c64170e58385918166a5d"
+    },
+    {
+      "repo": "c",
+      "path": "devices/a13/docs/research/gpu.md",
+      "sha256": "1974fd1f3945b9ca6c121f0b2f076e818e8c58371e69956f940186d93e78dd44"
+    },
+    {
+      "repo": "c",
+      "path": "devices/a13/tools/gpu/g5compute.py",
+      "sha256": "929c610f40343d851f6b49958f9f2037e0616f10bf75b33f06e590352a54aea6"
+    },
+    {
+      "repo": "c",
+      "path": "devices/a13/dts/t8030-n104-firstboot.dts",
+      "sha256": "178b33358b4cb7bbe8a63cb5c1305a72bbb6884a041379fdd62cadae30230b08"
+    },
+    {
+      "repo": "h",
+      "path": "LICENSE",
+      "sha256": "bbc88a5c95b2cf1bf1842b237f275cb47ca35d099a052689403f927b0d9da8ce"
+    },
+    {
+      "repo": "h",
+      "path": "features/A13.md",
+      "sha256": "e12ed2d78c8c7488b8f980fd73280a9806f3bc9fa9b748e46de38b49a4757b8f"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/Makefile",
+      "sha256": "baa71ca2f198cef15d5009fd448d6901d3091996a05ec09850b2cb784aa30697"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/input/touchscreen/apple_hidspi_ts.c",
+      "sha256": "ce5f25b03dbc5cefa0ab460ab437bd2d92d9c95524687e706d7101b413a65816"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/input/touchscreen/apple_z2.c",
+      "sha256": "40e0fffce9f7303ecb889801e55dfd1dc1981a98994cec9c42f104e1c93567e4"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/configs/orchard_apple16k_defconfig",
+      "sha256": "cfa8a8d808f0d35c4175d894a48c4f50419a4054c70d4ce65c6dcb1ad0e7c92e"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8030-common.dtsi",
+      "sha256": "2482fe9b1e296380470591070559e83d7506669a9aa16cf455aff809fe6fc9bf"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8030-d79.dts",
+      "sha256": "8225a9488295bdccb3762ede1608ceeb4d3ba1e758c744d46331fb26c8576e30"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8030-iphone.dtsi",
+      "sha256": "d40839b618d24d588410eb0b601bee8d2890f2a3b626d84c1703df2c82fcaf59"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8030-iphone11.dtsi",
+      "sha256": "4803a814b098345a1d27f65363916584dadec68f6a63ce2ac5f3f8f5b652af0b"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8030-n104.dts",
+      "sha256": "a8df4d60b8481828348a5d8ee99f19bded92fac92b4c2873500c1a0c7a7bc7ed"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8030-pmgr.dtsi",
+      "sha256": "5c83599c67432259119db00c4abf8fea4d6cda8888b49d4bd7026d4615a60cae"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8030.dtsi",
+      "sha256": "4353febb3b9a7c334ab94fe0760304ee52f89fe10f4706defd532a02327da5c6"
+    }
+  ]
+}
