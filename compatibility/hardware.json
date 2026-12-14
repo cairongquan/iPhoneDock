@@ -14,10 +14,13 @@
       "soc": "A12 T8020",
       "dtb": "t8020-j210.dtb"
     },
-    "verified": false,
+    "verified": true,
     "measurements": {
-      "osVersion": null,
-      "osBuild": null
+      "productType": "iPad11,1",
+      "hardwareModel": "J210AP",
+      "osVersion": "26.0.1",
+      "osBuild": "23A355",
+      "storageGB": 64
     }
   },
   "expected": {
