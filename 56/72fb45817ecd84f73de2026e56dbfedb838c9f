@@ -1,0 +1,47 @@
+ROADMAP.md
+  s_b9ff2d874031ee::t_b5c909eddb6125 3-5
+docs/audits/v0.3.0/sources.json
+  s_b9ff2d874031ee::t_fd1589b813ccc8 1-199
+tools/test-j210.mjs
+  s_b9ff2d874031ee::t_2a25098b553c08 1-38
+docs/audits/v0.3.0/README.md
+  s_b9ff2d874031ee::t_f8a2c8041bcfa2 1-36
+CHANGELOG.md
+  s_b9ff2d874031ee::t_b5c909eddb6125 3-7
+docs/J210.md
+  s_b9ff2d874031ee::t_b5c909eddb6125 7-8,30
+STATUS.md
+  s_b9ff2d874031ee::t_b5c909eddb6125 1-3,26
+tools/check.mjs
+  s_b9ff2d874031ee::t_2a25098b553c08 54-66
+HANDOFF.md
+  s_b9ff2d874031ee::t_b5c909eddb6125 5-7,65
+TASKS.md
+  s_b9ff2d874031ee::t_b5c909eddb6125 3,15,18-19
+README.md
+  s_b9ff2d874031ee::t_b5c909eddb6125 5-7
+docs/history/README.md
+  s_b9ff2d874031ee::t_b5c909eddb6125 44
+docs/audits/v0.3.0/PROCESS.md
+  s_b9ff2d874031ee::t_f8a2c8041bcfa2 1-42
+tools/restore-audit-v0.1.mjs
+  s_b9ff2d874031ee::t_fd1589b813ccc8 8-10,14-15,56
+tools/j210.mjs
+  s_b9ff2d874031ee::t_fd1589b813ccc8 1-96
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "5672fb45817ecd84f73de2026e56dbfedb838c9f",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
