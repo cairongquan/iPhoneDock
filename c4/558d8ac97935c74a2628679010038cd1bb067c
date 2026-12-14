@@ -1,0 +1,52 @@
+ROADMAP.md
+  s_b9ff2d874031ee::t_ae0c3a4866a5a7 3
+CHANGELOG.md
+  s_b9ff2d874031ee::t_ae0c3a4866a5a7 3-7
+docs/results/T03-D79.md
+  s_b9ff2d874031ee::t_e3e4a387fec8fa 1-58
+tools/build-d79.mjs
+  s_b9ff2d874031ee::t_530d175693737e 13,15-16,52
+  s_b9ff2d874031ee::t_09f865fc492618 5,75-89
+  s_b9ff2d874031ee::t_da4ea10172b7ef 1-4,6-12,14,17-51,53-74,90
+STATUS.md
+  s_b9ff2d874031ee::t_ae0c3a4866a5a7 1,9,12,18
+tools/prepare-dtc.sh
+  s_b9ff2d874031ee::t_cb134f7df7a9a3 1-28
+README.md
+  s_b9ff2d874031ee::t_ae0c3a4866a5a7 7,24
+docs/history/README.md
+  s_b9ff2d874031ee::t_e79fc23f38178f 39
+  s_b9ff2d874031ee::t_ae0c3a4866a5a7 40
+tools/test-d79.mjs
+  s_b9ff2d874031ee::t_530d175693737e 32
+  s_b9ff2d874031ee::t_09f865fc492618 1-31,33-44
+docs/results/d79-build-inputs.json
+  s_b9ff2d874031ee::t_530d175693737e 1-80
+tools/check.mjs
+  s_b9ff2d874031ee::t_e3e4a387fec8fa 43-53
+tools/restore-audit-v0.1.mjs
+  s_b9ff2d874031ee::t_e3e4a387fec8fa 12,15-17
+  s_b9ff2d874031ee::t_cb134f7df7a9a3 8-9,14,18
+HANDOFF.md
+  s_b9ff2d874031ee::t_ae0c3a4866a5a7 5,9,49,54,59
+tools/check-d79-modules.mjs
+  s_b9ff2d874031ee::t_530d175693737e 1-35
+TASKS.md
+  s_b9ff2d874031ee::t_ae0c3a4866a5a7 3,6,17,19-20,25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "c4558d8ac97935c74a2628679010038cd1bb067c",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
