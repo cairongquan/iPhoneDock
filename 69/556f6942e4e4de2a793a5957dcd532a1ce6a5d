@@ -1,0 +1,46 @@
+research/BOOT-D79.md
+  s_b9ff2d874031ee::t_4d0936997e5177 1-58
+compatibility/drivers.json
+  s_b9ff2d874031ee::t_44507acb1994fd 6
+TASKS.md
+  s_b9ff2d874031ee::t_44507acb1994fd 6,17,24
+ROADMAP.md
+  s_b9ff2d874031ee::t_44507acb1994fd 3,11
+CHANGELOG.md
+  s_b9ff2d874031ee::t_44507acb1994fd 3-7
+iPhoneDock.md
+  s_b9ff2d874031ee::t_44507acb1994fd 3,14,134,299,320,322
+docs/history/README.md
+  s_b9ff2d874031ee::t_0d63dfcc60e39b 29
+  s_b9ff2d874031ee::t_9bda1c34465bfd 32
+  s_b9ff2d874031ee::t_8fbe1a3e5ef232 30
+  s_b9ff2d874031ee::t_22c1051260fe96 33
+  s_b9ff2d874031ee::t_44507acb1994fd 34
+  s_b9ff2d874031ee::t_57db5c6b41b49a 28
+  s_b9ff2d874031ee::t_efd82511ce0d53 31
+  s_b9ff2d874031ee::t_8f5d372ca658d0 27
+HANDOFF.md
+  s_b9ff2d874031ee::t_44507acb1994fd 5,7,57
+STATUS.md
+  s_b9ff2d874031ee::t_44507acb1994fd 1,8,17
+README.md
+  s_b9ff2d874031ee::t_44507acb1994fd 7,9,35
+research/UPSTREAM.md
+  s_b9ff2d874031ee::t_44507acb1994fd 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "69556f6942e4e4de2a793a5957dcd532a1ce6a5d",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
