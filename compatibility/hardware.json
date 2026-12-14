@@ -22,8 +22,9 @@
       "osVersion": "26.0.1",
       "osBuild": "23A355",
       "storageGB": 64,
-      "jailbreakTool": null,
-      "jailbreakVerified": false
+      "jailbreakTool": "Dopamine 3.0.13",
+      "jailbreakVerified": true,
+      "jailbreakSSH": "iPadOS OpenSSH 9.7p1, mobile login"
     }
   },
   "expected": {
