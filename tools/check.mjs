@@ -26,4 +26,17 @@ assert.equal(data('compatibility/hardware.json').expected.board,'D79')
 const repos=data('research/upstream.json').repositories
 assert.equal(new Set(repos.map(r=>r.url)).size,3)
 for (const repo of repos) assert.match(repo.commit,/^[0-9a-f]{40}$/)
-console.log('OK · Markdown 本地链接、30 项验收标准、D79 型号和上游提交格式')
+const version = read('CHANGELOG.md').match(/^## (v\d+\.\d+(?:\.\d+)?) ·/m)?.[1]
+assert(version, 'Missing project version')
+for (const path of ['README.md','HANDOFF.md','STATUS.md','ROADMAP.md']) {
+  assert(read(path).includes(version), path + ' missing ' + version)
+}
+const audit = data('docs/audits/v0.1/sources.json')
+assert.equal(audit.files.length,30)
+assert.equal(new Set(audit.files.map(f=>f.repo+'/'+f.path)).size,30)
+for (const {repo,path,sha256} of audit.files) {
+  assert.match(audit.repos[repo].commit,/^[0-9a-f]{40}$/)
+  assert.match(sha256,/^[0-9a-f]{64}$/)
+  assert(path && !path.startsWith('/') && !path.split('/').includes('..'))
+}
+console.log('OK ·',version,'交接文档、本地链接、30 项验收标准和 30 份审计文件元数据')
