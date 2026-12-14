@@ -21,3 +21,6 @@ __pycache__/
 *.sqlite*
 *.db*
 *.bak
+
+# Local conversation history
+.journal/

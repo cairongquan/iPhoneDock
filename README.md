@@ -1,8 +1,10 @@
 # iPhoneDock
 
+[对话与改动记录](docs/history/README.md) · 接手时先核对最后一轮，交付前追加本轮记录。
+
 **让 iPhone SE2 原生运行 Linux。插入底座，外屏显示工作桌面，手机横屏变成键盘和触摸板。**
 
-**当前版本 v0.1.1** · **[新 Agent 从这里开始](HANDOFF.md)** · 下一项 T03 为 D79 离线构建验证。
+**当前版本 v0.1.2** · **[新 Agent 从这里开始](HANDOFF.md)** · 下一项 T03 为 D79 离线构建验证。
 
 **[v0.1 源码审计已完成](docs/audits/v0.1/README.md)** · [审计过程](docs/audits/v0.1/PROCESS.md)。这里提供研发计划、上游研究与测试基线，尚无可刷写镜像或已验证的 D79 驱动。主计划的 v0.3 是文档修订号。
 
