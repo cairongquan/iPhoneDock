@@ -5,7 +5,8 @@
     "reported": {
       "model": "iPad mini 5 Wi-Fi",
       "storageGB": 64,
-      "ipadOSMajor": 26
+      "ipadOSMajor": 26,
+      "jailbroken": true
     },
     "expected": {
       "modelNumber": "A2133",
@@ -20,7 +21,9 @@
       "hardwareModel": "J210AP",
       "osVersion": "26.0.1",
       "osBuild": "23A355",
-      "storageGB": 64
+      "storageGB": 64,
+      "jailbreakTool": null,
+      "jailbreakVerified": false
     }
   },
   "expected": {
