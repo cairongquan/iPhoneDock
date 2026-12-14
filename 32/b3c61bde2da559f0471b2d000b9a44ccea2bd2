@@ -1,0 +1,42 @@
+tools/restore-audit-v0.1.mjs
+  s_b9ff2d874031ee::t_bb60667a3d48c9 1-17,19-20,25,30,32-76
+  s_b9ff2d874031ee::t_fed4b73a695bb6 18,21-24,26-29,31
+AGENTS.md
+  s_b9ff2d874031ee::t_8d121467bdcb43 3,11-13
+  s_b9ff2d874031ee::t_ded1ba7b55a217 14
+STATUS.md
+  s_b9ff2d874031ee::t_8d121467bdcb43 1,9-11,16
+iPhoneDock.md
+  s_b9ff2d874031ee::t_8d121467bdcb43 3,33,314-315,317
+README.md
+  s_b9ff2d874031ee::t_8d121467bdcb43 5-6,37
+ROADMAP.md
+  s_b9ff2d874031ee::t_8d121467bdcb43 3-4
+TASKS.md
+  s_b9ff2d874031ee::t_8d121467bdcb43 6,13
+tools/check.mjs
+  s_b9ff2d874031ee::t_245bf778f12bcc 29-42
+HANDOFF.md
+  s_b9ff2d874031ee::t_8d121467bdcb43 1-23,25-55
+  s_b9ff2d874031ee::t_245bf778f12bcc 24
+CHANGELOG.md
+  s_b9ff2d874031ee::t_8d121467bdcb43 3-8
+research/UPSTREAM.md
+  s_b9ff2d874031ee::t_8d121467bdcb43 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "32b3c61bde2da559f0471b2d000b9a44ccea2bd2",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
