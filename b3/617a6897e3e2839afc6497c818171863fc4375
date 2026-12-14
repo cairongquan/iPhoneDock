@@ -1,0 +1,46 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-7
+iPhoneDock.md
+  s_b9ff2d874031ee::t_f47b09b695c1cf 3-167
+  s_b9ff2d874031ee::t_645577c931d82a 1-2,168-321
+.gitignore
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-23
+docs/TEST-REPORT.md
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-15
+TASKS.md
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-21
+README.md
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-37
+compatibility/hardware.json
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-21
+ROADMAP.md
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-20
+AGENTS.md
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-9
+STATUS.md
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-14
+tools/check.mjs
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-29
+compatibility/drivers.json
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-242
+research/upstream.json
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-17
+research/UPSTREAM.md
+  s_b9ff2d874031ee::t_f47b09b695c1cf 1-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "b3617a6897e3e2839afc6497c818171863fc4375",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
