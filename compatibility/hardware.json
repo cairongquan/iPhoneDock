@@ -1,0 +1,21 @@
+{
+  "expected": {
+    "model": "iPhone SE (2020)",
+    "productType": "iPhone12,8",
+    "board": "D79",
+    "soc": "A13 T8030",
+    "ramGB": 3
+  },
+  "reported": {
+    "iosMajor": 18,
+    "jailbroken": true,
+    "possibleStorageGB": 128
+  },
+  "verified": false,
+  "measurements": {
+    "iosBuild": null,
+    "jailbreakTool": null,
+    "storageGB": null,
+    "dock": null
+  }
+}

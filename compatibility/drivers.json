@@ -1,0 +1,242 @@
+[
+  {
+    "id": "01",
+    "priority": "P0",
+    "module": "原生内核",
+    "acceptance": "D79 实机启动日志、内核版本及可交互 Shell",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "02",
+    "priority": "P0",
+    "module": "六核 CPU",
+    "acceptance": "六核上线，负载测试无异常",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "03",
+    "priority": "P0",
+    "module": "动态调频",
+    "acceptance": "空闲、负载和降温时频率变化可观测",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "04",
+    "priority": "P0",
+    "module": "内存与 ZRAM",
+    "acceptance": "容量合理，压力测试和内存不足恢复可复现",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "05",
+    "priority": "P0",
+    "module": "内置存储",
+    "acceptance": "先只读验证，经确认后只在测试区写入、校验并重启复查",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "06",
+    "priority": "P0",
+    "module": "AGX GPU",
+    "acceptance": "Mesa 硬件渲染器、GPU 任务执行证据及渲染正确性复测",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "07",
+    "priority": "P0",
+    "module": "内屏显示",
+    "acceptance": "DRM/KMS 模式设置、刷新、熄屏恢复",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "08",
+    "priority": "P0",
+    "module": "电池监测",
+    "acceptance": "电量、电压、温度与参考读数一致",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "09",
+    "priority": "P0",
+    "module": "持续供电",
+    "acceptance": "键鼠与外屏工作时插电 8 小时无持续掉电",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "10",
+    "priority": "P0",
+    "module": "温控",
+    "acceptance": "负载下监测温度、降频和恢复，保护机制有效",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "11",
+    "priority": "P0",
+    "module": "Wi-Fi",
+    "acceptance": "文件传输校验、断线重连、休眠恢复",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "12",
+    "priority": "P0",
+    "module": "USB Host",
+    "acceptance": "手机作为主机完成设备枚举与反复插拔",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "13",
+    "priority": "P0",
+    "module": "外接显示器",
+    "acceptance": "1080p 桌面、热插拔及输入共存，注明实际路径",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "14",
+    "priority": "P1",
+    "module": "蓝牙",
+    "acceptance": "键鼠配对、并用、重连",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "15",
+    "priority": "P1",
+    "module": "USB HID",
+    "acceptance": "键盘组合键、鼠标滚轮及拖动正常",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "16",
+    "priority": "P1",
+    "module": "USB Hub",
+    "acceptance": "键鼠和存储并用、断电恢复",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "17",
+    "priority": "P1",
+    "module": "USB 网卡",
+    "acceptance": "DHCP、持续传输、拔插恢复",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "18",
+    "priority": "P1",
+    "module": "USB 存储",
+    "acceptance": "测试盘读写、文件校验与安全卸载",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "19",
+    "priority": "P1",
+    "module": "内置扬声器",
+    "acceptance": "保护和音量控制可验证后低音量播放",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "20",
+    "priority": "P1",
+    "module": "外接音频",
+    "acceptance": "USB 或蓝牙音频切换与重连",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "21",
+    "priority": "P1",
+    "module": "硬件视频解码",
+    "acceptance": "H.264、HEVC 分别核对硬件路径、掉帧和 CPU 负载",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "22",
+    "priority": "P1",
+    "module": "硬件视频编码",
+    "acceptance": "录制或共享桌面，记录硬件路径、延迟和资源占用",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "23",
+    "priority": "P1",
+    "module": "休眠唤醒",
+    "acceptance": "多次恢复网络、显示、输入和存储",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "24",
+    "priority": "P0",
+    "module": "触摸屏",
+    "acceptance": "边缘定位、手势和多点触控",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "25",
+    "priority": "P2",
+    "module": "背光",
+    "acceptance": "亮度调节与熄屏恢复",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "26",
+    "priority": "P2",
+    "module": "实体按键",
+    "acceptance": "电源、音量、Home 普通输入",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "27",
+    "priority": "P2",
+    "module": "麦克风",
+    "acceptance": "录音、回放与会议输入",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "28",
+    "priority": "P2",
+    "module": "前摄",
+    "acceptance": "连续预览、视频采集及会议应用识别",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "29",
+    "priority": "P2",
+    "module": "后摄",
+    "acceptance": "成像、拍照与视频采集，分别验证传感器及 ISP",
+    "status": "待研究",
+    "evidence": []
+  },
+  {
+    "id": "30",
+    "priority": "P2",
+    "module": "方向传感器",
+    "acceptance": "旋转与方向锁定，插入底座后外屏方向稳定",
+    "status": "待研究",
+    "evidence": []
+  }
+]
