@@ -3,7 +3,7 @@
     "id": "01",
     "priority": "P0",
     "module": "原生内核",
-    "acceptance": "D79 实机启动日志、内核版本及可交互 Shell",
+    "acceptance": "D79 关机后无需主机或引导板自主进入原生 Linux，保留内核日志、版本及本地 Shell 证据",
     "status": "待研究",
     "evidence": []
   },
