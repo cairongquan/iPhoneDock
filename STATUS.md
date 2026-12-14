@@ -1,6 +1,8 @@
 # 当前状态 · v0.3.0 · 2026-12-14
 
-[v0.3.0 J210 审计](docs/audits/v0.3.0/README.md) · [构建过程](docs/audits/v0.3.0/PROCESS.md) · 独立 DTB 已复现，完整内核与恢复环境待构建。[T02 真机核对](docs/results/T02-J210.md)已通过，原生启动和 SSH 尚未实测。
+[v0.3.0 J210 审计](docs/audits/v0.3.0/README.md) · [构建过程](docs/audits/v0.3.0/PROCESS.md) · [ARM64 构建实验](docs/results/T03-J210-LAB.md)已复现 DTB 和隔离 VM 内的 SSH 回环。[T02 真机核对](docs/results/T02-J210.md)已通过，原生启动和 SSH 尚未实测。
+
+完整源码、最终配置和 Kbuild DTB 已核对。先用 `/usr/bin/python3 tools/arm64-lab/status.py` 检查内核与模块，再查看 build/v031/kernel.log 与实际进程。避免重复启动。
 
 [J210 验证计划](docs/J210.md) · 实机 iPad mini 5 Wi-Fi 64 GB，iPad11,1 / J210AP，iPadOS 26.0.1（23A355）。M1 先从 Mac 经 USB 网络 SSH 登录原生 Linux 并重连，M2 再在内屏展示可操作的本机 GNU/Linux 桌面。两项均待测，软件渲染可用于 M2。独立启动与 GPU 加速单独验收。
 
@@ -23,6 +25,6 @@
 
 ## 当前下一步
 
-按 [交接指南](HANDOFF.md) 取得固定内核完整源码，核对 Linux 构建环境和恢复条件，暂缓交互、底座和打印。无需连接设备即可开始。当前未安排自动化或后台研发。
+按 [交接指南](HANDOFF.md) 检查内核产物和 23A355 恢复条件，暂缓交互、底座和打印。无需连接设备即可开始。当前未安排自动化或后台研发。
 
 [对话与改动记录](docs/history/README.md) 已回填。项目钩子须在受信任的客户端中启用，未确认前手动记录。

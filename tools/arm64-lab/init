@@ -1,0 +1,36 @@
+#!/bin/sh
+# Test only in the isolated lab VM. No disks, external NICs or persistent keys.
+set -eu
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin HOME=/root
+/bin/busybox --install -s
+trap 'echo LAB_STOP; poweroff -f' EXIT
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+[ "$(cat /proc/cmdline)" = "console=hvc0 quiet iphonedock_lab=1" ]
+[ "$(ls /sys/class/net)" = lo ]
+ip link set lo up
+umask 077
+mkdir -p /root/.ssh
+ssh-keygen -q -t ed25519 -N '' -f /run/client
+cp /run/client.pub /root/.ssh/authorized_keys
+dropbearkey -t ed25519 -f /run/host >/dev/null
+dropbearkey -y -f /run/host | awk '/^ssh-ed25519 /{print "[127.0.0.1]:2222",$1,$2}' > /run/known_hosts
+dropbear -F -E -s -g -j -k -r /run/host -p 127.0.0.1:2222 -P /run/server.pid 2>/run/dropbear.log &
+server=$!
+sleep 1
+ssh-keygen -q -t ed25519 -N '' -f /run/untrusted
+if ssh -F /dev/null -i /run/untrusted -o IdentitiesOnly=yes -o BatchMode=yes \
+    -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/run/known_hosts \
+    -o ConnectTimeout=4 -p 2222 root@127.0.0.1 true 2>/run/negative; then exit 1; fi
+grep -q 'Permission denied' /run/negative
+echo LAB_UNAUTHORIZED_KEY_REJECTED
+for attempt in 1 2; do
+  result=$(ssh -F /dev/null -i /run/client -o IdentitiesOnly=yes -o BatchMode=yes \
+    -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/run/known_hosts \
+    -o ConnectTimeout=4 -p 2222 root@127.0.0.1 'uname -sm')
+  [ "$result" = 'Linux aarch64' ]
+  echo "LAB_LOGIN_$attempt $result"
+done
+kill "$server"
+echo LAB_LOOPBACK_OK
