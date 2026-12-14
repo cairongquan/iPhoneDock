@@ -64,3 +64,12 @@ for (const {repo,path,sha256} of j210.files) {
   assert.match(sha256,/^[0-9a-f]{64}$/)
 }
 console.log('OK · J210 target and 37 audit entries')
+const bootAudit=data('docs/audits/v0.3.2/sources.json')
+assert.equal(bootAudit.files.length,21)
+assert.equal(new Set(bootAudit.files.map(f=>f.localPath)).size,21)
+for(const f of bootAudit.files){
+  assert.match(bootAudit.repos[f.repo].commit,/^[a-f0-9]{40}$/)
+  assert.match(f.sha256,/^[a-f0-9]{64}$/)
+  for(const p of [f.path,f.localPath]) assert(/^[\w./-]+$/.test(p)&&!p.includes('..')&&!p.startsWith('/'))
+}
+console.log('OK · boot and recovery audit metadata')

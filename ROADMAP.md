@@ -1,6 +1,6 @@
 # 路线图与时间预算
 
-当前 v0.3.1 · [v0.3.0 J210 审计](docs/audits/v0.3.0/README.md) · [构建过程](docs/audits/v0.3.0/PROCESS.md) · [ARM64 构建实验](docs/results/T03-J210-LAB.md)已生成 Image.gz、J210 DTB 及 150 个 ARM64 模块。SSH 回环只在隔离虚拟机内通过。[T02 真机核对](docs/results/T02-J210.md)已通过，原生启动和 SSH 尚未实测。
+当前 v0.3.2 · [v0.3.0 J210 审计](docs/audits/v0.3.0/README.md) · [构建过程](docs/audits/v0.3.0/PROCESS.md) · [ARM64 构建实验](docs/results/T03-J210-LAB.md)已生成 Image.gz、J210 DTB 及 150 个 ARM64 模块。SSH 回环只在隔离虚拟机内通过。[T02 真机核对](docs/results/T02-J210.md)已通过，原生启动和 SSH 尚未实测。
 
 [J210 验证计划](docs/J210.md) · 实机 iPad mini 5 Wi-Fi 64 GB，iPad11,1 / J210AP，iPadOS 26.0.1（23A355）。M1 先从 Mac 经 USB 网络 SSH 登录原生 Linux 并重连，M2 再在内屏展示可操作的本机 GNU/Linux 桌面。两项均待测，软件渲染可用于 M2。独立启动与 GPU 加速单独验收。
 

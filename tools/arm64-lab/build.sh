@@ -2,7 +2,7 @@
 # From the repository root on an Apple Silicon Mac.
 set -eu
 export LC_ALL=C
-case "${1:-}" in prepare|check|kernel|lab) ;; *) echo "Use prepare, check, kernel or lab" >&2; exit 2;; esac
+case "${1:-}" in prepare|check|kernel|lab|candidate) ;; *) echo "Use prepare, check, kernel or lab" >&2; exit 2;; esac
 node tools/j210.mjs
 base=$PWD
 tools="$base/tools/arm64-lab"
@@ -31,6 +31,12 @@ PY
 printf '%s\n' '<plist version="1.0"><dict><key>com.apple.security.virtualization</key><true/></dict></plist>' > local.plist
 clang -fobjc-arc -framework Foundation -framework Virtualization "$tools/launch.m" -o launcher
 codesign -f -s - --entitlements local.plist launcher
+if [ "$1" = candidate ]; then
+  node "$base/tools/j210-recovery/audit.mjs"
+  mkdir -p exchange/candidate
+  cp "$base"/tools/j210-recovery/init "$base"/tools/j210-recovery/pack.sh "$base"/tools/j210-recovery/modules.sh exchange/candidate/
+  cp "$base"/upstream/j210/o/boot/initramfs/recovery/authorize-key "$base"/upstream/j210/o/boot/initramfs/recovery/start-ssh exchange/candidate/
+fi
 cp "$tools"/guest.sh "$tools"/init "$tools"/pack.sh exchange/lab/
 # Copy only verified sources, including the resolved input alias.
 node <<'NODE'

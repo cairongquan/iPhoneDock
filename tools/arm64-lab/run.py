@@ -57,7 +57,7 @@ def smoke():
         print(marker.decode())
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2 or sys.argv[1] not in ('prepare', 'check', 'kernel', 'lab'):
+    if len(sys.argv) != 2 or sys.argv[1] not in ('prepare', 'check', 'kernel', 'lab', 'candidate'):
         raise SystemExit('Expected prepare, check, kernel or lab')
     if sys.argv[1] != 'lab':
         guest(sys.argv[1])

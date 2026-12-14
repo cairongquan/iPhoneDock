@@ -1,0 +1,41 @@
+#!/bin/sh
+# J210 diagnostic candidate, no install or storage initialization.
+set -eu
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin HOME=/root
+/bin/busybox --install -s
+stop() { echo "J210_DIAGNOSTIC_STOP"; poweroff -f; while :; do sleep 60; done; }
+trap stop EXIT
+mount -t proc -o nosuid,nodev,noexec proc /proc
+mount -t sysfs -o nosuid,nodev,noexec sysfs /sys
+mount -t devtmpfs -o nosuid devtmpfs /dev
+if ! tr '\000' '\n' </proc/device-tree/compatible | grep -qx apple,j210; then
+  echo J210_BOARD_REJECTED
+  exit 1
+fi
+grep -qw iphonedock.diagnostic=1 /proc/cmdline
+mount -t tmpfs -o nosuid,nodev,mode=0755 tmpfs /run
+mkdir -p /dev/pts /sys/kernel/config
+mount -t devpts -o nosuid,noexec devpts /dev/pts
+mount -t configfs -o nosuid,nodev,noexec configfs /sys/kernel/config
+g=/sys/kernel/config/usb_gadget/iphonedock
+mkdir "$g"
+echo 0x05ac >"$g/idVendor"
+echo 0x4142 >"$g/idProduct"
+mkdir -p "$g/strings/0x409" "$g/configs/c.1/strings/0x409"
+echo iPhoneDock >"$g/strings/0x409/manufacturer"
+echo J210-diagnostic >"$g/strings/0x409/product"
+echo J210-diagnostic >"$g/strings/0x409/serialnumber"
+echo 'USB diagnostic' >"$g/configs/c.1/strings/0x409/configuration"
+echo 100 >"$g/configs/c.1/MaxPower"
+mkdir "$g/functions/ncm.usb0" "$g/functions/acm.usb0"
+ln -s "$g/functions/ncm.usb0" "$g/configs/c.1/ncm.usb0"
+ln -s "$g/functions/acm.usb0" "$g/configs/c.1/acm.usb0"
+set -- /sys/class/udc/*
+[ "$#" -eq 1 ] && [ -e "$1" ]
+printf '%s\n' "${1##*/}" >"$g/UDC"
+ip address add 172.16.42.1/30 dev usb0
+ip link set usb0 up
+echo J210_USB_READY
+echo 'Configure the attached Mac interface manually as 172.16.42.2/30.'
+echo 'Provision a public key over USB serial with authorize-key, then recovery-start-ssh.'
+while :; do getty -n -l /bin/sh ttyGS0 115200 vt100 || true; sleep 1; done

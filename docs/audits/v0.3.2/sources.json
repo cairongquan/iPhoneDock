@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-14",
+  "repos": {
+    "orchard": {
+      "url": "https://github.com/OrchardLinux/orchard",
+      "commit": "571870824185064137822d968991831e394f7859"
+    },
+    "cascadia": {
+      "url": "https://github.com/rzxvx/Project-Cascadia",
+      "commit": "c277add24f9b5e5606a116595e59d653fa18f8a0"
+    },
+    "dopamine": {
+      "url": "https://github.com/opa334/Dopamine",
+      "commit": "5b1d2c1c3bf54dd8e3641d29c60cd3a0c13cde88"
+    }
+  },
+  "files": [
+    {
+      "repo": "orchard",
+      "path": "boot/initramfs/recovery/boot-verbose.json",
+      "localPath": "boot/initramfs/recovery/boot-verbose.json",
+      "sha256": "1770455ecdbda675d4ce6561fa6cf02aea76de573dfabea16e0ac56850f0302b"
+    },
+    {
+      "repo": "orchard",
+      "path": "boot/initramfs/recovery/check-tools.py",
+      "localPath": "boot/initramfs/recovery/check-tools.py",
+      "sha256": "13256852f5ed777b002ab61d9b6f369a1f0402c5e7e328acbc55dea4fa3960e7"
+    },
+    {
+      "repo": "orchard",
+      "path": "boot/initramfs/recovery/ram-tools.toml",
+      "localPath": "boot/initramfs/recovery/ram-tools.toml",
+      "sha256": "666185d05148a31ce77d3e18d671ae7b492e7de7adc03bdead720b70680cfdb2"
+    },
+    {
+      "repo": "orchard",
+      "path": "boot/m1n1/README.md",
+      "localPath": "boot/m1n1/README.md",
+      "sha256": "193c42ca9a4487c9c1aa21e6d6307d8e8e59bb394c003e8fcb73afd0a852f8f6"
+    },
+    {
+      "repo": "orchard",
+      "path": "boot/m1n1/upstream.lock",
+      "localPath": "boot/m1n1/upstream.lock",
+      "sha256": "d620a8d8e3934c8bd64f83bcebba9d5533e3fdd931f25410f3ee78dca8168c84"
+    },
+    {
+      "repo": "cascadia",
+      "path": "README.md",
+      "localPath": "cascadia/README.md",
+      "sha256": "e437667bb3e1ceb93ab035aa166a92c9ece5945445c243b18ade9fcabcc562d0"
+    },
+    {
+      "repo": "cascadia",
+      "path": "devices/a12/README.md",
+      "localPath": "cascadia/devices/a12/README.md",
+      "sha256": "17ebacb6808f7fb79e8381e131d3b5c044828d8bc9c979abc6606bef4650c329"
+    },
+    {
+      "repo": "cascadia",
+      "path": "devices/a13/README.md",
+      "localPath": "cascadia/devices/a13/README.md",
+      "sha256": "b32d57177d21409f0ff12cb15545cdded755de72081c64170e58385918166a5d"
+    },
+    {
+      "repo": "orchard",
+      "path": "chips/t8020.toml",
+      "localPath": "chips/t8020.toml",
+      "sha256": "eadab79c606739e200eb761bb2d2d4f1ba6536f3ea32287e33a084af73ba851a"
+    },
+    {
+      "repo": "dopamine",
+      "path": "README.md",
+      "localPath": "external/Dopamine.md",
+      "sha256": "1d2615cd0629fff8ad728240da86a852e301cbf3f491bf546813a551ff0730c5"
+    },
+    {
+      "repo": "orchard",
+      "path": "methods.toml",
+      "localPath": "methods.toml",
+      "sha256": "0dbe8a59805509df488983f86fab2ca2f33caffe8f8198dd52a955c7f53f3996"
+    },
+    {
+      "repo": "orchard",
+      "path": "routes.toml",
+      "localPath": "routes.toml",
+      "sha256": "2fb9c9432e39d18f2d34a946449f7873a9a3b1efd92500ac043ed0d59f528489"
+    },
+    {
+      "repo": "orchard",
+      "path": "runtime/recovery/adt.py",
+      "localPath": "runtime/recovery/adt.py",
+      "sha256": "c995b5017ccd8e8bbebbd15b5f26b065504593f23543d1a4bbb9b486a952dd86"
+    },
+    {
+      "repo": "orchard",
+      "path": "runtime/recovery/device.py",
+      "localPath": "runtime/recovery/device.py",
+      "sha256": "330ce50cff416462b1953a7fe93d59bd746f14228282cfdeb51811110fd80b55"
+    },
+    {
+      "repo": "orchard",
+      "path": "runtime/recovery/identity.py",
+      "localPath": "runtime/recovery/identity.py",
+      "sha256": "ff537644669cd42a811c503c6e5d8a4d8eb14de250092394371ded84d9e4ee85"
+    },
+    {
+      "repo": "orchard",
+      "path": "runtime/recovery/storage-fence",
+      "localPath": "runtime/recovery/storage-fence",
+      "sha256": "94cae9696acd47b223111c947e4c57c732de2f9da931ac06b33d5723c559030f"
+    },
+    {
+      "repo": "orchard",
+      "path": "src/orchard/image/assemble.py",
+      "localPath": "src/orchard/image/assemble.py",
+      "sha256": "f0547d8e155265c469b0d5ae253b7bc8ea201dce3d08e828131f25e2e77e012d"
+    },
+    {
+      "repo": "orchard",
+      "path": "src/orchard/image/initramfs.py",
+      "localPath": "src/orchard/image/initramfs.py",
+      "sha256": "3c57cb4a018b967b26cf452d225960168342535e76031a1ef749e71aa7376254"
+    },
+    {
+      "repo": "orchard",
+      "path": "src/orchard/image/prepare_runtime.py",
+      "localPath": "src/orchard/image/prepare_runtime.py",
+      "sha256": "9902e910e74b9e543f48ebf0b48d92d00945d2050ddc8d2e5f1fc98c41e9d19c"
+    },
+    {
+      "repo": "orchard",
+      "path": "src/orchard/image/recovery.py",
+      "localPath": "src/orchard/image/recovery.py",
+      "sha256": "d729c8e4e9d9809f6b317c347e8c0c24ee1244183430e589fa89056a37bfc7c7"
+    },
+    {
+      "repo": "orchard",
+      "path": "src/orchard/image/runtime.py",
+      "localPath": "src/orchard/image/runtime.py",
+      "sha256": "13bf46b938ec97367cb3f5f0d5b6090d18ad9495b7ff8b351d061673772056b8"
+    }
+  ]
+}

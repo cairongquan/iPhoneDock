@@ -7,7 +7,7 @@ cd /mnt
 printf 'https://dl-cdn.alpinelinux.org/alpine/v3.22/%s\n' main community > /etc/apk/repositories
 case "$1" in
   prepare) ip link set eth0 up; udhcpc -q -i eth0; mkdir -p /mnt/apks; apk --cache-dir /mnt/apks update; opts='' ;;
-  check|kernel) opts='--no-network --cache-max-age 999999' ;;
+  check|kernel|candidate) opts='--no-network --cache-max-age 999999' ;;
   *) exit 2 ;;
 esac
 apk --cache-dir /mnt/apks $opts --no-progress add build-base bison flex bc perl python3 openssl-dev \
@@ -30,6 +30,11 @@ clang -E -P -x assembler-with-cpp -nostdinc -undef -D__DTS__ -Iinputs/include \
 dtc -@ -I dts -O dtb -o j210.dtb board.dts
 echo '14f30ac4ba45dd8e6a4c45789f5d52076c1ddb4800a9d7dd03e204d04816823f  j210.dtb' | sha256sum -c -
 sh lab/pack.sh
+if [ "$1" = candidate ]; then
+  sh candidate/pack.sh
+  sh candidate/modules.sh
+  exit 0
+fi
 [ "$1" = kernel ] || exit 0
 sha256sum -c source.sha256
 modprobe ext4

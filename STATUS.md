@@ -1,8 +1,8 @@
-# 当前状态 · v0.3.1 · 2026-12-14
+# 当前状态 · v0.3.2 · 2026-12-14
 
 [v0.3.0 J210 审计](docs/audits/v0.3.0/README.md) · [构建过程](docs/audits/v0.3.0/PROCESS.md) · [ARM64 构建实验](docs/results/T03-J210-LAB.md)已生成 Image.gz、J210 DTB 及 150 个 ARM64 模块。SSH 回环只在隔离虚拟机内通过。[T02 真机核对](docs/results/T02-J210.md)已通过，原生启动和 SSH 尚未实测。
 
-完整构建已结束。本机可运行 `/usr/bin/python3 tools/arm64-lab/status.py` 复核产物。下一步核查 Orchard 恢复用户空间、模块依赖和 23A355 启动条件。
+完整构建已结束。本机可运行 `/usr/bin/python3 tools/arm64-lab/status.py` 复核产物。[v0.3.2 引导与恢复审查](docs/results/T04-J210.md)已完成，USB 诊断候选可重复打包。真机准入受外部入口、加载器和恢复条件阻塞。
 
 [J210 验证计划](docs/J210.md) · 实机 iPad mini 5 Wi-Fi 64 GB，iPad11,1 / J210AP，iPadOS 26.0.1（23A355）。M1 先从 Mac 经 USB 网络 SSH 登录原生 Linux 并重连，M2 再在内屏展示可操作的本机 GNU/Linux 桌面。两项均待测，软件渲染可用于 M2。独立启动与 GPU 加速单独验收。
 
@@ -24,6 +24,8 @@
 | 机箱 | 已有试片尺寸，未出 CAD | 实测机身、侧插余量，确认辅助板是否可接受 |
 
 ## 当前下一步
+
+[v0.3.2](docs/results/T04-J210.md)已核对 RP2350 入口依赖。Dopamine 声明覆盖设备版本，但尚无免板 Linux 交接实证。USB 候选仅通过非 J210 拒绝测试，M1 未通过。
 
 按 [交接指南](HANDOFF.md) 检查内核产物和 23A355 恢复条件，暂缓交互、底座和打印。无需连接设备即可开始。当前未安排自动化或后台研发。
 

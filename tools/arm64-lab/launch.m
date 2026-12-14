@@ -20,12 +20,13 @@ int main(int argc, const char *argv[]) {
     if (argc != 2) return 2;
     NSString *mode = @(argv[1]);
     BOOL lab = [mode isEqualToString:@"lab"];
+    BOOL reject = [mode isEqualToString:@"candidate-test"];
     BOOL online = [mode isEqualToString:@"prepare"];
-    if (!lab && !online && ![mode isEqualToString:@"build"]) return 2;
+    if (!reject && !lab && !online && ![mode isEqualToString:@"build"]) return 2;
     VZVirtualMachineConfiguration *config = [[VZVirtualMachineConfiguration alloc] init];
     VZLinuxBootLoader *boot = [[VZLinuxBootLoader alloc] initWithKernelURL:path(@"Image")];
-    boot.initialRamdiskURL = path(lab ? @"exchange/lab.cpio.gz" : @"boot/initramfs-virt");
-    boot.commandLine = lab ? @"console=hvc0 quiet iphonedock_lab=1" :
+    boot.initialRamdiskURL = path(reject ? @"exchange/candidate.cpio.gz" : lab ? @"exchange/lab.cpio.gz" : @"boot/initramfs-virt");
+    boot.commandLine = reject ? @"console=hvc0 quiet iphonedock.diagnostic=1" : lab ? @"console=hvc0 quiet iphonedock_lab=1" :
         @"console=hvc0 modules=loop,squashfs,virtio_blk,virtio_pci,virtio_net,iso9660 alpine_dev=vda:iso9660 quiet";
     config.bootLoader = boot;
     config.CPUCount = lab ? 2 : 4;
@@ -42,7 +43,7 @@ int main(int argc, const char *argv[]) {
       net.attachment = [[VZNATNetworkDeviceAttachment alloc] init];
       config.networkDevices = @[net];
     }
-    if (!lab) {
+    if (!lab && !reject) {
       id disk = [[VZDiskImageStorageDeviceAttachment alloc] initWithURL:path(@"alpine.iso") readOnly:YES error:&error];
       if (!disk) { NSLog(@"%@",error); return 1; }
       config.storageDevices = @[[[VZVirtioBlockDeviceConfiguration alloc] initWithAttachment:disk]];
