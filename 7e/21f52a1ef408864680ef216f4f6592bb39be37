@@ -1,0 +1,37 @@
+ROADMAP.md
+  s_b9ff2d874031ee::t_6ed644c61a9445 3,5
+TASKS.md
+  s_b9ff2d874031ee::t_6ed644c61a9445 17
+HANDOFF.md
+  s_b9ff2d874031ee::t_6ed644c61a9445 7,9,55,65
+README.md
+  s_b9ff2d874031ee::t_6ed644c61a9445 7,9
+docs/results/T02-J210.md
+  s_b9ff2d874031ee::t_6ed644c61a9445 1-20
+docs/J210.md
+  s_b9ff2d874031ee::t_6ed644c61a9445 5,13,31
+compatibility/hardware.json
+  s_b9ff2d874031ee::t_6ed644c61a9445 17,19-23
+CHANGELOG.md
+  s_b9ff2d874031ee::t_6ed644c61a9445 3-6
+STATUS.md
+  s_b9ff2d874031ee::t_6ed644c61a9445 3,5
+docs/history/README.md
+  s_b9ff2d874031ee::t_6ed644c61a9445 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "7e21f52a1ef408864680ef216f4f6592bb39be37",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
