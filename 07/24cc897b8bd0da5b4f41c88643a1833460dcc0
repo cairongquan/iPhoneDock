@@ -1,0 +1,41 @@
+AGENTS.md
+  s_b9ff2d874031ee::t_bb2f85f4be2faf 11-16
+TASKS.md
+  s_b9ff2d874031ee::t_bb2f85f4be2faf 6
+ROADMAP.md
+  s_b9ff2d874031ee::t_bb2f85f4be2faf 3
+docs/history/README.md
+  s_b9ff2d874031ee::t_bb2f85f4be2faf 1-47
+  s_b9ff2d874031ee::t_ef3abae89c1f23 48-49
+.codex/hooks.json
+  s_b9ff2d874031ee::t_64ff716c06c374 1-37
+STATUS.md
+  s_b9ff2d874031ee::t_bb2f85f4be2faf 1,17-18
+tools/journal.mjs
+  s_b9ff2d874031ee::t_bb2f85f4be2faf 27-28
+  s_b9ff2d874031ee::t_64ff716c06c374 1-26,29-65
+.gitignore
+  s_b9ff2d874031ee::t_64ff716c06c374 24-26
+HANDOFF.md
+  s_b9ff2d874031ee::t_bb2f85f4be2faf 3-5
+CHANGELOG.md
+  s_b9ff2d874031ee::t_bb2f85f4be2faf 3-7
+README.md
+  s_b9ff2d874031ee::t_bb2f85f4be2faf 3-4,7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "0724cc897b8bd0da5b4f41c88643a1833460dcc0",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
