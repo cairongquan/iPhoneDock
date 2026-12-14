@@ -4,7 +4,7 @@
 
 **让 iPhone SE2 原生运行 Linux。插入底座，外屏显示工作桌面，手机横屏变成键盘和触摸板。**
 
-**当前版本 v0.1.5** · **[新 Agent 从这里开始](HANDOFF.md)** · [D79 独立冷启动调研](research/BOOT-D79.md) · P0 受阻，T03 可并行做离线构建。
+**当前版本 v0.2.0** · **[新 Agent 从这里开始](HANDOFF.md)** · [D79 独立冷启动调研](research/BOOT-D79.md) · P0 独立启动受阻。[D79 设备树构建记录](docs/results/T03-D79.md)已发布，完整内核待构建。
 
 **[v0.1 源码审计已完成](docs/audits/v0.1/README.md)** · [审计过程](docs/audits/v0.1/PROCESS.md)。这里提供研发计划、上游研究与测试基线，尚无可刷写镜像或已验证的 D79 驱动。主计划的 v0.4 是文档修订号。
 
@@ -21,7 +21,7 @@
 
 ## 从这里开始
 
-[初代 Zero W 评估](research/ZERO-W.md) · T05 可先验证手机输入，尚未部署。
+[初代 Zero W 评估](research/ZERO-W.md) · 已暂缓输入、底座及 3D 打印，未部署。
 
 | 要了解什么 | 入口 |
 |---|---|

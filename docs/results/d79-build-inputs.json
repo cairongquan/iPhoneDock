@@ -1,0 +1,80 @@
+{
+  "commit": "6f022a996b9d5a4696cd5aa183085788641af508",
+  "files": [
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/gpio/gpio.h",
+      "sha256": "5423b3866877ead0920ec978b5b072f06087443033a72445b39faed8f288ddc1"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/interrupt-controller/apple-aic.h",
+      "sha256": "6a67506ab5333d6e552b3a656e03b34f9769af5c88cf7202b1458e1ba5067f25"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/interrupt-controller/irq.h",
+      "sha256": "392400a309a54ea5b1a2ac2e52773d3ab68e07323109b9aed88a69fedc74e082"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/pinctrl/apple.h",
+      "sha256": "2079cb60617b0bb054e2e9e346ec6f5b3fdf8b4464ac9da89e09655e3af183b0"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/phy/phy.h",
+      "sha256": "1bd66286362f02487d3b5eeefb4be3221b949b1eecbfc4ca717fbbbe5e8a61be"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/spmi/spmi.h",
+      "sha256": "c2952b040e5c24726c423e52ba939d389141ff27eb2307fb3888657b455e2b9b"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/gpu/drm/Makefile",
+      "sha256": "de78bd03990102c0cdbf985101b6a0b32c4229a9eed582107099ec065f11bac4"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/gpu/drm/Kconfig",
+      "sha256": "56c51b6ce0a50a88171348c0ab06c7e5bbfe38882040983542adf3e63c49f6a5"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/gpu/drm/agx/Kconfig",
+      "sha256": "a7d0132e0af9440ee16181bab2ebed7fe392675f2b96aaaf9efb9b42d0076bf8"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/gpu/drm/agx/Makefile",
+      "sha256": "eb692102e609a7e524e599ac5244cf0dc246648def82901295ff79c30cee2f2d"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/gpu/drm/agx/agx_drv.c",
+      "sha256": "68a823ed0d0f00fd6e12b8ddaf7f28b5e271f062d38f6b889400a615f7936407"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/input/touchscreen/Makefile",
+      "sha256": "e8af89a989d50765f60258c60bf6223e73af06d39c2a7fe2efe41de0894cba95"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/bluetooth/Makefile",
+      "sha256": "315c21f2067deab19202ed3fe4db723de099cb6a98c76e578cf28163e0860344"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile",
+      "sha256": "fba4e66e491186c5fdd295d81602a83abc5f8b827a104f9910fe6aa9214f815f"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/nvme/host/Makefile",
+      "sha256": "ac959999d68cb3342a5746e7e60afe9d13836879659bcd8154422e7abd4a34f1"
+    }
+  ]
+}

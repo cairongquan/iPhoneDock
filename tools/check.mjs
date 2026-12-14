@@ -40,3 +40,14 @@ for (const {repo,path,sha256} of audit.files) {
   assert(path && !path.startsWith('/') && !path.split('/').includes('..'))
 }
 console.log('OK ·',version,'交接文档、本地链接、30 项验收标准和 30 份审计文件元数据')
+const t03 = data('docs/results/d79-build-inputs.json')
+assert.equal(t03.commit,audit.repos.k.commit)
+assert.equal(t03.files.length,15)
+assert.equal(new Set(t03.files.map(f=>f.path)).size,15)
+for (const f of t03.files) {
+  assert.equal(f.repo,'k')
+  assert.match(f.path,/^(include\/dt-bindings|drivers)\/[\w./-]+$/)
+  assert(!f.path.includes('..'))
+  assert.match(f.sha256,/^[a-f0-9]{64}$/)
+}
+console.log('OK · T03 kernel pin and supplemental hashes')
