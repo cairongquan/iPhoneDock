@@ -1,0 +1,38 @@
+docs/J210.md
+  s_e556fcb0b83b0a::t_e24f9acf009259 13
+TASKS.md
+  s_e556fcb0b83b0a::t_07560bac8f4a70 25
+HANDOFF.md
+  s_e556fcb0b83b0a::t_45395383f9ffaf 9
+  s_e556fcb0b83b0a::t_523a8f05eb4a4b 67
+compatibility/hardware.json
+  s_e556fcb0b83b0a::t_304c8df77c1a2b 25-27
+docs/results/T04-J210-DOPAMINE.md
+  s_e556fcb0b83b0a::t_d32aa28022327c 35-51,55
+  s_e556fcb0b83b0a::t_bd526ec13776c4 1-34,52-54,56
+STATUS.md
+  s_e556fcb0b83b0a::t_5dbe30b78bf7aa 30
+  s_e556fcb0b83b0a::t_d83d0484a227da 28
+docs/results/T02-J210.md
+  s_e556fcb0b83b0a::t_130a9d57c76738 27-30
+docs/history/README.md
+  s_e556fcb0b83b0a::t_4b9e4e4d3133a3 51
+  s_e556fcb0b83b0a::t_6de6c470b85c66 53
+  s_e556fcb0b83b0a::t_f65835276b6f2c 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "4ee4a05672dd731301577d3452e50d36c7a8104e",
+  "prompts": {},
+  "sessions": {
+    "s_e556fcb0b83b0a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c08d0bc3-0ff4-482a-8405-fd123ef5b7f4",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
