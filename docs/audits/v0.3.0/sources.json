@@ -1,0 +1,199 @@
+{
+  "repos": {
+    "o": {
+      "url": "https://github.com/OrchardLinux/orchard",
+      "commit": "571870824185064137822d968991831e394f7859"
+    },
+    "k": {
+      "url": "https://github.com/OrchardLinux/linux",
+      "commit": "6f022a996b9d5a4696cd5aa183085788641af508"
+    }
+  },
+  "files": [
+    {
+      "repo": "k",
+      "path": "COPYING",
+      "sha256": "fb5a425bd3b3cd6071a3a9aff9909a859e7c1158d54d32e07658398cd67eb6a0"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/Makefile",
+      "sha256": "baa71ca2f198cef15d5009fd448d6901d3091996a05ec09850b2cb784aa30697"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8020-common.dtsi",
+      "sha256": "9cb10cbea7fdde51c1299b33c504e8e1f1df29aaff4fc8f2b6a72808b52d96d7"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8020-ipad.dtsi",
+      "sha256": "4343c7cfdf39d1ed92a108bc4a5e89bd3396ef1775f574906f574c88ec1abb2c"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8020-j210.dts",
+      "sha256": "941250cf7e66e1ac66386618606d477a666f8db34126c46467b32006caf096ee"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8020-pmgr.dtsi",
+      "sha256": "fa9b43880e805874170bef15023db7de1ba2f2533d4effe7cbe8fae5180336af"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8020-pmic-d2652.dtsi",
+      "sha256": "4a05a872c8886ca1c2b88b6abfe6645305840f178016d44b7f25ad0b1569144f"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/boot/dts/apple/t8020.dtsi",
+      "sha256": "2174a794429361228c730c3214dd804e8fc2c31f3484ce3e123fec907fe7b4bc"
+    },
+    {
+      "repo": "k",
+      "path": "arch/arm64/configs/orchard_apple16k_defconfig",
+      "sha256": "cfa8a8d808f0d35c4175d894a48c4f50419a4054c70d4ce65c6dcb1ad0e7c92e"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/usb/dwc2/Kconfig",
+      "sha256": "3ea223ffb9b927c3de20a2de87e233a78cb83749ee66ee414840b888f342f42c"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/usb/dwc2/params.c",
+      "sha256": "f2c7530bd94d3f4e43ef9b2cda37ccf027092ee6cc256647c8d39be988778474"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/usb/dwc2/platform.c",
+      "sha256": "a82a620af458211bbfa8918786b0d5af075f060171c10588bc1ecb300b302d7b"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/usb/gadget/Kconfig",
+      "sha256": "fcb3b45144977e1d765ca4588d70ce2a4b291c7757ca7b880c59263a6183f0a5"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/usb/gadget/Makefile",
+      "sha256": "107d435a30207fb1a20820b438c7c6753c3422e1b3e979f8d557afded11af9ae"
+    },
+    {
+      "repo": "k",
+      "path": "drivers/usb/gadget/function/Makefile",
+      "sha256": "1e7cb6d2133a016ca0e83ab3a8c912d2c55e0db60bbf2ed5dab873eba5be9731"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/gpio/gpio.h",
+      "sha256": "5423b3866877ead0920ec978b5b072f06087443033a72445b39faed8f288ddc1"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/input/input.h",
+      "sha256": "2f7ae2ec64f1b033e9c3d34d9128c0851f86cfffa010a890b46ac49aae4f17ea"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/interrupt-controller/apple-aic.h",
+      "sha256": "6a67506ab5333d6e552b3a656e03b34f9769af5c88cf7202b1458e1ba5067f25"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/interrupt-controller/irq.h",
+      "sha256": "392400a309a54ea5b1a2ac2e52773d3ab68e07323109b9aed88a69fedc74e082"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/phy/phy.h",
+      "sha256": "1bd66286362f02487d3b5eeefb4be3221b949b1eecbfc4ca717fbbbe5e8a61be"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/pinctrl/apple.h",
+      "sha256": "2079cb60617b0bb054e2e9e346ec6f5b3fdf8b4464ac9da89e09655e3af183b0"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/spmi/spmi.h",
+      "sha256": "c2952b040e5c24726c423e52ba939d389141ff27eb2307fb3888657b455e2b9b"
+    },
+    {
+      "repo": "k",
+      "path": "include/dt-bindings/thermal/thermal.h",
+      "sha256": "d74d498871c3bf3d6aa985ad01c15dfa916614369dbcd832bdcb9d2d45b15e08"
+    },
+    {
+      "repo": "k",
+      "path": "include/uapi/linux/input-event-codes.h",
+      "sha256": "0aa175af6b02a096e7dc172bd31e81d499eba9083777515e8c20aa915ab79dec"
+    },
+    {
+      "repo": "o",
+      "path": "LICENSE",
+      "sha256": "b37f4d83367253e90e34396b5ebd981c8d4c88754e1ea6e54aa83d7cc4d85a34"
+    },
+    {
+      "repo": "o",
+      "path": "boot/initramfs/nfs/usb-gadget",
+      "sha256": "921882aebc97924d73a346c9c6fe8c45116a564bf308275851c7584c557841c1"
+    },
+    {
+      "repo": "o",
+      "path": "boot/initramfs/recovery/README.md",
+      "sha256": "ca3b7cb9239ed1ecb0157df2530da8cbbc5e88e5f9241e60654dff71d1844916"
+    },
+    {
+      "repo": "o",
+      "path": "boot/initramfs/recovery/authorize-key",
+      "sha256": "6d485c6585b2202764016c521dc3d811184b571d81bfc8475ccdf482b0f8bed7"
+    },
+    {
+      "repo": "o",
+      "path": "boot/initramfs/recovery/init",
+      "sha256": "8a968b3eaf6cd77f73db905ba77225dbef123565d05b918fc8450673b58e2cb9"
+    },
+    {
+      "repo": "o",
+      "path": "boot/initramfs/recovery/start-ssh",
+      "sha256": "77a385bae3450732f4b1d78da8013528a48df8749f4a3ebc9cd127e406d34336"
+    },
+    {
+      "repo": "o",
+      "path": "boot/initramfs/recovery/udhcpd.conf",
+      "sha256": "0676274da151b11cd4dc718db62ccef125ae9b5c0b1a8f23f61372e698cac834"
+    },
+    {
+      "repo": "o",
+      "path": "boot/initramfs/recovery/usb-gadget",
+      "sha256": "42111f28510bcab38db318e97a8d04917c2f42d0330232f434da36599ceb7390"
+    },
+    {
+      "repo": "o",
+      "path": "devices/j210/boot.json",
+      "sha256": "1847560d867da64a274fb18f8a04102f7ff7385ba4ab54242105cb020db3ee7d"
+    },
+    {
+      "repo": "o",
+      "path": "devices/j210/device.toml",
+      "sha256": "89ab55fa5685c04bc8da1da9cc7007e874aaf1c1d095f39931c416a074adae44"
+    },
+    {
+      "repo": "o",
+      "path": "docs/devices/j210.md",
+      "sha256": "825a60a1e75c03fa268f9f2868c1f87bd03d64a9791440cffa5892f16430d998"
+    },
+    {
+      "repo": "o",
+      "path": "kernel/upstream.lock",
+      "sha256": "c222c6498030800e348dfd0f2c4b17ba1f1171463a125389cae4473c2429a96a"
+    },
+    {
+      "repo": "o",
+      "path": "platforms/apple-16k.toml",
+      "sha256": "4419272bd4607268037b026f84eac5b6bf452cd6291296d3f0a235dc62dd92af"
+    }
+  ]
+}

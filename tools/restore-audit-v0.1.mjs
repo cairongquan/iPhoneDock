@@ -5,12 +5,14 @@ import {dirname, join} from 'node:path'
 import assert from 'node:assert/strict'
 
 const args = process.argv.slice(2)
-const dtb = args[0] === '--dtb'
+const j210 = args[0] === '--j210'
+if (j210) args.shift()
+const dtb = !j210 && args[0] === '--dtb'
 if (dtb) args.shift()
 const local = args[0] === '--from' && args.length === 2
 assert(local || (args.length === 1 && args[0] === '--download'),
-  'Use [--dtb] --download or [--dtb] --from <existing evidence directory>')
-const manifest = JSON.parse(await readFile('docs/audits/v0.1/sources.json', 'utf8'))
+  'Use [--dtb|--j210] --download or [--dtb] --from <existing evidence directory>')
+const manifest = JSON.parse(await readFile(j210 ? 'docs/audits/v0.3.0/sources.json' : 'docs/audits/v0.1/sources.json', 'utf8'))
 if (dtb) {
   const extras = JSON.parse(await readFile('docs/results/d79-build-inputs.json', 'utf8'))
   assert.equal(extras.commit, manifest.repos.k.commit)
@@ -51,7 +53,7 @@ async function download({url, commit}, path, expected) {
 
 async function restore({repo, path, sha256}) {
   assert(/^[ockh]$/.test(repo) && path.split('/').every(s => /^[\w.-]+$/.test(s) && s !== '..'))
-  const target = join('upstream', repo, path)
+  const target = join(j210 ? 'upstream/j210' : 'upstream', repo, path)
   try {
     const existing = await readFile(target)
     assert.equal(hash(existing), sha256, 'Existing evidence differs, kept intact')

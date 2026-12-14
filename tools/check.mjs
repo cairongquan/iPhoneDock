@@ -51,3 +51,16 @@ for (const f of t03.files) {
   assert.match(f.sha256,/^[a-f0-9]{64}$/)
 }
 console.log('OK · T03 kernel pin and supplemental hashes')
+const j210 = data('docs/audits/v0.3.0/sources.json')
+const hw = data('compatibility/hardware.json')
+assert.equal(hw.primaryTarget,hw.j210.expected.board)
+assert.equal(hw.j210.expected.dtb,'t8020-j210.dtb')
+assert.equal(j210.repos.k.commit,t03.commit)
+assert.equal(j210.files.length,37)
+assert.equal(new Set(j210.files.map(f=>f.repo+'/'+f.path)).size,37)
+for (const {repo,path,sha256} of j210.files) {
+  assert(/^[ok]$/.test(repo) && /^[\w./-]+$/.test(path) && !path.includes('..'))
+  assert.match(j210.repos[repo].commit,/^[0-9a-f]{40}$/)
+  assert.match(sha256,/^[0-9a-f]{64}$/)
+}
+console.log('OK · J210 target and 37 audit entries')

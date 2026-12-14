@@ -2,7 +2,9 @@
 
 [对话与改动记录](docs/history/README.md) · [GitHub 推送规则](docs/PUSH.md) · 接手时先核对最后一轮，交付前追加本轮记录。
 
-**v0.2.1 · 2026-12-14**
+**v0.3.0 · 2026-12-14**
+
+[v0.3.0 J210 审计](docs/audits/v0.3.0/README.md) · [构建过程](docs/audits/v0.3.0/PROCESS.md) · 独立 DTB 已复现，完整内核与恢复环境待构建。现在可安排 T02 只读核对，原生启动和 SSH 尚未实测。
 
 [J210 验证计划](docs/J210.md) · 机主已有 iPad mini 5 Wi-Fi 64 GB，报告 iPadOS 26。预期 iPad11,1，待只读核实。M1 先从 Mac 经 USB 网络 SSH 登录原生 Linux 并重连，M2 再在内屏展示可操作的本机 GNU/Linux 桌面。两项均待测，软件渲染可用于 M2。独立启动与 GPU 加速单独验收。
 
@@ -60,4 +62,4 @@ node tools/audit-v0.1.mjs
 
 ## 可直接交给下一位 Agent 的任务
 
-> 请先读 AGENTS.md 和 docs/J210.md，执行 node tools/check.mjs。离线核对 J210 的内核版本、设备树、USB 网络与显示依赖，记录可复现证据和阻塞。不要套用 D79 构建结果。实机前按 TASKS.md 复核 T02、T04 和授权。暂缓底座与打印。版本变更按仓库规则交接、提交、打标签并推送。
+> 先读 AGENTS.md、docs/audits/v0.3.0/README.md 与 PROCESS.md。执行 node tools/check.mjs。复用已验证的独立 DTB 基线，处理内核归档限流及 Linux 工具链，核对最终配置、Image.gz、模块、Kbuild DTB 与恢复环境。T02 只读核对另行安排，未完成 T04 及授权前不启动或写入设备。遵守留痕与发布规则。
