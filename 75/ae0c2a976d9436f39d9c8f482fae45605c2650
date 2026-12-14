@@ -1,0 +1,21 @@
+docs/history/README.md
+  s_e556fcb0b83b0a::t_b9fc80c7f59858 55
+  s_e556fcb0b83b0a::t_f7d86298ef9bf1 54
+  s_e556fcb0b83b0a::t_0c1dd767409e80 56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "75ae0c2a976d9436f39d9c8f482fae45605c2650",
+  "prompts": {},
+  "sessions": {
+    "s_e556fcb0b83b0a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c08d0bc3-0ff4-482a-8405-fd123ef5b7f4",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
