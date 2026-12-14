@@ -1,0 +1,42 @@
+AGENTS.md
+  s_b9ff2d874031ee::t_67723f51ab8bb8 27-32
+README.md
+  s_b9ff2d874031ee::t_67723f51ab8bb8 3,7
+ROADMAP.md
+  s_b9ff2d874031ee::t_67723f51ab8bb8 3
+STATUS.md
+  s_b9ff2d874031ee::t_67723f51ab8bb8 1
+tools/test-publish.mjs
+  s_b9ff2d874031ee::t_58b3e6572d4c22 8
+  s_b9ff2d874031ee::t_b39ece3d27e455 1-7,9-77
+TASKS.md
+  s_b9ff2d874031ee::t_67723f51ab8bb8 6
+docs/PUSH.md
+  s_b9ff2d874031ee::t_67723f51ab8bb8 1-56
+CHANGELOG.md
+  s_b9ff2d874031ee::t_67723f51ab8bb8 3-7
+tools/publish.mjs
+  s_b9ff2d874031ee::t_ec6adbe2efc5fa 68-70
+  s_b9ff2d874031ee::t_fecee7a5841afe 1-39,41-67,71-76,82-91
+  s_b9ff2d874031ee::t_67723f51ab8bb8 40,77-81
+HANDOFF.md
+  s_b9ff2d874031ee::t_67723f51ab8bb8 3,5
+docs/history/README.md
+  s_b9ff2d874031ee::t_67723f51ab8bb8 26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "7c440449b15a3ff9dd7ef14f294843c1471abaa0",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
