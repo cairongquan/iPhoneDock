@@ -1,0 +1,45 @@
+hardware/RP2350-A1/source/draw.mjs
+  s_b9ff2d874031ee::t_3dc484e66e7e24 1-41
+STATUS.md
+  s_b9ff2d874031ee::t_2c2a934235ee81 3-4
+hardware/RP2350-A1/SHA256SUMS
+  s_b9ff2d874031ee::t_2c2a934235ee81 1-15
+hardware/RP2350-A1/source/case.mjs
+  s_b9ff2d874031ee::t_3dc484e66e7e24 1-60
+hardware/RP2350-A1/source/.gitignore
+  s_b9ff2d874031ee::t_3dc484e66e7e24 1-5
+README.md
+  s_b9ff2d874031ee::t_2c2a934235ee81 3-4
+hardware/RP2350-A1/README.txt
+  s_b9ff2d874031ee::t_3dc484e66e7e24 1-7
+HANDOFF.md
+  s_b9ff2d874031ee::t_2c2a934235ee81 3-4
+hardware/RP2350-A1/source/package.json
+  s_b9ff2d874031ee::t_3dc484e66e7e24 1-7
+hardware/RP2350-A1/README.md
+  s_b9ff2d874031ee::t_9c973157b4325a 1-34
+docs/history/README.md
+  s_b9ff2d874031ee::t_2c2a934235ee81 59
+hardware/RP2350-A1/source/pack.py
+  s_b9ff2d874031ee::t_3dc484e66e7e24 1-22
+TASKS.md
+  s_b9ff2d874031ee::t_2c2a934235ee81 3-5
+hardware/RP2350-A1/source/package-lock.json
+  s_b9ff2d874031ee::t_92a531ac52316e 1-248
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "f88899768672b8590fd7943173d2945df40bdaf7",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
