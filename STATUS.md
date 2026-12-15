@@ -1,5 +1,7 @@
 # 当前状态 · v0.3.2 · 2026-12-14
 
+2026-12-15 · [RP2350A 保护壳](hardware/RP2350-A1/README.md) 已重建验证，未切片、试印或装配。
+
 [v0.3.0 J210 审计](docs/audits/v0.3.0/README.md) · [构建过程](docs/audits/v0.3.0/PROCESS.md) · [ARM64 构建实验](docs/results/T03-J210-LAB.md)已生成 Image.gz、J210 DTB 及 150 个 ARM64 模块。SSH 回环只在隔离虚拟机内通过。[T02 真机核对](docs/results/T02-J210.md)已通过，原生启动和 SSH 尚未实测。
 
 完整构建已结束。本机可运行 `/usr/bin/python3 tools/arm64-lab/status.py` 复核产物。[v0.3.2 引导与恢复审查](docs/results/T04-J210.md)已完成，USB 诊断候选可重复打包。真机准入受外部入口、加载器和恢复条件阻塞。

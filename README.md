@@ -1,5 +1,7 @@
 # iPhoneDock
 
+[RP2350A 两片式保护壳 · A1 打印包和设计资料](hardware/RP2350-A1/README.md)
+
 [对话与改动记录](docs/history/README.md) · [GitHub 推送规则](docs/PUSH.md) · 接手时先核对最后一轮，交付前追加本轮记录。
 
 **当前版本 v0.3.2** · [新 Agent 从这里开始](HANDOFF.md) · [研发计划 v0.5](iPhoneDock.md)

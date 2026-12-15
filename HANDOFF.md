@@ -1,5 +1,7 @@
 # iPhoneDock · Agent 接手指南
 
+[RP2350A 保护壳](hardware/RP2350-A1/README.md) 已归档。先核对实板尺寸，离线模型检查不代表完成试装。
+
 [对话与改动记录](docs/history/README.md) · [GitHub 推送规则](docs/PUSH.md) · 接手时先核对最后一轮，交付前追加本轮记录。
 
 **v0.3.2 · 2026-12-14**
