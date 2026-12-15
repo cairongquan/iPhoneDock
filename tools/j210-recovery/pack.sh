@@ -19,7 +19,12 @@ printf 'root:x:0:\n' >"$work/etc/group"
 printf 'root:!:0:0:99999:7:::\n' >"$work/etc/shadow"
 chmod 600 "$work/etc/shadow"
 echo /bin/sh >"$work/etc/shells"
-for cmd in getty ip poweroff mount tr grep sleep; do /bin/busybox.static --list |grep -qx "$cmd"; done
+if [ -s candidate/client.pub ]; then
+    mkdir -m 700 "$work/root/.ssh"
+    cp candidate/client.pub "$work/root/.ssh/authorized_keys"
+    chmod 600 "$work/root/.ssh/authorized_keys"
+fi
+for cmd in ip poweroff mount tr grep sleep; do /bin/busybox.static --list |grep -qx "$cmd"; done
 cd "$work"
 find . -exec touch -h -d @0 {} +
 find . -print |LC_ALL=C sort |cpio --reproducible -o -H newc >/mnt/candidate.cpio

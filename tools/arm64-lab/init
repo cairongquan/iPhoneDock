@@ -16,9 +16,13 @@ ssh-keygen -q -t ed25519 -N '' -f /run/client
 cp /run/client.pub /root/.ssh/authorized_keys
 dropbearkey -t ed25519 -f /run/host >/dev/null
 dropbearkey -y -f /run/host | awk '/^ssh-ed25519 /{print "[127.0.0.1]:2222",$1,$2}' > /run/known_hosts
-dropbear -F -E -s -g -j -k -r /run/host -p 127.0.0.1:2222 -P /run/server.pid 2>/run/dropbear.log &
-server=$!
-sleep 1
+start_server() {
+  dropbear -F -E -s -g -j -k -r /run/host -p 127.0.0.1:2222 -P /run/server.pid 2>/run/dropbear.log &
+  server=$!
+  sleep 1
+  kill -0 "$server"
+}
+start_server
 ssh-keygen -q -t ed25519 -N '' -f /run/untrusted
 if ssh -F /dev/null -i /run/untrusted -o IdentitiesOnly=yes -o BatchMode=yes \
     -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/run/known_hosts \
@@ -26,6 +30,14 @@ if ssh -F /dev/null -i /run/untrusted -o IdentitiesOnly=yes -o BatchMode=yes \
 grep -q 'Permission denied' /run/negative
 echo LAB_UNAUTHORIZED_KEY_REJECTED
 for attempt in 1 2; do
+  if [ "$attempt" = 2 ]; then
+    kill "$server"
+    wait "$server" || true
+    if ssh -F /dev/null -o BatchMode=yes -o ConnectTimeout=3 -p 2222 root@127.0.0.1 true 2>/run/stopped; then exit 1; fi
+    grep -q 'Connection refused' /run/stopped
+    start_server
+    echo LAB_SERVER_RESTARTED
+  fi
   result=$(ssh -F /dev/null -i /run/client -o IdentitiesOnly=yes -o BatchMode=yes \
     -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/run/known_hosts \
     -o ConnectTimeout=4 -p 2222 root@127.0.0.1 'uname -sm')

@@ -1,10 +1,12 @@
 # iPhoneDock · Agent 接手指南
 
+[到板前检查](docs/results/PRE-J210.md) · 运行 `/usr/bin/python3 tools/preflight/report.py --verify` 复核。默认恢复包禁用 SSH。下一步只读核对开发板与 USB 枚举，原生启动及 M1 仍待验证。
+
 [RP2350A 保护壳](hardware/RP2350-A1/README.md) 已归档。先核对实板尺寸，离线模型检查不代表完成试装。
 
 [对话与改动记录](docs/history/README.md) · [GitHub 推送规则](docs/PUSH.md) · 接手时先核对最后一轮，交付前追加本轮记录。
 
-**v0.3.2 · 2026-12-14**
+**v0.3.3 · 2026-12-15**
 
 [v0.3.0 J210 审计](docs/audits/v0.3.0/README.md) · [构建过程](docs/audits/v0.3.0/PROCESS.md) · [ARM64 构建实验](docs/results/T03-J210-LAB.md)已生成 Image.gz、J210 DTB 及 150 个 ARM64 模块。SSH 回环只在隔离虚拟机内通过。[T02 真机核对](docs/results/T02-J210.md)已通过，原生启动和 SSH 尚未实测。
 

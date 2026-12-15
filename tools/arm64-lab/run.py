@@ -51,7 +51,7 @@ def smoke():
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60)
     pathlib.Path('loopback.log').write_bytes(result.stdout)
     result.check_returncode()
-    for marker in (b'LAB_UNAUTHORIZED_KEY_REJECTED', b'LAB_LOGIN_1 Linux aarch64', b'LAB_LOGIN_2 Linux aarch64', b'LAB_LOOPBACK_OK'):
+    for marker in (b'LAB_UNAUTHORIZED_KEY_REJECTED', b'LAB_LOGIN_1 Linux aarch64', b'LAB_SERVER_RESTARTED', b'LAB_LOGIN_2 Linux aarch64', b'LAB_LOOPBACK_OK'):
         if marker not in result.stdout.splitlines():
             raise SystemExit('Missing marker, see loopback.log')
         print(marker.decode())

@@ -32,8 +32,9 @@ printf '%s\n' '<plist version="1.0"><dict><key>com.apple.security.virtualization
 clang -fobjc-arc -framework Foundation -framework Virtualization "$tools/launch.m" -o launcher
 codesign -f -s - --entitlements local.plist launcher
 if [ "$1" = candidate ]; then
-  node "$base/tools/j210-recovery/audit.mjs"
+  (cd "$base" && node tools/j210-recovery/audit.mjs)
   mkdir -p exchange/candidate
+  /usr/bin/python3 "$base/tools/j210-recovery/public.py" "${J210_PUBLIC_KEY:-}" exchange/candidate/client.pub
   cp "$base"/tools/j210-recovery/init "$base"/tools/j210-recovery/pack.sh "$base"/tools/j210-recovery/modules.sh exchange/candidate/
   cp "$base"/upstream/j210/o/boot/initramfs/recovery/authorize-key "$base"/upstream/j210/o/boot/initramfs/recovery/start-ssh exchange/candidate/
 fi

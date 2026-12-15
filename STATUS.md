@@ -1,4 +1,6 @@
-# 当前状态 · v0.3.2 · 2026-12-14
+# 当前状态 · v0.3.3 · 2026-12-15
+
+[到板前检查](docs/results/PRE-J210.md) · 运行 `/usr/bin/python3 tools/preflight/report.py --verify` 复核。默认恢复包禁用 SSH。下一步只读核对开发板与 USB 枚举，原生启动及 M1 仍待验证。
 
 2026-12-15 · [RP2350A 保护壳](hardware/RP2350-A1/README.md) 已重建验证，未切片、试印或装配。
 
