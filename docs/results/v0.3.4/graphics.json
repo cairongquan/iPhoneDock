@@ -1,0 +1,38 @@
+{
+  "kernel": "6f022a996b9d5a4696cd5aa183085788641af508",
+  "comparison": "3a428a61ff75714f06f3106294b65f74b3dd91d4",
+  "module": "7bfed198cc475423b584d72d4eb31d21a0aca67a1d200efa7506a3a167f81f93",
+  "dtb": "14f30ac4ba45dd8e6a4c45789f5d52076c1ddb4800a9d7dd03e204d04816823f",
+  "files": {
+    "drivers/gpu/drm/agx/agx_drv.c": {
+      "baseline": "68a823ed0d0f00fd6e12b8ddaf7f28b5e271f062d38f6b889400a615f7936407",
+      "comparison": "cde32017f884470674e32bc154724ab4b4c94f46a4e250130ddef5f97090b04a",
+      "changed": true
+    },
+    "drivers/gpu/drm/tiny/apple-h11p.c": {
+      "baseline": "7403c8b5e902d17aa96116b11025577e985ef0e0291dbecc7f7e47473ebd677f",
+      "comparison": "d059b6159dfd1fe6487363d4e1dab8a79464e1f455853aa6202b77122246e9b4",
+      "changed": true
+    },
+    "arch/arm64/boot/dts/apple/t8020.dtsi": {
+      "baseline": "2174a794429361228c730c3214dd804e8fc2c31f3484ce3e123fec907fe7b4bc",
+      "comparison": "6d88e4036eec4c1f76e67475e9d7e76feb04732ef9630a7b5f849f8fb02b3ab0",
+      "changed": true
+    },
+    "arch/arm64/boot/dts/apple/t8020-common.dtsi": {
+      "baseline": "9cb10cbea7fdde51c1299b33c504e8e1f1df29aaff4fc8f2b6a72808b52d96d7",
+      "comparison": "b0a4e64e8e6509db56e08c3061578be2065024bff2492413028e9e30aec1d2a6",
+      "changed": true
+    },
+    "arch/arm64/boot/dts/apple/t8020-ipad.dtsi": {
+      "baseline": "4343c7cfdf39d1ed92a108bc4a5e89bd3396ef1775f574906f574c88ec1abb2c",
+      "comparison": "4343c7cfdf39d1ed92a108bc4a5e89bd3396ef1775f574906f574c88ec1abb2c",
+      "changed": false
+    },
+    "arch/arm64/boot/dts/apple/t8020-j210.dts": {
+      "baseline": "941250cf7e66e1ac66386618606d477a666f8db34126c46467b32006caf096ee",
+      "comparison": "941250cf7e66e1ac66386618606d477a666f8db34126c46467b32006caf096ee",
+      "changed": false
+    }
+  }
+}

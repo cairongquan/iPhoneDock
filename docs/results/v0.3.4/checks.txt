@@ -1,0 +1,59 @@
+full1
+LAB_OS 13.8 Linux 6.12.117+deb13-arm64 aarch64 GNU/Linux page=4096
+LAB_XFCE 4.20.1
+LAB_NO_RENDER_NODE
+LAB_RUNNING xfce4-session
+LAB_RUNNING xfwm4
+LAB_RUNNING xfce4-panel
+LAB_RUNNING xfdesktop
+LAB_INPUT_OK
+OpenGL vendor string: Mesa
+OpenGL renderer string: llvmpipe (LLVM 19.1.7, 128 bits)
+OpenGL version string: 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+LAB_GL_FRAMES_CHANGED
+DESKTOP_VERIFIED
+
+full2
+LAB_OS 13.8 Linux 6.12.117+deb13-arm64 aarch64 GNU/Linux page=4096
+LAB_XFCE 4.20.1
+LAB_NO_RENDER_NODE
+LAB_RUNNING xfce4-session
+LAB_RUNNING xfwm4
+LAB_RUNNING xfce4-panel
+LAB_RUNNING xfdesktop
+LAB_INPUT_OK
+OpenGL vendor string: Mesa
+OpenGL renderer string: llvmpipe (LLVM 19.1.7, 128 bits)
+OpenGL version string: 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+LAB_GL_FRAMES_CHANGED
+DESKTOP_VERIFIED
+
+full3
+LAB_OS 13.8 Linux 6.12.117+deb13-arm64 aarch64 GNU/Linux page=4096
+LAB_XFCE 4.20.1
+LAB_NO_RENDER_NODE
+LAB_RUNNING xfce4-session
+LAB_RUNNING xfwm4
+LAB_RUNNING xfce4-panel
+LAB_RUNNING xfdesktop
+LAB_INPUT_OK
+OpenGL vendor string: Mesa
+OpenGL renderer string: llvmpipe (LLVM 19.1.7, 128 bits)
+OpenGL version string: 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+LAB_GL_FRAMES_CHANGED
+DESKTOP_VERIFIED
+
+replay
+LAB_OS 13.8 Linux 6.12.117+deb13-arm64 aarch64 GNU/Linux page=4096
+LAB_XFCE 4.20.1
+LAB_NO_RENDER_NODE
+LAB_RUNNING xfce4-session
+LAB_RUNNING xfwm4
+LAB_RUNNING xfce4-panel
+LAB_RUNNING xfdesktop
+LAB_INPUT_OK
+OpenGL vendor string: Mesa
+OpenGL renderer string: llvmpipe (LLVM 19.1.7, 128 bits)
+OpenGL version string: 4.5 (Compatibility Profile) Mesa 25.0.7-2+deb13u1
+LAB_GL_FRAMES_CHANGED
+DESKTOP_VERIFIED

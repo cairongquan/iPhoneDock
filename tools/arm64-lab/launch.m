@@ -19,17 +19,22 @@ int main(int argc, const char *argv[]) {
   @autoreleasepool {
     if (argc != 2) return 2;
     NSString *mode = @(argv[1]);
+    BOOL desktop = [mode isEqualToString:@"desktop"];
     BOOL lab = [mode isEqualToString:@"lab"];
     BOOL reject = [mode isEqualToString:@"candidate-test"];
     BOOL online = [mode isEqualToString:@"prepare"];
-    if (!reject && !lab && !online && ![mode isEqualToString:@"build"]) return 2;
+    if (!desktop && !reject && !lab && !online && ![mode isEqualToString:@"build"]) return 2;
     VZVirtualMachineConfiguration *config = [[VZVirtualMachineConfiguration alloc] init];
     VZLinuxBootLoader *boot = [[VZLinuxBootLoader alloc] initWithKernelURL:path(@"Image")];
     boot.initialRamdiskURL = path(reject ? @"exchange/candidate.cpio.gz" : lab ? @"exchange/lab.cpio.gz" : @"boot/initramfs-virt");
     boot.commandLine = reject ? @"console=hvc0 quiet iphonedock.diagnostic=1" : lab ? @"console=hvc0 quiet iphonedock_lab=1" :
         @"console=hvc0 modules=loop,squashfs,virtio_blk,virtio_pci,virtio_net,iso9660 alpine_dev=vda:iso9660 quiet";
+    if (desktop) {
+      boot.initialRamdiskURL = path(@"initrd");
+      boot.commandLine = @"console=hvc0 root=/dev/vda rw panic=2 quiet systemd.run=/usr/local/sbin/desktop-test systemd.run_success_action=poweroff systemd.run_failure_action=poweroff";
+    }
     config.bootLoader = boot;
-    config.CPUCount = lab ? 2 : 4;
+    config.CPUCount = (desktop || lab) ? 2 : 4;
     config.memorySize = (lab ? 1ULL : 6ULL) << 30;
     VZVirtioConsoleDeviceSerialPortConfiguration *serial = [[VZVirtioConsoleDeviceSerialPortConfiguration alloc] init];
     serial.attachment = [[VZFileHandleSerialPortAttachment alloc]
@@ -44,7 +49,7 @@ int main(int argc, const char *argv[]) {
       config.networkDevices = @[net];
     }
     if (!lab && !reject) {
-      id disk = [[VZDiskImageStorageDeviceAttachment alloc] initWithURL:path(@"alpine.iso") readOnly:YES error:&error];
+      id disk = [[VZDiskImageStorageDeviceAttachment alloc] initWithURL:path(desktop ? @"trial.img" : @"alpine.iso") readOnly:!desktop error:&error];
       if (!disk) { NSLog(@"%@",error); return 1; }
       config.storageDevices = @[[[VZVirtioBlockDeviceConfiguration alloc] initWithAttachment:disk]];
       VZVirtioFileSystemDeviceConfiguration *share = [[VZVirtioFileSystemDeviceConfiguration alloc] initWithTag:@"exchange"];

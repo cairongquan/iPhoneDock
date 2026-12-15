@@ -33,7 +33,8 @@ def guest(mode):
                         proc.stdin.write(b'root\n')
                         stage, buf = 1, b''
                     elif stage == 1 and b':~#' in buf:
-                        cmd = ('mount -t virtiofs exchange /mnt && sh /mnt/lab/guest.sh ' +
+                        script = 'guest.sh' if mode == 'desktop' else 'lab/guest.sh'
+                        cmd = ('mount -t virtiofs exchange /mnt && sh /mnt/' + script + ' ' +
                                mode + '; echo GUEST_EXIT=$?; poweroff -f\n')
                         proc.stdin.write(cmd.encode())
                         stage, buf = 2, b''
@@ -57,8 +58,9 @@ def smoke():
         print(marker.decode())
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2 or sys.argv[1] not in ('prepare', 'check', 'kernel', 'lab', 'candidate'):
-        raise SystemExit('Expected prepare, check, kernel or lab')
+    if len(sys.argv) != 2 or sys.argv[1] not in ('prepare', 'check', 'kernel', 'lab', 'candidate', 'desktop'):
+        raise SystemExit('Expected prepare, check, kernel, candidate, desktop or lab')
     if sys.argv[1] != 'lab':
         guest(sys.argv[1])
-    smoke()
+    if sys.argv[1] != 'desktop':
+        smoke()
