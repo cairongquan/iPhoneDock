@@ -1,0 +1,27 @@
+HANDOFF.md
+  s_b9ff2d874031ee::t_ee77f2302dd145 3-4
+STATUS.md
+  s_b9ff2d874031ee::t_052d9dc3e85407 3-4
+TASKS.md
+  s_b9ff2d874031ee::t_aa1b5646192ca5 3-4
+docs/history/README.md
+  s_b9ff2d874031ee::t_36f7c548fa0bb7 67-68
+docs/results/J210-GRAPHICS-FEASIBILITY.md
+  s_b9ff2d874031ee::t_6a9ba49be7c066 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "e3a58946705e2ea145c8de270ee78920fa95ca76",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
