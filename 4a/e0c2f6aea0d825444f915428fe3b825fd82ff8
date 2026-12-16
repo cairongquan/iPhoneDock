@@ -1,0 +1,26 @@
+docs/history/README.md
+  s_b9ff2d874031ee::t_652513ff4d1218 63
+  s_b9ff2d874031ee::t_f0c5e00c47a2c7 64-66
+HANDOFF.md
+  s_b9ff2d874031ee::t_df1d13407305a0 3-4
+STATUS.md
+  s_b9ff2d874031ee::t_9e46ecade7cc7f 3-4
+TASKS.md
+  s_b9ff2d874031ee::t_8b6b57d7d2c6b7 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "4ae0c2f6aea0d825444f915428fe3b825fd82ff8",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
