@@ -1,5 +1,7 @@
 # iPhoneDock · Agent 接手指南
 
+2026-12-16 · 机主优先关注 A12 CPU 与 GPU 的实际渲染性能。先准备同场景软件与硬件渲染对照，核对 Mesa、AGX 和 H11P 的适配条件。真机记录渲染器、帧时间、CPU 占用及持续负载表现，单独验证桌面合成和内屏。持久化保留为后续任务，暂不改分区。
+
 [v0.3.4 · A12 图形审计与 Debian XFCE 实测](docs/results/v0.3.4/README.md) · 本机运行 `bash tools/desktop/run.sh` 复核。2 核虚拟机通过，使用 llvmpipe，4 核曾崩溃。下一步核对 J210 帧缓冲与显示电源域，M1、M2、GPU 加速仍待真机验收。
 
 [到板前检查](docs/results/PRE-J210.md) · 运行 `/usr/bin/python3 tools/preflight/report.py --verify` 复核。默认恢复包禁用 SSH。下一步只读核对开发板与 USB 枚举，原生启动及 M1 仍待验证。
