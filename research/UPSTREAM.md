@@ -1,10 +1,25 @@
-# 上游研究与源码索引
+# J210 上游研究与源码索引
+
+唯一目标为 iPad mini 5 Wi-Fi（J210）。以下上游资料用于复查，不改变本机验收状态。
+
+| 证据 | 能确认的范围 | 下一项核对 |
+|---|---|---|
+| [Orchard v0.3.20](https://github.com/OrchardLinux/orchard/releases/tag/v0.3.20) | 发布记录提到 mini 5 可以启动 | 找到明确对应 J210 的实机日志，核实启动阶段 |
+| [J210 目录](https://github.com/OrchardLinux/orchard/blob/main/docs/devices/j210.md)与[设备页](https://orchardlinux.org/devices/ipad-mini-5-wi-fi/) | 目录标注可安装，设备页仍标记未经验证。USB 网络有驱动绑定，显示为预期支持 | 记录复核时的提交号，分别验证 M1、M2 |
+| [固定源码](../docs/audits/v0.3.0/README.md)与[构建报告](../docs/results/T03-J210-LAB.md) | 可按固定输入复查设备树、内核和模块 | 对比新旧源码，保留原报告 |
+| [图形审计](../docs/results/J210-GRAPHICS-FEASIBILITY.md) | 同芯片设备可作参考 | 对比 J210 与 N841，分别核实 GPU、内屏与外屏 |
+
+[iPad Linux](https://ipadlinux.org/) 用于发现线索。优先核对对应硬件、上游版本和原始日志。[Debian ARM64 桌面](../docs/results/v0.3.4/README.md)作为首套 XFCE 实验基线。
+
+## 历史研究
+
+下列内容保留原始背景，不安排其他机型适配。旧计划见[归档](../docs/history/D79-PLAN.md)。
 
 新增 [T04 独立冷启动调研](BOOT-D79.md)，记录后续检索和固定提交。下方 T01 快照保留原始基线。
 
 调研日期 2026-12-14。下文区分设备配置、作者报告与本项目复测。三个核心仓库的 HEAD 已记录在 [版本快照](upstream.json)。随后 [T01 定向审计](../docs/audits/v0.1/README.md) 追加锁定 OrchardLinux/linux，复核请使用[四仓库清单](../docs/audits/v0.1/sources.json)。下文分支链接适合追踪后续进展。尚无本项目实机复现。
 
-## 1. D79 从哪里开始
+### 1. D79 从哪里开始
 
 [Orchard 仓库](https://github.com/OrchardLinux/orchard) 的 [D79 目录](https://github.com/OrchardLinux/orchard/tree/main/devices/d79) 已有 boot.json、device.toml 和 firmware.json。先看 [设备说明](https://github.com/OrchardLinux/orchard/blob/main/docs/devices/d79.md) 和 [特性字段](https://github.com/OrchardLinux/orchard/blob/main/devices/d79/device.toml)。配置支持该型号不等于成功装机。
 
@@ -13,7 +28,7 @@
 - GPU 桌面、充电控制、USB Host 等仍是缺口。[SE2 安装页](https://orchardlinux.org/devices/iphone-se-2020/) 标记未实测，流程涉及存储分区和再次连接电脑。不能把该安装流程当成无写入的启动测试。
 - [Orchard 兼容矩阵](https://github.com/OrchardLinux/orchard/blob/main/docs/compatibility.md) 和 [XR 页面](https://orchardlinux.org/devices/iphone-xr/) 报告 A12 XR 已有 GPU 桌面、声音、麦克风和充电等成果，摄像头仍缺失。XR 可做对照，不能替 D79 验收。若已有 XR 可作辅助测试，无需先购买。
 
-## 2. 内核、GPU 与电源
+### 2. 内核、GPU 与电源
 
 | 参考 | 已有线索 | 要核对的差异 |
 |---|---|---|
@@ -22,7 +37,7 @@
 | [Asahi AGX](https://asahilinux.org/docs/hw/soc/agx/) | GPU 架构、固件接口、Linux 图形栈的研究参照 | 核对 G12 与后续芯片的 ISA、任务结构、内存管理及固件差异 |
 | [Omarchy A](https://github.com/OrchardLinux/omarchy-a) | [系统集成流程](https://github.com/OrchardLinux/omarchy-a/blob/main/docs/how-it-works.md)、根文件系统和桌面部署 | 独立评估 3 GB 内存压力、启动方式和设备支持范围 |
 
-### GPU 进度容易误读的地方
+#### GPU 进度容易误读的地方
 
 [Cascadia 路线图](https://github.com/rzxvx/Project-Cascadia/blob/main/devices/a13/docs/ROADMAP.md) 的概述滞后于 [GPU 专项实验记录](https://github.com/rzxvx/Project-Cascadia/blob/main/devices/a13/docs/research/gpu.md)。后者报告 2026-11-03 已完成 G5.1 空计算任务。可查 [tools/gpu](https://github.com/rzxvx/Project-Cascadia/tree/main/devices/a13/tools/gpu) 中的 g5compute.py 和 ISA 研究文件。
 
@@ -32,9 +47,9 @@
 | G5.1 | 空任务通过队列并结束 | 不能证明有效计算或绘制 |
 | G5.2–G5.4 | 计算写回、清屏、三角形为后续目标 | 需要分别留存数值校验和画面证据 |
 
-总计划里的 G1–G6 是 iPhoneDock 自身的验收编号。任何上游记录都不能自动推进本地状态。首个关键证据是 D79 的可校验 GPU 任务，之后再判断 Mesa 和应用实测进度。
+历史方案里的 G1–G6 是 iPhoneDock 自身的验收编号。任何上游记录都不能自动推进本地状态。首个关键证据是 D79 的可校验 GPU 任务，之后再判断 Mesa 和应用实测进度。
 
-## 3. 交互与扩展件
+### 3. 交互与扩展件
 
 | 项目 | 借鉴内容 | 边界 |
 |---|---|---|

@@ -1,6 +1,33 @@
 {
   "primaryTarget": "J210",
-  "comparisonTarget": "D79",
+  "activeTargets": [
+    "J210"
+  ],
+  "expected": {
+    "model": "iPad mini 5 Wi-Fi",
+    "modelNumber": "A2133",
+    "productType": "iPad11,1",
+    "board": "J210",
+    "soc": "A12 T8020",
+    "dtb": "t8020-j210.dtb"
+  },
+  "reported": {
+    "model": "iPad mini 5 Wi-Fi",
+    "storageGB": 64,
+    "ipadOSMajor": 26,
+    "jailbroken": true
+  },
+  "verified": true,
+  "measurements": {
+    "productType": "iPad11,1",
+    "hardwareModel": "J210AP",
+    "osVersion": "26.0.1",
+    "osBuild": "23A355",
+    "storageGB": 64,
+    "jailbreakTool": "Dopamine 3.0.13",
+    "jailbreakVerified": true,
+    "jailbreakSSH": "iPadOS OpenSSH 9.7p1, mobile login"
+  },
   "j210": {
     "reported": {
       "model": "iPad mini 5 Wi-Fi",
@@ -27,23 +54,27 @@
       "jailbreakSSH": "iPadOS OpenSSH 9.7p1, mobile login"
     }
   },
-  "expected": {
-    "model": "iPhone SE (2020)",
-    "productType": "iPhone12,8",
-    "board": "D79",
-    "soc": "A13 T8030",
-    "ramGB": 3
-  },
-  "reported": {
-    "iosMajor": 18,
-    "jailbroken": true,
-    "possibleStorageGB": 128
-  },
-  "verified": false,
-  "measurements": {
-    "iosBuild": null,
-    "jailbreakTool": null,
-    "storageGB": null,
-    "dock": null
+  "historicalTargets": {
+    "D79": {
+      "expected": {
+        "model": "iPhone SE (2020)",
+        "productType": "iPhone12,8",
+        "board": "D79",
+        "soc": "A13 T8030",
+        "ramGB": 3
+      },
+      "reported": {
+        "iosMajor": 18,
+        "jailbroken": true,
+        "possibleStorageGB": 128
+      },
+      "verified": false,
+      "measurements": {
+        "iosBuild": null,
+        "jailbreakTool": null,
+        "storageGB": null,
+        "dock": null
+      }
+    }
   }
 }

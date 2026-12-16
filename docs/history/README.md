@@ -70,6 +70,10 @@
 | 62 · 2026-12-16 | 核对 iPad Linux | v0.4.6 有 mini 5 启动报告，板号和 SSH 待核实。J210 安装、GPU、外屏未获实测确认。XR GPU 状态以 Orchard 设备页为准。仅讨论 | [索引](https://ipadlinux.org/) · [J210](https://orchardlinux.org/devices/ipad-mini-5-wi-fi/) |
 | 63 · 2026-12-16 | 同步讨论记录 | HTTPS 认证不可用，改用已有 SSH 授权同步两轮摘要和交接。仅文档，未做设备测试，维持 v0.3.4 | [交接](../../HANDOFF.md) |
 | 64 · 2026-12-16 | 取消安卓备选 | 机主指定 J210 为唯一目标。第 61 轮仅作历史记录。先验证 Linux SSH 重连，再验证内屏 XFCE。仅文档，未操作设备 | [路线图](../../ROADMAP.md) |
+| 65 · 2026-12-16 | 核对 J210 上游进展 | Orchard v0.3.20 明列 mini 5 可启动。J210 目录标注可安装，设备页仍注明未经实测。USB 网络和内屏为预期支持，SSH 与 GPU 仍待验证。仅讨论 | [发布记录](https://github.com/OrchardLinux/orchard/releases/tag/v0.3.20) · [设备目录](https://github.com/OrchardLinux/orchard/blob/main/docs/devices/j210.md) |
+| 66 · 2026-12-16 | Ubuntu 可行性 | 可评估 Ubuntu Base 24.04 LTS ARM64 配 Orchard 内核及 XFCE，尚未在 J210 验证。仅讨论，保留 Debian 基线 | [Ubuntu Base](https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/) |
+| 67 · 2026-12-16 | 发行版选择建议 | 优先验证 J210 原生 Linux SSH 重连，首套桌面复用 Debian XFCE。未做 Ubuntu 同机对比，不能断言内存优势。仅讨论 | [虚拟机验证](../results/v0.3.4/README.md) |
+| 68 · 2026-12-16 | 更新现行文档和设备数据 | 纠正默认硬件与检查脚本仍指向旧设备的问题。统一 J210、M1 SSH 与 M2 Debian XFCE，保留历史方案及原始实测。未操作设备 | [总计划](../../iPhoneDock.md) · [历史方案](D79-PLAN.md) |
 
 前 17 轮于 2026-12-14 按可见项目会话回填，编号为主题顺序。早期尚未建仓的文件编辑没有独立 Git 快照。后续按日期、序号、需求、答复、改动和验证追加。当前提交可用标签或 git log -- docs/history/README.md 定位，后续轮次可补前一轮哈希。纯讨论不必提升项目版本。
 

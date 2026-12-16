@@ -3,7 +3,7 @@
     "id": "01",
     "priority": "P0",
     "module": "原生内核",
-    "acceptance": "D79 关机后无需主机或引导板自主进入原生 Linux，保留内核日志、版本及本地 Shell 证据",
+    "acceptance": "J210 关机后无需主机或引导板自主进入原生 Linux，保留内核日志、版本及本地 Shell 证据",
     "status": "待研究",
     "evidence": []
   },
@@ -91,7 +91,7 @@
     "id": "12",
     "priority": "P0",
     "module": "USB Host",
-    "acceptance": "手机作为主机完成设备枚举与反复插拔",
+    "acceptance": "iPad作为主机完成设备枚举与反复插拔",
     "status": "待研究",
     "evidence": []
   },
@@ -99,7 +99,7 @@
     "id": "13",
     "priority": "P0",
     "module": "外接显示器",
-    "acceptance": "1080p 桌面、热插拔及输入共存，注明实际路径",
+    "acceptance": "J210 输出独立 1080p 桌面，热插拔后恢复，内屏输入与键鼠共存，注明输出路径",
     "status": "待研究",
     "evidence": []
   },
