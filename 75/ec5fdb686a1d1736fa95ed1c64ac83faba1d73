@@ -1,0 +1,55 @@
+AGENTS.md
+  s_b9ff2d874031ee::t_1dd8d8865693ed 3-4,9
+CHANGELOG.md
+  s_b9ff2d874031ee::t_a68f4bf76a2c48 3,6-7
+HANDOFF.md
+  s_b9ff2d874031ee::t_cd75e885f6c7cd 1,3,5,7,9,13,15,17-20,22
+README.md
+  s_b9ff2d874031ee::t_f185bc9e149f62 3,5,7-11,15-18,20
+ROADMAP.md
+  s_b9ff2d874031ee::t_5e272b13ca5672 1,3,5,7-14
+STATUS.md
+  s_b9ff2d874031ee::t_6192dfe25e5e28 1,3,5,7-12,14,16,18
+TASKS.md
+  s_b9ff2d874031ee::t_c889c97488a830 1,3,5,14-21,23,25-26,28,30-33
+compatibility/drivers.json
+  s_b9ff2d874031ee::t_c395e8e166433a 6,94,102
+compatibility/hardware.json
+  s_b9ff2d874031ee::t_eea45ddc6d67cc 3-30,57-78
+docs/J210.md
+  s_b9ff2d874031ee::t_9b55500bda5c3c 3,5,18-19,24-25,30,34
+docs/TEST-REPORT.md
+  s_b9ff2d874031ee::t_2645ea482506ff 3-4,13-14
+docs/history/D79-PLAN.md
+  s_b9ff2d874031ee::t_ceb00d58563a02 1-326
+docs/history/README.md
+  s_b9ff2d874031ee::t_309c62b9429265 73-76
+hardware/RP2350-A1/README.md
+  s_b9ff2d874031ee::t_a0dedee1e34e10 3-4
+iPhoneDock.md
+  s_b9ff2d874031ee::t_ff8d90bf8be94e 1,3,5,7,9-13,15,17,19,21,23,25,27,29,40-41,60,62,64,66-67,86,88,90,92,97,106
+research/BOOT-D79.md
+  s_b9ff2d874031ee::t_3c89f0bbee5a14 3-4
+research/UPSTREAM.md
+  s_b9ff2d874031ee::t_18550b5a731c85 1-16,22,31,40,50,52
+research/ZERO-W.md
+  s_b9ff2d874031ee::t_093542498df53a 3-4
+tools/check.mjs
+  s_b9ff2d874031ee::t_e9908ea7157a94 25-26,57-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "75ec5fdb686a1d1736fa95ed1c64ac83faba1d73",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
