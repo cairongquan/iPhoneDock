@@ -1,0 +1,14 @@
+docs/history/README.md
+  h_6cce38ba83f418 77-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "3e9e236f8839c82eec8368c46ec78ea316bea355",
+  "prompts": {},
+  "humans": {
+    "h_6cce38ba83f418": {
+      "author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
