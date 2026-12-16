@@ -50,7 +50,7 @@ def snapshot():
         obj = plistlib.loads(data) if data else []
         return [obj] if isinstance(obj,dict) else obj
     try:
-        tree = read('-p','IOUSB')
+        tree = read('-l','-p','IOUSB')
         if not tree:
             return {'route':'USB_INVENTORY_UNAVAILABLE'}
         service = read('-r','-c','IOUSBHostDevice')

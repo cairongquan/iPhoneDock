@@ -11,6 +11,7 @@
 | [桌面实验](docs/results/v0.3.4/README.md) | Debian 13.8 ARM64 双核虚拟机运行 XFCE，llvmpipe 软件渲染。四核试验出现过崩溃 | M2 内屏刷新、触控和 GPU 加速 |
 | [上游资料](research/UPSTREAM.md) | 有 mini 5 启动报告及 J210 设备条目 | 此机型和系统构建的完整安装、SSH、独立外屏 |
 
+辅助板已通过 Mac Type-C 只读识别，RP2350、QFN60、4 MB Flash。预装程序的编译目标与商品图品牌不同，USB-A 数据连接和供电待实板原理图核实。USB 计数已修复，尚无 J210 Linux 诊断接口。
 ## 当前阻塞与下一步
 
 先运行 `node tools/check.mjs`，再按 [T03/T04 清单](TASKS.md)核对缺失的模块索引、恢复材料和目标系统兼容性。外部启动所需条件尚未实机确认。默认恢复包禁用 SSH。完成恢复审查前不写入设备。
