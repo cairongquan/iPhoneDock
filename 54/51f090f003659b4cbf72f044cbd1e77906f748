@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_51cbae897e00b5 5
+STATUS.md
+  s_b9ff2d874031ee::t_802adf93bed3fa 14
+docs/history/README.md
+  s_b9ff2d874031ee::t_d16e4479717a7d 79-82
+tools/preflight/report.py
+  s_b9ff2d874031ee::t_581d70bd6aa03c 53
+tools/preflight/test.py
+  s_b9ff2d874031ee::t_5ca6c0e7667c58 6-8,24-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "5451f090f003659b4cbf72f044cbd1e77906f748",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
