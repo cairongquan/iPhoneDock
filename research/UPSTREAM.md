@@ -4,10 +4,10 @@
 
 | 证据 | 能确认的范围 | 下一项核对 |
 |---|---|---|
-| [Orchard v0.3.20](https://github.com/OrchardLinux/orchard/releases/tag/v0.3.20) | 发布记录提到 mini 5 可以启动 | 找到明确对应 J210 的实机日志，核实启动阶段 |
-| [J210 目录](https://github.com/OrchardLinux/orchard/blob/main/docs/devices/j210.md)与[设备页](https://orchardlinux.org/devices/ipad-mini-5-wi-fi/) | 目录标注可安装，设备页仍标记未经验证。USB 网络有驱动绑定，显示为预期支持 | 记录复核时的提交号，分别验证 M1、M2 |
+| [Orchard v0.3.20](https://github.com/OrchardLinux/orchard/releases/tag/v0.3.20) | 发布记录提到 mini 5 可以启动。本机已用 Orchard 工具完成整盘安装和再次启动 | 上游公开日志仍可追溯，不改变本机已记录的启动依赖 |
+| [J210 目录](https://github.com/OrchardLinux/orchard/blob/main/docs/devices/j210.md)与[设备页](https://orchardlinux.org/devices/ipad-mini-5-wi-fi/) | 目录标注可安装，设备页仍标记未经验证。本机 M1、M2 已按当日记录验收 | 继续分别核实 GPU、触控、外屏和独立启动 |
 | [固定源码](../docs/audits/v0.3.0/README.md)与[构建报告](../docs/results/T03-J210-LAB.md) | 可按固定输入复查设备树、内核和模块 | 对比新旧源码，保留原报告 |
-| [图形审计](../docs/results/J210-GRAPHICS-FEASIBILITY.md) | 同芯片设备可作参考 | 对比 J210 与 N841，分别核实 GPU、内屏与外屏 |
+| [图形审计](../docs/results/J210-GRAPHICS-FEASIBILITY.md) | 同芯片设备可作参考。本机桌面目前是软件渲染 | 在当前真机桌面上对比 CPU 与 GPU，再分别核实外屏 |
 
 [iPad Linux](https://ipadlinux.org/) 用于发现线索。优先核对对应硬件、上游版本和原始日志。[Debian ARM64 桌面](../docs/results/v0.3.4/README.md)作为首套 XFCE 实验基线。
 
