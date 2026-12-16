@@ -1,5 +1,7 @@
 # 当前状态 · v0.3.4 · 2026-12-15
 
+J210 硬件加速、Lightning 外屏和独立双屏均未验收。[证据与验收方法](docs/results/J210-GRAPHICS-FEASIBILITY.md)
+
 2026-12-16 · 优先验证 A12 CPU 与 GPU 在相同场景下的渲染性能，内部存储持久化后置。详见[任务](TASKS.md)。
 
 [v0.3.4 · A12 图形审计与 Debian XFCE 实测](docs/results/v0.3.4/README.md) · 本机运行 `bash tools/desktop/run.sh` 复核。2 核虚拟机通过，使用 llvmpipe，4 核曾崩溃。下一步核对 J210 帧缓冲与显示电源域，M1、M2、GPU 加速仍待真机验收。

@@ -1,5 +1,7 @@
 # 任务与交接
 
+- [ ] 对照 N841 与 J210 图形路径，分别记录软件渲染、GPU 合成、内屏及外接输出。[证据与验收方法](docs/results/J210-GRAPHICS-FEASIBILITY.md)
+
 2026-12-16 · 机主优先关注 A12 CPU 与 GPU 的实际渲染性能。先准备同场景软件与硬件渲染对照，核对 Mesa、AGX 和 H11P 的适配条件。真机记录渲染器、帧时间、CPU 占用及持续负载表现，单独验证桌面合成和内屏。持久化保留为后续任务，暂不改分区。
 
 - [x] [PRE-07 至 09](docs/results/v0.3.4/README.md) A12 显示与 GPU 审计、Debian ARM64 启动、XFCE 输入与软件出图。
