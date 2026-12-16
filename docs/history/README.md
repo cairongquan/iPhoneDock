@@ -66,6 +66,9 @@
 | 58 · 2026-12-16 | 推送本轮记录 | 同步 CPU 与 GPU 渲染优先级、任务与交接说明。仅文档变更，保持 v0.3.4 | [交接](../../HANDOFF.md) |
 | 59 · 2026-12-16 | 复核 GPU 和外屏可行性 | XR 有 GPU 桌面上游记录，J210 仍未测。T8020 H11P 走内屏 DSI，没有证据证明 Lightning 外屏或独立双屏可用。纠正此前对日用交付的过高预期 | [J210](https://orchardlinux.org/devices/ipad-mini-5-wi-fi/) |
 | 60 · 2026-12-16 | 归档可行性结论并同步远端 | 汇总同芯片证据、J210 缺口、外屏备选和性能验收方法，同步交接、状态与任务。仅文档更新 | [复核报告](../results/J210-GRAPHICS-FEASIBILITY.md) |
+| 61 · 2026-12-16 | 比较安卓平板路线 | 小米平板 5 有 GPU 加速报告，平板 6 有原厂视频输出和 Linux 移植记录，尚待同机验证原生 Linux 双屏、GPU、键鼠和充电。仅讨论，未调整 J210 路线 | [nabu](https://github.com/Kumar-Jy/xiaomi-nabu-ubuntu) · [pipa](https://pad6-dev.github.io/pipa-status/) |
+| 62 · 2026-12-16 | 核对 iPad Linux | v0.4.6 有 mini 5 启动报告，板号和 SSH 待核实。J210 安装、GPU、外屏未获实测确认。XR GPU 状态以 Orchard 设备页为准。仅讨论 | [索引](https://ipadlinux.org/) · [J210](https://orchardlinux.org/devices/ipad-mini-5-wi-fi/) |
+| 63 · 2026-12-16 | 同步讨论记录 | HTTPS 认证不可用，改用已有 SSH 授权同步两轮摘要和交接。仅文档，未做设备测试，维持 v0.3.4 | [交接](../../HANDOFF.md) |
 
 前 17 轮于 2026-12-14 按可见项目会话回填，编号为主题顺序。早期尚未建仓的文件编辑没有独立 Git 快照。后续按日期、序号、需求、答复、改动和验证追加。当前提交可用标签或 git log -- docs/history/README.md 定位，后续轮次可补前一轮哈希。纯讨论不必提升项目版本。
 

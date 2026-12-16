@@ -1,5 +1,7 @@
 # 当前状态 · v0.3.4 · 2026-12-15
 
+[iPad Linux](https://ipadlinux.org/) 报告 mini 5 可启动，尚未确认板号和 SSH。[J210 上游页面](https://orchardlinux.org/devices/ipad-mini-5-wi-fi/)仍标注安装未经实测。
+
 J210 硬件加速、Lightning 外屏和独立双屏均未验收。[证据与验收方法](docs/results/J210-GRAPHICS-FEASIBILITY.md)
 
 2026-12-16 · 优先验证 A12 CPU 与 GPU 在相同场景下的渲染性能，内部存储持久化后置。详见[任务](TASKS.md)。
