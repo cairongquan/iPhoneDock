@@ -1,5 +1,12 @@
 # 任务与交接
 
+## J210 真机优先任务
+
+- [ ] M1 记录从 Mac 经 USB 网络 SSH 登录原生 Linux 和重连的结果，排除 iPadOS 的 SSH 服务。
+- [ ] M2 在内屏操作 Debian XFCE，记录实际渲染器，单独验证 GPU 加速。
+
+## 支撑研究
+
 - [ ] 查找 Omarchy A v0.4.6 的 mini 5 原始日志，核对 J210、用户空间和 Linux SSH，分别记录证据。
 - [ ] 对照 N841 与 J210 图形路径，分别记录软件渲染、GPU 合成、内屏及外接输出。[证据与验收方法](docs/results/J210-GRAPHICS-FEASIBILITY.md)
 

@@ -1,8 +1,10 @@
 # iPhoneDock · Agent 接手指南
 
-先追溯 [iPad Linux](https://ipadlinux.org/) 收录的 Omarchy A v0.4.6 启动报告，核对板号与启动阶段。安卓平板仅作备选。
+唯一目标设备为机主的 **iPad mini 5 Wi-Fi 64 GB（J210，A12）**。其他机型只作技术参考，不安排适配或验收。
 
-先看图形可行性复核，区分 XR 成果、J210 实测与外屏备选。[证据与验收方法](docs/results/J210-GRAPHICS-FEASIBILITY.md)
+先追溯 [iPad Linux](https://ipadlinux.org/) 收录的 Omarchy A v0.4.6 启动报告，核对板号与启动阶段。
+
+并行复核图形可行性，区分 XR 成果、J210 实测与外屏备选。[证据与验收方法](docs/results/J210-GRAPHICS-FEASIBILITY.md)
 
 2026-12-16 · 机主优先关注 A12 CPU 与 GPU 的实际渲染性能。先准备同场景软件与硬件渲染对照，核对 Mesa、AGX 和 H11P 的适配条件。真机记录渲染器、帧时间、CPU 占用及持续负载表现，单独验证桌面合成和内屏。持久化保留为后续任务，暂不改分区。
 

@@ -69,6 +69,7 @@
 | 61 · 2026-12-16 | 比较安卓平板路线 | 小米平板 5 有 GPU 加速报告，平板 6 有原厂视频输出和 Linux 移植记录，尚待同机验证原生 Linux 双屏、GPU、键鼠和充电。仅讨论，未调整 J210 路线 | [nabu](https://github.com/Kumar-Jy/xiaomi-nabu-ubuntu) · [pipa](https://pad6-dev.github.io/pipa-status/) |
 | 62 · 2026-12-16 | 核对 iPad Linux | v0.4.6 有 mini 5 启动报告，板号和 SSH 待核实。J210 安装、GPU、外屏未获实测确认。XR GPU 状态以 Orchard 设备页为准。仅讨论 | [索引](https://ipadlinux.org/) · [J210](https://orchardlinux.org/devices/ipad-mini-5-wi-fi/) |
 | 63 · 2026-12-16 | 同步讨论记录 | HTTPS 认证不可用，改用已有 SSH 授权同步两轮摘要和交接。仅文档，未做设备测试，维持 v0.3.4 | [交接](../../HANDOFF.md) |
+| 64 · 2026-12-16 | 取消安卓备选 | 机主指定 J210 为唯一目标。第 61 轮仅作历史记录。先验证 Linux SSH 重连，再验证内屏 XFCE。仅文档，未操作设备 | [路线图](../../ROADMAP.md) |
 
 前 17 轮于 2026-12-14 按可见项目会话回填，编号为主题顺序。早期尚未建仓的文件编辑没有独立 Git 快照。后续按日期、序号、需求、答复、改动和验证追加。当前提交可用标签或 git log -- docs/history/README.md 定位，后续轮次可补前一轮哈希。纯讨论不必提升项目版本。
 

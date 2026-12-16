@@ -1,4 +1,6 @@
-# 当前状态 · v0.3.4 · 2026-12-15
+# 当前状态 · v0.3.4 · 2026-12-16
+
+当前只推进 iPad mini 5 Wi-Fi（J210）。M1 与 M2 均待真机验证。
 
 [iPad Linux](https://ipadlinux.org/) 报告 mini 5 可启动，尚未确认板号和 SSH。[J210 上游页面](https://orchardlinux.org/devices/ipad-mini-5-wi-fi/)仍标注安装未经实测。
 

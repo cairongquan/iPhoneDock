@@ -39,7 +39,6 @@
 | 项目 | 借鉴内容 | 边界 |
 |---|---|---|
 | [LinuxRunner](https://github.com/lunaisine/linuxrunner) | iPhone 外屏桌面与手机触摸板切换 | iOS 用户空间兼容层，非原生 Linux；实验性 Metal 桌面的内存要求高于 SE2 |
-| [XDesk](https://github.com/n2ray/xdesk) | 独立外部工作区、键盘、触摸板、遥控器 | Android / Termux:X11，GPL-3.0，先参考交互 |
 | [TouchpadEmulator](https://github.com/CalcProgrammer1/TouchpadEmulator) 及 [Wayland 分支](https://github.com/CFM880/TouchpadEmulator) | PinePhone 等设备输入、uinput 和旋转坐标修正 | 在目标合成器验证焦点、误触、键盘切换 |
 | [InpuDeck](https://github.com/keefeere/InpuDeck) | 全屏和组合输入，蓝牙或 ESP32-S3 HID 桥 | 控制其他设备的范例，不能承担图形渲染或 HDMI 输出 |
 | [wvkbd](https://github.com/jjsullivan5196/wvkbd) | 轻量 wlroots 虚拟键盘 | 需验证中文候选框、组合键和焦点 |
