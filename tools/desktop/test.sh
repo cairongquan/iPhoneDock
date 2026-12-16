@@ -7,6 +7,7 @@ echo LAB_OS "$(cat /etc/debian_version)" "$(uname -srmo)" "page=$(getconf PAGESI
 echo LAB_XFCE "$(dpkg-query -W -f='${Version}' xfce4)"
 test -z "$(find /dev/dri -name 'renderD*' 2>/dev/null || true)"
 echo LAB_NO_RENDER_NODE
+python3 /mnt/elf_pages.py
 dpkg-query -W > /mnt/versions.tsv
 apt-get check >/dev/null
 test -z "$(dpkg --audit)"
