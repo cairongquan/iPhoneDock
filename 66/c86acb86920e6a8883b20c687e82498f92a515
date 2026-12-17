@@ -1,0 +1,39 @@
+tools/j210-dfu-timer.sh
+  s_e556fcb0b83b0a::t_21dc9fdb4e6ca2 1,3-12,14-32,35-39,41-44,46-51,53-57,59-65,67,72-73,79-82
+  s_e556fcb0b83b0a::t_37a0a8fb993202 45
+  s_e556fcb0b83b0a::t_388f1bbaa6c37c 2,13,33-34,40,52,58,66,68-71,74-78
+CHANGELOG.md
+  s_e556fcb0b83b0a::t_e3d728b23b42c7 17
+HANDOFF.md
+  s_e556fcb0b83b0a::t_f099542cb8e32f 49,51-66,68-69,71-79
+  s_e556fcb0b83b0a::t_4ff4ec3babb374 70
+  s_e556fcb0b83b0a::t_4718e46fe955ba 67
+  s_e556fcb0b83b0a::t_b8e994577ae2eb 90
+  s_b9ff2d874031ee::t_72df64cb358521 84,91
+docs/history/README.md
+  s_b9ff2d874031ee::t_4918972cc6045a 171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "66c86acb86920e6a8883b20c687e82498f92a515",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_e556fcb0b83b0a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c08d0bc3-0ff4-482a-8405-fd123ef5b7f4",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
