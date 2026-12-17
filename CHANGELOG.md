@@ -2,7 +2,7 @@
 
 ### 未发布 · J210 文档与检查
 
-- [SMC 调查](docs/results/J210-SMC.md)与触摸优先。首版供电初始化超时，第二版待测。先运行 `sh tools/touch/test-smc.sh`，真机在线后按报告采样。尚未验证手指输入。
+- [SMC 调查](docs/results/J210-SMC.md)与触摸优先。首版供电初始化超时，第二版待测。先运行 `sh tools/touch/test-smc.sh` 和 `sh tools/touch/test-touch.sh`。真机在线后按报告联合采样，先保持第二版不变。尚未验证手指输入。
 - 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
 - 记录 J210 整盘 Debian 再次启动。USB 网络 SSH 登录和会话重连通过，M1 通过。
 - 开始 M2。已安装系统原先没有桌面软件。桌面安装的 SSH 会话超时后，登录通道一度中断。重新启动后 SSH 恢复。内屏 XFCE 打开终端并每秒刷新窗口。M2 通过。软件渲染，输入来源为 SSH。触控不可用。

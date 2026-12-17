@@ -36,3 +36,7 @@ kernel_log | awk -v start="$start" -v stop="$stop" '
 PROBE
 cat smc.awk
 echo "'"
+# Keep SMC results even when the default tree has no touch node.
+echo '('
+cat check.sh
+echo ') || echo "touch_check_exit=$?"'

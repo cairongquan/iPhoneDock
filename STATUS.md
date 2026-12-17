@@ -17,7 +17,7 @@
 
 ## 当前阻塞与下一步
 
-- [SMC 调查](docs/results/J210-SMC.md)与触摸优先。首版供电初始化超时，第二版待测。先运行 `sh tools/touch/test-smc.sh`，真机在线后按报告采样。尚未验证手指输入。
+- [SMC 调查](docs/results/J210-SMC.md)与触摸优先。首版供电初始化超时，第二版待测。先运行 `sh tools/touch/test-smc.sh` 和 `sh tools/touch/test-touch.sh`。真机在线后按报告联合采样，先保持第二版不变。尚未验证手指输入。
 - 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
 
 Debian 已整盘写入，并曾再次启动到内屏 XFCE。M1 已通过 USB 网络 SSH 登录和会话重连。M2 已通过内屏 XFCE、终端命令和窗口刷新。当时为软件渲染，输入来源为 SSH，触控不可用。启动仍需 Mac、DFU 和引导板。

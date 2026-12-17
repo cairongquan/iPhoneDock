@@ -1,7 +1,7 @@
 # Two /proc/interrupts snapshots, prefixed by "sample 1" and "sample 2".
 # Match the mailbox action names, never Linux virtual IRQ numbers.
 $1 == "sample" { s=$2; next }
-$1 == "CPU0" { header[s]=$0; cpus[s]=NF; next }
+$1 ~ /^CPU[0-9]+$/ { header[s]=$1; for(j=2;j<=NF;j++) header[s]=header[s] "," $j; cpus[s]=NF; next }
 s && $1 ~ /^[0-9]+:$/ && cpus[s] {
     if ($0 !~ /(^|[ ,[:space:]])23e408000\.mbox-(recv|send)([,[:space:]]|$)/) next
     which=($0 ~ /23e408000\.mbox-recv/) ? "recv" : "send"
