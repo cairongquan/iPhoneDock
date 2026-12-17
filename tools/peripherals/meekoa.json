@@ -1,0 +1,38 @@
+{
+  "BCM4377B2_21.1.238.6951_PCIE_MeekoA_OS_MUR_20221212.bin": [
+    "brcmbt4377b2-apple,meekoa-m.bin",
+    "bf13720c38093703df69aa7e16b308fa9c2350393d452efc23cd9ab599f75721"
+  ],
+  "BCM4377B2_21.1.238.6952_PCIE_MeekoA_OS_USI_20221212.bin": [
+    "brcmbt4377b2-apple,meekoa-u.bin",
+    "4e5400c71f660a5ef33cd1b2774543d3c7e175caeca62fb063949fe994fb5c45"
+  ],
+  "BCM4377B2_EVTv1_MeekoA_OS_MUR_K_R_20181214.ptb": [
+    "brcmbt4377b2-apple,meekoa-m.ptb",
+    "e00e8526523ca8e984dabe6171f29fe327260bd283055a8db02b73ed5a56543d"
+  ],
+  "BCM4377B2_EVTv1_MeekoA_OS_USI_K_R_20181214.ptb": [
+    "brcmbt4377b2-apple,meekoa-u.ptb",
+    "e00e8526523ca8e984dabe6171f29fe327260bd283055a8db02b73ed5a56543d"
+  ],
+  "P-meekoa_M-DTCK_V-m__m-5.3.txt": [
+    "brcmfmac4377b3-pcie.apple,meekoa-DTCK-m-5.3.txt",
+    "d697e5f66b3b55b0c45ad7130b116a116cc8dd65182bd8563ac60a6ed5c58f6a"
+  ],
+  "P-meekoa_M-DTCK_V-u__m-5.3.txt": [
+    "brcmfmac4377b3-pcie.apple,meekoa-DTCK-u-5.3.txt",
+    "65d16a3523d2991353a20719c70cec80f4940ebd4764103aedd825f5a346fca4"
+  ],
+  "meekoa.clmb": [
+    "brcmfmac4377b3-pcie.apple,meekoa.clm_blob",
+    "6d1e66a4abfea9be5df7aa5035df2bf681f664aaf5336da3eb0f618b0436a2d4"
+  ],
+  "meekoa.trx": [
+    "brcmfmac4377b3-pcie.apple,meekoa.bin",
+    "240420f4097d944788b85708a582a7464b8ff294e05feab6b697cef707dde05f"
+  ],
+  "meekoa.txcb": [
+    "brcmfmac4377b3-pcie.apple,meekoa.txcap_blob",
+    "fe982127d6bb46cc9769726a492eeda0ead161347c963566124336b2e7c2d815"
+  ]
+}

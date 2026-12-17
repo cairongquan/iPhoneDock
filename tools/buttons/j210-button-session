@@ -1,0 +1,34 @@
+#!/bin/sh
+# Run only on the validated board and binary kernel. Never force a module.
+set -eu
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+dir=/usr/local/lib/iphonedock-buttons
+param=/sys/module/j210_keys/parameters/home_id
+desktop() {
+    pgrep -u 1000 -x xfsettingsd >/dev/null && pgrep -u 1000 -x light-locker >/dev/null
+}
+check() {
+    test "$(uname -r)" = 7.3.0-rc1-orchard-apple-16k
+    tr '\000' '\n' </proc/device-tree/compatible |grep -qx apple,j210
+    echo '7211bb0a335c33f49dd502d534a99af373367dd74b19e2d9a9fc1015c615e087  /sys/kernel/notes'|sha256sum -c -
+    echo "a0cac7dc7177aa161ec6ab741b97dd209f5a8afcbfd03571d6c7298f64501a9f  $dir/j210_keys.ko"|sha256sum -c -
+    test "$(modinfo -F vermagic "$dir/j210_keys.ko")" = "$(modinfo -F vermagic apple_z2)"
+    test -d /sys/bus/platform/devices/23e400000.smc/driver
+}
+case ${1:-} in
+ check) check ;;
+ run)
+    check
+    until desktop && [ "$(cat /sys/class/backlight/*/brightness)" -gt 0 ]; do sleep 5; done
+    if [ ! -e "$param" ]; then insmod "$dir/j210_keys.ko"; fi
+    test -w "$param"
+    exec systemd-inhibit --what=handle-power-key --mode=block --who=iPhoneDock \
+         --why='J210 separate Home and power' "$dir/j210-button-session" map ;;
+ map)
+    desktop || exit 1
+    echo 6 > "$param"
+    while desktop && [ -e "$param" ];do sleep 8; done ;;
+ stop)
+    if [ -w "$param" ];then echo 0 > "$param";fi ;;
+ *) exit 2 ;;
+esac

@@ -1,0 +1,16 @@
+[Unit]
+Description=J210 XFCE Home and screen lock buttons
+After=systemd-logind.service display-manager.service
+ConditionPathExists=/sys/bus/platform/devices/23e400000.smc
+
+[Service]
+Type=simple
+ExecStartPre=/usr/local/lib/iphonedock-buttons/j210-button-session check
+ExecStart=/usr/local/lib/iphonedock-buttons/j210-button-session run
+ExecStopPost=/usr/local/lib/iphonedock-buttons/j210-button-session stop
+Restart=on-success
+RestartSec=10s
+TimeoutStopSec=5s
+
+[Install]
+WantedBy=graphical.target

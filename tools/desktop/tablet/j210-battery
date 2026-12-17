@@ -1,0 +1,24 @@
+#!/bin/sh
+# Only ever read the three public power-supply properties.
+power=${POWER_ROOT:-/sys/class/power_supply}
+charge=$(cat "$power/macsmc-battery/capacity" 2>/dev/null)
+status=$(cat "$power/macsmc-battery/status" 2>/dev/null)
+ac=$(cat "$power/macsmc-ac/online" 2>/dev/null)
+case "$status" in
+ Charging) state=充电中 ;;
+ Discharging) state=使用电池 ;;
+ Full) state=已充满 ;;
+ *) state=状态未知 ;;
+esac
+case "$charge" in
+ [0-9]|[1-9][0-9]|100)
+   level=$((charge/10*10))
+   suffix=
+   [ "$status" != Charging ] || suffix=-charging
+   if [ "$ac" = 1 ] && [ "$charge" = 100 ]; then suffix=-charged; fi
+   icon=battery-level-$level$suffix-symbolic
+   text="$charge%" ;;
+ *) icon=battery-missing-symbolic; text='—' ;;
+esac
+[ "$ac" != 1 ] || state="接入电源 · $state"
+printf '<icon>%s</icon><txt><b>%s</b></txt><tool>%s</tool><iconclick>%s/.local/bin/j210-controls</iconclick>\n' "$icon" "$text" "$state" "$HOME"

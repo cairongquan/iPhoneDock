@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+ home) exec wmctrl -k on ;;
+ lock) exec light-locker-command --lock ;;
+ up|down|mute)
+    if ! pactl list short sinks | awk '$2!="auto_null" && $2!="" {ok=1} END {exit !ok}'; then
+       exec notify-send -t 1700 -i audio-volume-muted-symbolic '音频输出不可用' '尚未识别扬声器或耳机'
+    fi
+    case $1 in
+      mute) exec pactl set-sink-mute @DEFAULT_SINK@ toggle ;;
+    esac
+    now=$(LC_ALL=C pactl get-sink-volume @DEFAULT_SINK@ | awk -F/ 'NR==1 {gsub(/[^0-9]/,"",$2); print $2}')
+    case $now in ''|*[!0-9]*) exit 1;; esac
+    if [ "$1" = up ]; then next=$((now+5)); else next=$((now-5)); fi
+    [ "$next" -le 100 ] || next=100
+    [ "$next" -ge 0 ] || next=0
+    pactl set-sink-volume @DEFAULT_SINK@ "$next%"
+    notify-send -t 1000 -i audio-volume-high-symbolic "音量  $next%" ;;
+ *) exit 2 ;;
+esac

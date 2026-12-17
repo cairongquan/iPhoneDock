@@ -1,0 +1,75 @@
+#!/usr/bin/python3
+"""Touch shortcuts for the logged-in XFCE session. Never handles passwords."""
+from pathlib import Path
+import subprocess
+import gi
+gi.require_version('Gtk','3.0')
+from gi.repository import Gtk, Gdk, GLib
+
+BIN = Path.home()/'.local/bin'
+POWER = Path('/sys/class/power_supply')
+def read(name):
+    try:
+        return (POWER/name).read_text().strip()
+    except OSError:
+        return ''
+
+def refresh():
+    capacity = read('macsmc-battery/capacity')
+    status = read('macsmc-battery/status')
+    percent = int(capacity) if capacity.isdecimal() and int(capacity)<=100 else None
+    charge.set_text('电池  —' if percent is None else f'电池  {percent}%')
+    bar.set_fraction((percent or 0)/100)
+    state = {'Full':'已充满','Charging':'充电中','Discharging':'使用电池','Not charging':'未充电'}.get(status,'状态未知')
+    ac = read('macsmc-ac/online')
+    detail.set_text(('已接入电源   ·   ' if ac=='1' else '') + state)
+    return True
+
+def action(button, args):
+    subprocess.Popen([str(x) for x in args])
+    win.destroy()
+
+def tile(icon, title, *args):
+    b=Gtk.Button()
+    row=Gtk.Box(spacing=14)
+    row.pack_start(Gtk.Image.new_from_icon_name(icon,Gtk.IconSize.LARGE_TOOLBAR),False,False,0)
+    row.pack_start(Gtk.Label(label=title),False,False,0)
+    b.add(row)
+    b.connect('clicked',action,args)
+    return b
+
+win=Gtk.Window(title='快捷设置')
+win.set_position(Gtk.WindowPosition.CENTER)
+win.set_resizable(False)
+win.set_border_width(26)
+win.connect('destroy',Gtk.main_quit)
+win.connect('key-press-event',lambda w,e: w.destroy() if e.keyval==Gdk.KEY_Escape else False)
+css=Gtk.CssProvider()
+css.load_from_data(b'button {border-radius:16px; padding:17px 21px; min-width:208px; min-height:39px; font-size:22px;} #charge {font-size:29px; font-weight:700;} progressbar trough,progressbar progress {min-height:9px;border-radius:6px;} progressbar progress {background:#ed6840;}')
+Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(),css,600)
+box=Gtk.Box(orientation=Gtk.Orientation.VERTICAL,spacing=18)
+win.add(box)
+header=Gtk.Box(spacing=40)
+charge=Gtk.Label()
+charge.set_name('charge')
+detail=Gtk.Label()
+header.pack_start(charge,False,False,0)
+header.pack_end(detail,False,False,0)
+box.add(header)
+bar=Gtk.ProgressBar()
+box.add(bar)
+grid=Gtk.Grid(column_spacing=14,row_spacing=14,column_homogeneous=True)
+box.add(grid)
+items=[
+ ('go-home-symbolic','回到桌面',BIN/'j210-keys','home'),
+ ('system-lock-screen-symbolic','锁屏',BIN/'j210-keys','lock'),
+ ('input-keyboard-symbolic','软键盘',BIN/'j210-screen','keyboard'),
+ ('object-rotate-right-symbolic','旋转屏幕',BIN/'j210-screen','cycle'),
+ ('preferences-system-symbolic','系统设置','xfce4-settings-manager'),
+ ('system-shutdown-symbolic','电源菜单','xfce4-session-logout')]
+for i,item in enumerate(items):
+    grid.attach(tile(*item),i%2,i//2,1,1)
+refresh()
+GLib.timeout_add_seconds(30,refresh)
+win.show_all()
+Gtk.main()

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Dedicated profile. Use the local reverse SOCKS connection only while it exists.
+set -eu
+dir="$HOME/.mozilla/iphonedock"
+mkdir -p "$dir"
+umask 077
+if ss -H -lnt |grep -q '127\.0\.0\.1:18481 '; then proxy=1;else proxy=0;fi
+cat >"$dir/user.js.tmp" <<PREFS
+user_pref("network.proxy.type", $proxy);
+user_pref("network.proxy.socks", "127.0.0.1");
+user_pref("network.proxy.socks_port", 18481);
+user_pref("network.proxy.socks_version", 5);
+user_pref("network.proxy.socks_remote_dns", true);
+user_pref("intl.locale.requested", "zh-CN");
+user_pref("browser.shell.checkDefaultBrowser", false);
+user_pref("browser.aboutwelcome.enabled", false);
+user_pref("browser.tabs.inTitlebar", 1);
+user_pref("browser.uidensity", 2);
+user_pref("browser.startup.homepage", "about:home");
+PREFS
+mv "$dir/user.js.tmp" "$dir/user.js"
+export MOZ_USE_XINPUT2=1
+exec firefox-esr --profile "$dir" "$@"
