@@ -1,0 +1,23 @@
+docs/history/README.md
+  s_b9ff2d874031ee::t_0844d0f0aeaa29 167-168
+iphonedock.sh
+  s_b9ff2d874031ee::t_22eeeba2eef316 1-12
+iphonedock_test.sh
+  s_b9ff2d874031ee::t_6f159e15f2ca70 1-12
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "5e3f2a20f8fc1e30d2d24e3a4b08f61fb151154b",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
