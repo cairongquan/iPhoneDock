@@ -1,0 +1,43 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_28a5fb441933d5 3-6
+HANDOFF.md
+  s_b9ff2d874031ee::t_1d1b7e89e219af 3-4
+STATUS.md
+  s_b9ff2d874031ee::t_09afa5bd8ba0cf 3-4
+TASKS.md
+  s_b9ff2d874031ee::t_b2e750c5bd9688 3-4
+docs/history/README.md
+  s_b9ff2d874031ee::t_543091ad6bd289 169-170
+docs/results/J210-DUAL-LAB.md
+  s_b9ff2d874031ee::t_906a3efd72fe50 1-30
+tools/desktop/dual/run.sh
+  s_b9ff2d874031ee::t_ec95e79becf329 1-29
+tools/desktop/dual/test.sh
+  s_b9ff2d874031ee::t_4281c8768b52c1 1-78
+tools/desktop/screenshot.mjs
+  s_b9ff2d874031ee::t_010e85cbd4d5fe 7,9
+tools/touch/check.sh
+  s_b9ff2d874031ee::t_a78f537ff88b3c 14-24
+tools/touch/contacts.py
+  s_b9ff2d874031ee::t_46ee8e7357ae29 1-110
+tools/touch/test-touch.sh
+  s_b9ff2d874031ee::t_5b50ffab86ff76 24-31
+tools/touch/test_contacts.py
+  s_b9ff2d874031ee::t_5f979b6613c485 1-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "863ca45739a2ed9c7eab40770dcaca6a9f2560eb",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
