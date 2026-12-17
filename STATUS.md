@@ -1,4 +1,6 @@
-# J210 当前状态 · v0.3.6
+# J210 当前状态 · v0.3.7
+
+[v0.3.7 · J210 无线总线诊断](docs/results/J210-RADIO.md) · 识别 BCM4377 与端口 2，禁用拓扑离线检查通过。真机未枚举无线网卡。
 
 [v0.3.6 · 触摸启动项与 XFCE 平板界面](docs/results/J210-DESKTOP-INPUT.md) · 新增 ./iphonedock_touch_v2.sh，镜像回读通过，冷启动待验。已调整软键盘和桌面。
 

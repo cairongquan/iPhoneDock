@@ -1,0 +1,30 @@
+// Offline topology only. No supply, pinmux, interrupt routing or PCI ID asserted.
+// Do not enable the port before resolving power, DMA mapping and calibration.
+/dts-v1/;
+/plugin/;
+&pcie0 {
+    #address-cells = <3>;
+    #size-cells = <2>;
+    status = "disabled";
+    pci@2,0 {
+        status = "disabled";
+        device_type = "pci";
+        bus-range = <1 1>;
+        reg = <0x1000 0 0 0 0>;
+        #address-cells = <3>;
+        #size-cells = <2>;
+        ranges;
+        max-link-speed = <2>;
+        // Active low follows the PCIe PERST# convention, not a measured level.
+        reset-gpios = <&pinctrl_ap 106 1>;
+        wifi@0,0 {
+            status = "disabled";
+            reg = <0x10000 0 0 0 0>;
+            device-wake-gpios = <&pinctrl_ap 39 0>;
+        };
+        bluetooth@0,1 {
+            status = "disabled";
+            reg = <0x10100 0 0 0 0>;
+        };
+    };
+};
