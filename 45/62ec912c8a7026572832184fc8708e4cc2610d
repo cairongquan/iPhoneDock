@@ -1,0 +1,29 @@
+tools/touch/candidates.py
+  s_b9ff2d874031ee::t_2615232b13a48f 1-65
+tools/touch/lab/build.sh
+  s_b9ff2d874031ee::t_3c7ff22b10f3f3 1-34
+tools/touch/panel.html
+  s_b9ff2d874031ee::t_00a614d08ca45f 1-88
+tools/touch/smc.awk
+  s_b9ff2d874031ee::t_8f72b9b9d43c06 16-21,24-39,50,58
+tools/touch/test-panel.mjs
+  s_b9ff2d874031ee::t_9f2e6fc44d44bf 1-27
+tools/touch/test-smc.sh
+  s_b9ff2d874031ee::t_05480e6528df36 37,66-77
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "4562ec912c8a7026572832184fc8708e4cc2610d",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
