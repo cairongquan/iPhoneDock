@@ -1,0 +1,41 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_afc37eec0f386a 3-4
+HANDOFF.md
+  s_b9ff2d874031ee::t_8dcb77a750bf6c 3-4
+STATUS.md
+  s_b9ff2d874031ee::t_7bf77a3e4fa266 3-4
+TASKS.md
+  s_b9ff2d874031ee::t_7626df463d4c5e 3-4
+docs/history/README.md
+  s_b9ff2d874031ee::t_7681789a4a469d 172-173
+docs/results/J210-SMC.md
+  s_b9ff2d874031ee::t_7dd09f09c0b9c5 42-53
+tools/touch/check.sh
+  s_b9ff2d874031ee::t_78fafe88dee3cf 14-36
+tools/touch/j210-smc-test.dtso
+  s_b9ff2d874031ee::t_6273de318505a0 1-8
+tools/touch/smc.awk
+  s_b9ff2d874031ee::t_19042a2735acd5 21
+tools/touch/test-smc.sh
+  s_b9ff2d874031ee::t_5b8fa00ff67e0d 78-79
+tools/touch/test-touch.sh
+  s_b9ff2d874031ee::t_c61e856eb9ec22 54-66
+tools/touch/verify-smc-test.sh
+  s_b9ff2d874031ee::t_09036e43a269ea 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "d8347d5d9f74c266c5507c80636b9886a8300204",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
