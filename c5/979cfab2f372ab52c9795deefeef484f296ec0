@@ -1,0 +1,41 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_343f0f7a13eec8 11-14
+HANDOFF.md
+  s_b9ff2d874031ee::t_b90f0bf9dafdb8 1-3
+README.md
+  s_b9ff2d874031ee::t_dede1b450d16dc 3-4,11
+ROADMAP.md
+  s_b9ff2d874031ee::t_bfdcc7d37c3a1d 1-3
+STATUS.md
+  s_b9ff2d874031ee::t_81da280c905a2a 1-3
+TASKS.md
+  s_b9ff2d874031ee::t_83db01aa473711 3-4
+docs/history/README.md
+  s_b9ff2d874031ee::t_2697867b6f3bed 180
+docs/results/J210-RADIO.md
+  s_b9ff2d874031ee::t_239d3808cb7cf9 1-16
+tools/peripherals/j210-board.py
+  s_b9ff2d874031ee::t_6a69d87c019cc7 1-69
+tools/peripherals/j210-radio-draft.dtso
+  s_b9ff2d874031ee::t_9df45332d00bed 1-30
+tools/peripherals/test-radio.sh
+  s_b9ff2d874031ee::t_20829912408991 1-35
+tools/peripherals/wifi-status.sh
+  s_b9ff2d874031ee::t_da5d71720acea5 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "c5979cfab2f372ab52c9795deefeef484f296ec0",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
