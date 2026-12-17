@@ -1,0 +1,45 @@
+iphonedock_net.sh
+  s_b9ff2d874031ee::t_edeb7a5ca470ef 1-14
+tools/buttons/build.sh
+  s_b9ff2d874031ee::t_dc5b25835df473 1-35
+tools/buttons/iphonedock-buttons.service
+  s_b9ff2d874031ee::t_b4d9776b062d62 1-16
+tools/buttons/j210-button-session
+  s_b9ff2d874031ee::t_a270b7b9d4129f 1-34
+tools/buttons/j210_keys.c
+  s_b9ff2d874031ee::t_886f1bd07d449a 1-109
+tools/desktop/tablet/browser.sh
+  s_b9ff2d874031ee::t_a02a12fc8a3009 1-26
+tools/desktop/tablet/j210-battery
+  s_b9ff2d874031ee::t_84cca4359b8c63 1-24
+tools/desktop/tablet/j210-browser
+  s_b9ff2d874031ee::t_842034e11cedbc 1-23
+tools/desktop/tablet/j210-controls
+  s_b9ff2d874031ee::t_81e503d2d8902c 1-75
+tools/desktop/tablet/j210-keys
+  s_b9ff2d874031ee::t_25b490fc693f87 1-21
+tools/desktop/tablet/keys.sh
+  s_b9ff2d874031ee::t_792755ae90011b 1-13
+tools/desktop/tablet/panel.sh
+  s_b9ff2d874031ee::t_830f5af7f72fd4 1-73
+tools/peripherals/meekoa.json
+  s_b9ff2d874031ee::t_14a26c655950e5 1-38
+tools/peripherals/prepare-j210-radio.py
+  s_b9ff2d874031ee::t_e64fc20727b86c 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "edc616b95609ca1695ed47f9f5cffb0183ba2077",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
