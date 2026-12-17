@@ -1,0 +1,76 @@
+TASKS.md
+  s_e556fcb0b83b0a::t_9684682065d15f 27-28
+  s_b9ff2d874031ee::t_88173016395d7b 25
+  s_b9ff2d874031ee::t_7181d0c2d93856 26
+  s_b9ff2d874031ee::t_799444268a2c81 29
+CHANGELOG.md
+  s_b9ff2d874031ee::t_7181d0c2d93856 4
+  s_b9ff2d874031ee::t_88173016395d7b 5
+  s_b9ff2d874031ee::t_a5e017500ca9e1 6
+docs/J210.md
+  s_e556fcb0b83b0a::t_c399c388f84fa9 5,7
+tools/touch/check.sh
+  s_b9ff2d874031ee::t_fb3717a79036fb 1-32
+STATUS.md
+  s_b9ff2d874031ee::t_88173016395d7b 20
+  s_b9ff2d874031ee::t_7181d0c2d93856 21,23-24
+  s_e556fcb0b83b0a::t_f0717dbea3ce81 3
+  s_b9ff2d874031ee::t_c94f4d1266d3d8 25
+tools/touch/j210-touch.dtso
+  s_b9ff2d874031ee::t_94c7110ee11afe 1-55
+docs/results/J210-TOUCH.md
+  s_b9ff2d874031ee::t_7181d0c2d93856 1-21
+  s_b9ff2d874031ee::t_88173016395d7b 22-31
+  s_b9ff2d874031ee::t_7a8797f44dc2ce 32-33
+docs/history/README.md
+  s_e556fcb0b83b0a::t_b2f3eb15d7750d 145
+  s_e556fcb0b83b0a::t_111bbf05b3f518 146
+  s_e556fcb0b83b0a::t_fd9ebc3e122c25 148
+  s_e556fcb0b83b0a::t_c62487094e997c 149
+  s_b9ff2d874031ee::t_ff764dae22cf44 150
+  s_e556fcb0b83b0a::t_9dd5f9c964e63e 144
+  s_e556fcb0b83b0a::t_c693f176f7455d 147
+  s_b9ff2d874031ee::t_55863f83478d32 152
+  s_e556fcb0b83b0a::t_f60f7d16a4f573 142
+  s_b9ff2d874031ee::t_7181d0c2d93856 151
+  s_e556fcb0b83b0a::t_daa7dc3cbfcdfd 154
+  s_b9ff2d874031ee::t_88173016395d7b 153
+  s_b9ff2d874031ee::t_7215166b8ea1a2 155
+  s_b9ff2d874031ee::t_b356f6a3d749c2 143,156-162
+HANDOFF.md
+  s_b9ff2d874031ee::t_298edfbb3504dd 54-55
+docs/results/J210-SMC.md
+  s_b9ff2d874031ee::t_f129bc4f39dbda 1-41
+tools/touch/irq.awk
+  s_b9ff2d874031ee::t_9467b9e8882bfa 1-22
+tools/touch/observe.sh
+  s_b9ff2d874031ee::t_086f7757603875 1-38
+tools/touch/smc.awk
+  s_b9ff2d874031ee::t_ecc4603d44d5fc 1-51
+tools/touch/test-smc.sh
+  s_b9ff2d874031ee::t_0691a4e51e4acb 1-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "1845018289fc19d5d58710ae9b4c0200158bf657",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_e556fcb0b83b0a": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c08d0bc3-0ff4-482a-8405-fd123ef5b7f4",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
