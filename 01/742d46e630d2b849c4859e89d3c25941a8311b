@@ -1,0 +1,37 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_be92ca166660e8 3-4,7,25
+HANDOFF.md
+  s_b9ff2d874031ee::t_0732f3e3bb337c 3-4,11,13
+README.md
+  s_b9ff2d874031ee::t_0b9f1d8ca9eec6 3-4,9
+ROADMAP.md
+  s_b9ff2d874031ee::t_ab4920594db75d 3-4,9
+STATUS.md
+  s_b9ff2d874031ee::t_d171a44d79c3f6 3-4,11,13
+TASKS.md
+  s_b9ff2d874031ee::t_2896705c43a9da 3-4,11,13
+docs/history/README.md
+  s_b9ff2d874031ee::t_e71ee6f304c02f 184-186
+docs/results/J210-DESKTOP-INPUT.md
+  s_b9ff2d874031ee::t_e5419ec1bfb630 21
+docs/results/J210-P0.md
+  s_b9ff2d874031ee::t_10cfb093452613 1-40
+docs/results/J210-TABLET.md
+  s_b9ff2d874031ee::t_6f58110efe891d 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "01742d46e630d2b849c4859e89d3c25941a8311b",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
