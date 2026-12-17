@@ -1,6 +1,6 @@
 # J210 接手指南 · v0.3.8
 
-[当前启动与 P0 实测](docs/results/J210-P0.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认验证 Wi-Fi 总线，回退 `./iphonedock_test.sh touch-v2`。Firefox 键盘实测通过，下一步用 tools/peripherals/wifi-status.sh 复查内置网卡。
+[当前启动与 P0 实测](docs/results/J210-P0.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认验证 Wi-Fi 总线，回退 `./iphonedock_test.sh touch-v2`。Firefox 软键盘通过。无线测试项已启动，DART2 正常初始化，仅发现根端口，下一步核查 WLAN 供电与复位时序。
 
 [12 月 18 日实机更新](docs/results/J210-TABLET.md) · 已确认 Home 和锁屏，GTK 收到输入，Firefox 经 USB 上网。优先核实 WLAN 供电和 DART，复查 tools/peripherals/wifi-status.sh。未识别声卡，冷启动待验。
 
