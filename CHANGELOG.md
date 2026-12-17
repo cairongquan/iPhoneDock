@@ -1,5 +1,7 @@
 # 变更记录
 
+[12 月 18 日实机更新](docs/results/J210-TABLET.md) · 已确认 Home 和锁屏，GTK 收到输入，Firefox 经 USB 上网。优先核实 WLAN 供电和 DART，复查 tools/peripherals/wifi-status.sh。未识别声卡，冷启动待验。
+
 **最新实机** · [第三版 SMC 与 Z2 复测](docs/results/J210-SMC.md)。机主确认 XFCE 手指触摸可用，Z2 中断从 15 增至 430。当前为临时 9D 模块。下次用 `./iphonedock_touch_v2.sh` 验证独立项，不自动重启。
 
 [横屏、软键盘与外设](docs/results/J210-DESKTOP-INPUT.md) · XFCE 已横屏，Onboard 窗口已显示。锁屏后切横屏可能需要重新呼出键盘。未枚举 Wi-Fi、蓝牙和声卡。
