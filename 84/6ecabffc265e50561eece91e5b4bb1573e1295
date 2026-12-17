@@ -1,0 +1,35 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_47c419806c82ca 3
+HANDOFF.md
+  s_b9ff2d874031ee::t_11cb8659fc4d25 3
+README.md
+  s_b9ff2d874031ee::t_884b44d3942b9c 3
+ROADMAP.md
+  s_b9ff2d874031ee::t_5cfb48dfd91278 3
+STATUS.md
+  s_b9ff2d874031ee::t_3a03a0e3f15b8d 3
+TASKS.md
+  s_b9ff2d874031ee::t_2306b189de891a 3
+docs/history/README.md
+  s_b9ff2d874031ee::t_749deae14651c9 188-189
+docs/results/J210-P0.md
+  s_b9ff2d874031ee::t_b5ee15796128bd 45-60
+tools/launch/share-usb
+  s_b9ff2d874031ee::t_e510a3d85a248a 9-31,37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "846ecabffc265e50561eece91e5b4bb1573e1295",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
