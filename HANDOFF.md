@@ -46,22 +46,49 @@ node tools/check.mjs
 
 ## 重新启动已安装 Debian
 
-仅在机主确认后进行。
+仅在机主确认后进行。确认内容至少包括：目标是重新启动已安装 Debian，恢复路径仍是 DFU 后用 Finder/iTunes 还原，数据风险是当前系统可能暂时起不来，以及 Finder 还原会抹掉现有 Debian。未确认前只做只读核对，不进 DFU，不发送启动命令。
 
-1. 已安装系统如果还在运行，直接 `orchard launch` 会立即退出。需要带已安装内核入口重新等待 DFU。
-2. 整盘后不会再出现 iPadOS 或 Apple 标志。启动器若在等待这些画面，说明路径不对。
-3. 已验证的入口顺序是：先在 Mac 上进入全黑 DFU，再改接到引导板 USB-A，等待入口完成，再接回 Mac。Mac 随后应看到已完成入口的 DFU，然后再发送 Debian 启动命令。
-4. 启动后先确认 USB 产品回到 Debian，再恢复主机静态地址，最后做 SSH。DHCP 未分配时不要把链路本地地址当成网络已恢复。
+这台 iPad 不会自己开机进入 Debian。按键重启、拔插 USB、只接 Mac，都不能代替下面的完整启动链。官方 `~/.local/bin/orchard` 保持未改。实际启动用忽略目录里的修补启动器 `diagnostics/orchard-patched/orchard`。官方 0.4.20 曾把 Mac 掉线码当成启动失败，并在修补 iBoot 起来之前就结束等待。
+
+### 先判断现在该不该启动
+
+1. 运行 `orchard devices` 和 USB 枚举。已安装 Debian 在跑时，应看到 Linux、已安装、产品名 Debian，串口通常是 `/dev/cu.usbmodem*` 之一。
+2. 若 Debian 已在跑，不要启动。先恢复 SSH。直接 `orchard launch` 会因系统已在运行而立即退出。
+3. 若 Mac 什么都没枚举到，先请机主报告屏幕、线缆和引导板是否接着。不要连续盲按，也不要先重装。
+4. 若只看到引导板，说明 iPad 当前不在 Mac 的数据通路上。先确认 iPad 是否已接回 Mac。
+5. 若看到未完成入口的 DFU，先做引导板入口，不要直接发送启动命令。
+
+### 完整步骤
+
+1. **接线准备。** 引导板 Type-C 接到这台 Mac。iPad 先用数据线接到这台 Mac。引导板 USB-A 先空着。若 Mac 弹出更新或还原，点取消。
+2. **启动修补启动器并等待。** 已安装系统如果还在或刚掉线，使用：
+   `diagnostics/orchard-patched/orchard launch --entry debian-22a31a18-7.3.0-rc1-orchard-apple-16k --wait 0 --log diagnostics/j210-install/launch-relaunch.log`
+   `--wait 0` 表示一直等 DFU。原始日志只留在忽略目录。
+3. **在 Mac 上进入全黑 DFU。** mini 5 有 Home 键。iPad 先接在这台 Mac 上，不要先接引导板。同时按住 Home 和顶部电源键约 10 秒，松开电源键，继续按住 Home 约 10 秒。成功时屏幕保持全黑。出现 Apple 标志、恢复模式线缆画面或亮着的背光，都还不是 DFU。若当前已经停在恢复模式，仍用同一套按键；若仍回到恢复画面，先拔线，按住 Home 再插回 Mac，继续按住 Home 约 10 到 15 秒。按键计时可用 `tools/j210-dfu-timer.sh`，备用插线计时加 `--plug`。脚本只报时，不向设备发送命令。`orchard devices` 应显示 DFU。未完成入口的 DFU 还不能启动。
+4. **做引导板入口。** 屏幕保持全黑。从 Mac 拔下 iPad，接到引导板 USB-A，等待几秒。紫色常亮不能当作入口成功。成功后把 iPad 接回这台 Mac。Mac 应看到已完成入口的 pwned DFU。启动器界面若仍提示等待 iPadOS、Trust 或 Apple 标志，不要照做。整盘后不会再回到 iPadOS。
+5. **让启动器走完已验证启动链。** 看到 pwned DFU 后，修补启动器应依次准备并发送修补 iBSS、等待修补 iBoot、发送设备树和 m1n1，再送出上述 Debian 启动命令。成功标志是日志出现该 entry 的 start command sent，并且随后 USB 产品回到 Debian。大约 20 秒后复查 `orchard devices`。
+6. **恢复主机 USB 网络和 SSH。** Debian 起来后，Mac 上对应 USB 网卡常常停在链路本地地址。需要本机管理员授权，把该网卡写成 `172.16.42.2/30`。设备端保持 `172.16.42.1/30`。然后再 ping 和密钥 SSH。串口登录提示只证明控制台还在。登录账户和口令只在忽略目录，不写进仓库。
+7. **确认桌面。** SSH 可用后，核对 XFCE 会话是否仍在。M2 已通过，但重新启动后仍要再看内屏是否回到桌面。触控仍然不可用，操作继续走 SSH。
+
+### 已经踩过的坑
+
+- 未完成入口就启动，会反复失败。先确认 pwned DFU。
+- 启动器提示 “Hold the Home and power buttons until the Apple logo appears” 时，整盘后不要按这个提示去等 Apple 标志。
+- 2026-12-17 有一次 pwned DFU 启动在 m1n1 代理超时处停下，没有送出 Debian 启动命令。随后设备停在 m1n1 代理，再次 launch 仍超时，之后 Mac 不再枚举到设备。遇到这种情况，先停下来核对屏幕和接线，再在确认后从全黑 DFU 重做入口。不要把它写成系统盘已被清空。
+- 若启动器提示 ChatGPT 或其他程序占用 iPad，先停掉占用 USB 的会话，再重试。
+- 主机 DHCP 经常配不好 USB 网卡。链路本地地址不能当成网络已恢复。
 
 ## 下一项工作
 
 - [SMC 调查](docs/results/J210-SMC.md)与触摸优先。首版供电初始化超时，第二版待测。先运行 `sh tools/touch/test-smc.sh` 和 `sh tools/touch/test-touch.sh`。真机在线后按报告联合采样，先保持第二版不变。尚未验证手指输入。
+- 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
 
 1. 若当前 SSH 可用，下一步在这台已运行的 XFCE 桌面上比较 CPU 软件渲染与 GPU 路径。先记录 `/dev/dri`、实际渲染器、CPU 占用、帧时间和温度。`/dev/dri/card0` 存在不能单独证明硬件加速。对照 [图形复核](docs/results/J210-GRAPHICS-FEASIBILITY.md) 和总计划的 G1 到 G6。
 2. 触控、外屏、充电、Wi-Fi 和独立启动另验。独立启动仍要先取得 DFU 和引导板操作确认。
 3. USB 网卡 DHCP 自动配址尚未通过。拔插后仍要检查主机地址。
 4. 上游 mini 5 启动日志追溯、模块索引和恢复材料可离线补，但不要压过当前真机图形对照。
-5. 项目版本保持 v0.3.5，除非机主要求提升版本。普通文档更新提交后按 [推送规则](docs/PUSH.md) 同步，不打新版本标签。
+5. 系统重新起来之前，先按上面的完整启动步骤恢复已安装 Debian。GPU 对照排在这之后。
+6. 项目版本保持 v0.3.5，除非机主要求提升版本。普通文档更新提交后按 [推送规则](docs/PUSH.md) 同步，不打新版本标签。
 
 ## 不要做
 
