@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: GPL-2.0+ OR MIT
+// Hypothesis only: keep the existing PMGR SMC I2C domain attached to
+// the SMC consumer for the J210 comparison. No global power policy change.
+/dts-v1/;
+/plugin/;
+&smc {
+    power-domains = <&ps_smc_i2cm1>;
+};

@@ -11,6 +11,29 @@ if [ ! -r "$tree/aliases/touchscreen0" ] || [ "$(tr -d '\000' < "$tree/aliases/t
     exit 3
 fi
 echo TOUCH_TREE_PRESENT
+domain="$tree/soc/power-management@23d200000/power-controller@88048"
+if cmp -s "$domain/phandle" "$tree/soc/smc@23e400000/power-domains"; then
+    echo SMC_I2CM1_LINK_PRESENT
+else
+    echo SMC_I2CM1_LINK_NOT_CONFIRMED
+fi
+state="$sys/kernel/debug/pm_genpd/smc-i2cm1/current_state"
+if [ -r "$state" ]; then
+    case "$(cat "$state")" in
+        on) echo SMC_I2CM1_ON;;
+        off-*) echo SMC_I2CM1_OFF;;
+        *) echo SMC_I2CM1_UNKNOWN;;
+    esac
+fi
+for zone in "$sys"/class/thermal/thermal_zone*; do
+    [ -r "$zone/type" ] && [ "$(cat "$zone/type")" = macsmc-battery ] || continue
+    if [ -r "$zone/mode" ]; then
+        case "$(cat "$zone/mode")" in
+            disabled) echo BATTERY_THERMAL_DISABLED;;
+            enabled) echo BATTERY_THERMAL_ENABLED;;
+        esac
+    fi
+done
 for pair in sio:dma-controller@236400000 spi:spi@23510c000; do
     state=missing
     for device in "$sys"/bus/platform/devices/*; do

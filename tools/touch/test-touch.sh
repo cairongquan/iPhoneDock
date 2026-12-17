@@ -51,3 +51,16 @@ mkdir -p "$dev/input/input2/event4" "$dev/input/input3/event5"
 expect 0 "input node event4"
 expect 0 "input node event5"
 echo 'OK board, alias lookup, binding, missing and multiple input nodes'
+
+expect 0 SMC_I2CM1_LINK_NOT_CONFIRMED
+pm="$tree/soc/power-management@23d200000/power-controller@88048"
+smc="$tree/soc/smc@23e400000"
+zone="$tmp/sys/class/thermal/thermal_zone3"
+mkdir -p "$pm" "$smc" "$zone"
+printf 'macsmc-battery' >"$zone/type"
+echo disabled >"$zone/mode"
+echo reference >"$pm/phandle"
+cp "$pm/phandle" "$smc/power-domains"
+expect 0 SMC_I2CM1_LINK_PRESENT
+expect 0 BATTERY_THERMAL_DISABLED
+echo 'OK domain link and thermal status'

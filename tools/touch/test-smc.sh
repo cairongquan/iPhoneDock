@@ -75,3 +75,5 @@ for expected in 'rail_send_failure write rLD5 rc=-110' 'reply_timeout read CHCE 
 done
 case "$out" in *hidden*) exit 1;; esac
 echo 'OK candidate SMC format and regulator lookup'
+echo '[    1.024533] macsmc controller: Command timed out (4230415400025010)' | awk -f smc.awk | grep -q 'reply_timeout read B0AT'
+echo 'OK J210 battery temperature read'

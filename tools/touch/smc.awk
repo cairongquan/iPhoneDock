@@ -18,6 +18,7 @@ BEGIN {
     key["42534643"]="BSFC"
     key["43485343"]="CHSC"
     key["42304156"]="B0AV"
+    key["42304154"]="B0AT"
     key["4230524d"]="B0RM"
     op["10"]="read"; op["11"]="write"; op["13"]="info"; op["20"]="rw"
 }
