@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: GPL-2.0+ OR MIT
+// J210 22G100 ADT /arm-io/spi3/multi-touch, K1F1A,2.
+// Reference: OrchardLinux/linux t8020-ipad8.dtsi (dr1408, Henrik Klee).
+// Experimental. Apply only to a verified J210 base before the loader copies calibration.
+/dts-v1/;
+/plugin/;
+
+&{/aliases} {
+    touchscreen0 = "/soc/spi@23510c000/touchscreen@0";
+};
+
+&smc {
+    regulators {
+        compatible = "apple,t8020-smc-regulator";
+        j210_ana: touch-ana { regulator-name = "touch-ana"; };
+        j210_ldo: touch-ldo { regulator-name = "touch-ldo"; };
+    };
+};
+
+&pinctrl_ap {
+    j210_sync: touch-display-sync-active-pins {
+        pinmux = <0x20039 0x2003a>;
+    };
+};
+
+&spi3 {
+    #address-cells = <1>;
+    #size-cells = <0>;
+    cs-gpios = <&pinctrl_ap 51 1>;
+    dmas = <&sio 0x1a>;
+    dma-names = "tx";
+    status = "okay";
+
+    touchscreen@0 {
+        compatible = "apple,j210-touchscreen", "apple,j171a-touchscreen";
+        reg = <0>;
+        spi-max-frequency = <2666667>;
+        spi-cpol;
+        spi-cpha;
+        apple,z2-no-init-ack;
+        apple,spi-full-duplex-descriptor;
+        interrupts-extended = <&pinctrl_ap 208 2>;
+        reset-gpios = <&pinctrl_ap 27 1>;
+        pinctrl-names = "display-sync-active";
+        pinctrl-0 = <&j210_sync>;
+        display-sync-gpios = <&pinctrl_ap 57 0>;
+        display-sync1-gpios = <&pinctrl_ap 58 0>;
+        ana-supply = <&j210_ana>;
+        core-supply = <&j210_ldo>;
+        clocks = <&touchclk>;
+        firmware-name = "apple/dfrmtfw-j210-k1f1a-2.bin";
+        touchscreen-size-x = <1536>;
+        touchscreen-size-y = <2048>;
+    };
+};

@@ -51,6 +51,8 @@ node tools/check.mjs
 
 ## 下一项工作
 
+- [SMC 调查](docs/results/J210-SMC.md)与触摸优先。首版供电初始化超时，第二版待测。先运行 `sh tools/touch/test-smc.sh`，真机在线后按报告采样。尚未验证手指输入。
+
 1. 若当前 SSH 可用，下一步在这台已运行的 XFCE 桌面上比较 CPU 软件渲染与 GPU 路径。先记录 `/dev/dri`、实际渲染器、CPU 占用、帧时间和温度。`/dev/dri/card0` 存在不能单独证明硬件加速。对照 [图形复核](docs/results/J210-GRAPHICS-FEASIBILITY.md) 和总计划的 G1 到 G6。
 2. 触控、外屏、充电、Wi-Fi 和独立启动另验。独立启动仍要先取得 DFU 和引导板操作确认。
 3. USB 网卡 DHCP 自动配址尚未通过。拔插后仍要检查主机地址。

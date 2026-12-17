@@ -22,8 +22,11 @@
 
 ## 下一步
 
-- [ ] 若 SSH 不通，先只读核对 USB 产品和网卡地址。主机停在链路本地地址时，先恢复静态地址，再测登录。不要先拔线或进 DFU。
-- [ ] T08 在当前真机 XFCE 上对比 CPU 软件渲染与 GPU。记录渲染节点、实际渲染器、CPU 占用、帧时间和温度。按[图形复核](docs/results/J210-GRAPHICS-FEASIBILITY.md)和[总计划](iPhoneDock.md)推进 G1 到 G6。
+- [SMC 调查](docs/results/J210-SMC.md)与触摸优先。首版供电初始化超时，第二版待测。先运行 `sh tools/touch/test-smc.sh`，真机在线后按报告采样。尚未验证手指输入。
+- 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
+
+- [ ] 系统起来后，若 SSH 不通，先只读核对 USB 产品和网卡地址。主机停在链路本地地址时，先恢复静态地址，再测登录。
+- [ ] T08 在真机 XFCE 重新起来后，对比 CPU 软件渲染与 GPU。记录渲染节点、实际渲染器、CPU 占用、帧时间和温度。按[图形复核](docs/results/J210-GRAPHICS-FEASIBILITY.md)和[总计划](iPhoneDock.md)推进 G1 到 G6。
 - [ ] T08 分别测内屏刷新、桌面合成、应用、内存、持续负载及温控。`/dev/dri` 存在不能单独提升 GPU 状态。
 - [ ] 单独核验 USB 网卡 DHCP 自动配址。拔插后的主机地址恢复仍要复查。
 
