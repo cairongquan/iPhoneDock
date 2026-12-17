@@ -1,10 +1,12 @@
 # J210 路线图 · v0.3.8
 
+[当前启动与 P0 实测](docs/results/J210-P0.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认验证 Wi-Fi 总线，回退 `./iphonedock_test.sh touch-v2`。Firefox 键盘实测通过，下一步用 tools/peripherals/wifi-status.sh 复查内置网卡。
+
 [v0.3.8 · 扬声器核查与方向适配](docs/results/J210-AV.md) · 已安装方向判断与手动回退。扬声器、自动旋转、Wi-Fi 尚未在实机打通，GPU 暂缓。
 
 [v0.3.7 · J210 无线总线诊断](docs/results/J210-RADIO.md) · 识别 BCM4377 与端口 2，禁用拓扑离线检查通过。真机未枚举无线网卡。
 
-[v0.3.6 · 触摸启动项与 XFCE 平板界面](docs/results/J210-DESKTOP-INPUT.md) · 新增 ./iphonedock_touch_v2.sh，镜像回读通过，冷启动待验。已调整软键盘和桌面。
+[v0.3.6 · 触摸启动项与 XFCE 平板界面](docs/results/J210-DESKTOP-INPUT.md) · 新增 ./iphonedock_test.sh touch-v2，镜像回读通过，冷启动待验。已调整软键盘和桌面。
 
 [v0.3.5 离线验证](docs/results/J210-V035.md) · 两个驱动目标在历史 ARM64 基线上编译通过。该轮仅验证编译。
 

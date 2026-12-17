@@ -12,7 +12,7 @@
 
 ## 临时网络
 
-Mac 在项目根目录运行 ./iphonedock_net.sh，保留终端，完全退出 Firefox 后从左侧重开。Ctrl+C 或 USB 断开结束。只将设备 127.0.0.1:18481 作为反向 SOCKS 入口，设备本地进程均可使用，未修改 Mac 默认路由。只给专用 Firefox 配置自动选择代理，不为系统所有应用联网。使用已有 Orchard 主机记录，异常时停止。实测 HTTPS Debian 200、Firefox 窗口加载 Debian。后续复查有超时，重试恢复 200。另用临时端口验证脚本监听及退出释放。
+Mac 在项目根目录运行 ./iphonedock.sh --net，保留终端，完全退出 Firefox 后从左侧重开。Ctrl+C 或 USB 断开结束。只将设备 127.0.0.1:18481 作为反向 SOCKS 入口，设备本地进程均可使用，未修改 Mac 默认路由。只给专用 Firefox 配置自动选择代理，不为系统所有应用联网。使用已有 Orchard 主机记录，异常时停止。实测 HTTPS Debian 200、Firefox 窗口加载 Debian。后续复查有超时，重试恢复 200。另用临时端口验证脚本监听及退出释放。
 
 ## 无线仍优先
 
