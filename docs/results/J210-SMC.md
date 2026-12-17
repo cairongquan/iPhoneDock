@@ -69,3 +69,11 @@ SIO 和 SPI 已绑定。Z2 在 2.71 秒短暂注册输入设备，11.75 秒以 -
 历史内核树 6f022a99，Alpine clang 19.1.7。原模块与重建基线的 .text SHA-256 均为 ab1f10e01a2002b811ff46a1534ad2e2fe2cb6693e2dd44ff04164035c0262cb，未定义符号列表相同。候选 .text 为 54165e224a4d5a8ec18031c7e6fc628b37edaeec86478a2a90313f82f31393e5。三者 vermagic 一致，完整模块散列不同。历史树 olddefconfig 有差异，缺 Module.symvers，modpost 允许警告。候选新增 of_device_is_compatible 依赖，不能据此认定可加载。
 
 下一步先核对目标内核导出符号和构建配置，匹配后另行授权实机试验。验收依次检查绑定保持、手指触发中断、连续多点坐标与抬手事件、XFCE 点击。未安装候选，原启动项不变。
+
+## 2026-12-17 · J210 9D 候选首次实机绑定
+
+机主同意一次临时换入。运行内核 7.3.0-rc1-orchard-apple-16k 对候选全部 120 个未定义符号均有导出记录，含新增 of_device_is_compatible。原驱动无绑定且引用计数为零，核对磁盘原件、候选 SHA-256 和 vermagic 后正常卸载原模块，从 tmpfs 加载候选一次，未强载。候选 SHA-256 为 71f5830a85581b689910c7b5d34d548f223510ae83ad5cceaaa6560fba073946。临时文件及目录已删除。原模块和启动项未改，重启不会保留修正。若需恢复，正常重启选原 SMC 测试项即可回到原模块。
+
+- 784.32 秒注册手指设备，793.32 秒注册笔设备，spi0.0 保持绑定 apple-z2。此次未复现 -71。udev 标注 ID_INPUT_TOUCHSCREEN=1，Xorg 用 libinput 添加 TOUCHSCREEN。显示名 iPad 8 Touchscreen 来自兼容驱动，实际设备仍为 J210。笔设备注册不代表笔功能通过。
+- 本次 event2 是手指，event3 是笔。触摸中断 apple-z2-irq 为 GPIO 208、IRQ 65。三个观察窗口（25、60 和 45 秒）内 IRQ 合计保持 15，未读到手指事件。尚无同时段操作确认，不能认定手指测试失败或通过。
+- 下一次采样先按设备名和 SPI 路径重新定位节点，机主同步点按、滑动和抬手。对比中断增量、ABS_MT_TRACKING_ID、X/Y 和 SYN_REPORT。若无中断先查控制器上报与 GPIO，若有中断无事件再查包解析，若有事件再看桌面映射。未进行第二次重载。
