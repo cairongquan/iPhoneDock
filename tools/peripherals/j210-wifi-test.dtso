@@ -1,0 +1,41 @@
+// J210 bus enumeration only. No regulator guesses, board calibration or PCI IDs.
+// Port and GPIO numbers from 22G100. Bus routing follows T8020 XS and iPad 8.
+/dts-v1/;
+/plugin/;
+&pinctrl_ap {
+    j210_clkreq: j210-wifi-clkreq-pins {
+        pinmux = <0x10065>; // APPLE_PINMUX(101, 1)
+    };
+};
+&dart_apcie2 { status = "okay"; };
+&pcie0 {
+    #address-cells = <3>;
+    #size-cells = <2>;
+    iommu-map = <0x100 &dart_apcie2 0 1>;
+    iommu-map-mask = <0xff00>;
+    pinctrl-0 = <&j210_clkreq>;
+    pinctrl-names = "default";
+    status = "okay";
+    j210_port: pci@2,0 {
+        device_type = "pci";
+        reg = <0x1000 0 0 0 0>;
+        bus-range = <1 1>;
+        max-link-speed = <2>;
+        reset-gpios = <&pinctrl_ap 106 1>;
+        #address-cells = <3>;
+        #size-cells = <2>;
+        ranges;
+        interrupt-controller;
+        #interrupt-cells = <1>;
+        interrupt-map-mask = <0 0 0 7>;
+        interrupt-map = <0 0 0 1 &j210_port 0 0 0 0>,
+                        <0 0 0 2 &j210_port 0 0 0 1>,
+                        <0 0 0 3 &j210_port 0 0 0 2>,
+                        <0 0 0 4 &j210_port 0 0 0 3>;
+        wifi@0,0 {
+            reg = <0x10000 0 0 0 0>;
+            device-wake-gpios = <&pinctrl_ap 39 0>;
+        };
+        bluetooth@0,1 { reg = <0x10100 0 0 0 0>; };
+    };
+};

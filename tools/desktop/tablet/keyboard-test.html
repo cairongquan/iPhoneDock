@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>J210 input check</title>
+<style>
+body{background:#202431;color:white;font:clamp(22px,3vw,34px) sans-serif;margin:5%}
+input{font-size:1.2em;padding:14px;width:80%}
+b{color:#60dfae}
+</style>
+<label for="k">本地键盘测试 · 输入 abc → 退格一次 → 回车</label>
+<p><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="点这里开始" id="k"></p>
+<b id="s" role="status">等待输入</b>
+<script>
+const k = document.getElementById('k'), s = document.getElementById('s')
+let typed = false, deleted = false
+k.oninput = e => {
+    deleted = typed && k.value === 'ab' && e.inputType === 'deleteContentBackward'
+    typed = k.value === 'abc'
+    document.title = 'J210 input check'
+    s.textContent = deleted ? '请按回车' : typed ? '请按退格' : '输入 abc'
+}
+k.onkeydown = e => {
+    if (deleted && k.value === 'ab' && e.key === 'Enter') {
+        document.title = 'J210 PASS'
+        s.textContent = '测试通过 ✓'
+        k.blur()
+    }
+}
+</script>
+</html>

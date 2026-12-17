@@ -61,7 +61,8 @@ def wireless(nodes):
     return dict(port=word(port['apcie-port']),max_link=word(port['maximum-link-speed']),
                 compatible=wifi['compatible'].split(b'\0')[0].decode(),
                 board=nodes['wlan']['module-instance'].rstrip(b'\0').decode(),
-                mapper='dart-apcie2',perst=gpio(port['function-perst']),
+                mapper='dart-apcie2',mapper_reg=word(mapper['reg']),
+                perst=gpio(port['function-perst']),
                 clkreq=gpio(port['function-clkreq']),wake=gpio(port['function-device_wake']))
 
 if __name__ == '__main__':

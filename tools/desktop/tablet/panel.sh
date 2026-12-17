@@ -69,5 +69,5 @@ gsettings set org.onboard.auto-show enabled true
 gsettings set org.onboard.icon-palette in-use false
 gsettings set org.onboard.keyboard key-synth XTest
 gsettings set org.onboard.keyboard input-event-source GTK
-gsettings set org.onboard.keyboard touch-input single
+gsettings set org.onboard.keyboard touch-input none
 gsettings set org.onboard.keyboard touch-feedback-enabled true

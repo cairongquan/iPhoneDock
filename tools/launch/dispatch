@@ -1,0 +1,30 @@
+#!/bin/sh
+# Called from the repository root. No arbitrary entry names, no chained boots.
+set -eu
+umask 077
+usage() {
+    echo '正式 ./iphonedock.sh [--net]
+调试 ./iphonedock_test.sh [wifi|touch-v2|smc|touch|--net]
+--net 仅共享网络，不启动设备。'
+}
+mode=$1
+shift
+if [ "$#" -gt 1 ]; then usage >&2; exit 2; fi
+case "${1-default}" in
+    --help|-h) usage; exit 0 ;;
+    --net) exec sh tools/launch/share-usb ;;
+esac
+case "$mode:$#:${1-}" in
+    stable:0:) name=正式; entry=debian-22a31a18-7.3.0-rc1-orchard-apple-16k; id=relaunch ;;
+    debug:0:|debug:1:wifi) name=无线总线调试; entry=j210-wifi-test; id=wifi-test ;;
+    debug:1:touch-v2) name=调试; entry=j210-touch-v2; id=touch-v2 ;;
+    debug:1:smc) name=调试; entry=j210-smc-test; id=smc-test ;;
+    debug:1:touch) name=调试; entry=j210-touch-test; id=touch-test ;;
+    *) usage >&2; exit 2 ;;
+esac
+launcher=diagnostics/orchard-patched/orchard
+log=diagnostics/j210-install/launch-$id.log
+if [ ! -x "$launcher" ]; then echo "找不到本地启动器 $launcher" >&2; exit 1; fi
+mkdir -p diagnostics/j210-install
+printf '%s · %s\n日志 %s\n' "$name" "$entry" "$log"
+exec "$launcher" launch --entry "$entry" --wait 0 --log "$log"

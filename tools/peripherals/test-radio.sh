@@ -25,11 +25,21 @@ printf disabled > "$dt$p/status"
 probe() { sh tools/peripherals/wifi-status.sh | tail -1; }
 test "$(probe)" = blocked_pcie_disabled
 echo okay > "$dt$p/status"
+mkdir -p "$dt/soc/iommu@603008000"
+echo disabled > "$dt/soc/iommu@603008000/status"
+test "$(probe)" = blocked_dart_disabled
+echo okay > "$dt/soc/iommu@603008000/status"
 test "$(probe)" = no_pci_devices
 mkdir -p "$SYS_ROOT/bus/pci/devices/fixture"
+test "$(probe)" = no_wireless_phy
+dev=$SYS_ROOT/bus/pci/devices/fixture
+echo 0x14e4 > "$dev/vendor"
+echo 0x028000 > "$dev/class"
+test "$(probe)" = broadcom_unbound
+mkdir -p "$dev/driver"
 test "$(probe)" = no_wireless_phy
 mkdir -p "$SYS_ROOT/class/ieee80211/phy0"
 test "$(probe)" = no_wifi_interface
 mkdir -p "$SYS_ROOT/class/net/wlan0/phy80211"
 test "$(probe)" = interface_present_link_untested
-echo 'PASS inert radio tree and five diagnostic states'
+echo 'PASS inert radio tree and seven diagnostic states'

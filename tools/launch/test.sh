@@ -1,0 +1,34 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+set -- ./*.sh
+test "$#" = 2
+d=$(mktemp -d)
+trap 'rm -rf "$d"' EXIT
+mkdir -p "$d/tools/launch" "$d/diagnostics/orchard-patched"
+cp iphonedock*.sh "$d"
+cp tools/launch/dispatch "$d/tools/launch"
+echo 'echo net' > "$d/tools/launch/share-usb"
+mock=$d/diagnostics/orchard-patched/orchard
+if "$d/iphonedock.sh" 2>/dev/null; then exit 1; fi
+printf '%s\n' '#!/bin/sh' 'echo "$*"' > "$mock"
+chmod +x "$mock"
+check() {
+    entry=$1; log=$2; shift 2
+    test "$("$@" | tail -1)" = "launch --entry $entry --wait 0 --log diagnostics/j210-install/launch-$log.log"
+}
+a=$d/iphonedock.sh
+b=$d/iphonedock_test.sh
+check debian-22a31a18-7.3.0-rc1-orchard-apple-16k relaunch "$a"
+check j210-wifi-test wifi-test "$b"
+check j210-wifi-test wifi-test "$b" wifi
+check j210-touch-v2 touch-v2 "$b" touch-v2
+check j210-smc-test smc-test "$b" smc
+check j210-touch-test touch-test "$b" touch
+for script in "$a" "$b";do
+    test "$("$script" --net)" = net
+    "$script" --help >/dev/null
+    if "$script" --net extra 2>/dev/null || "$script" unknown 2>/dev/null; then exit 1; fi
+done
+if "$a" smc 2>/dev/null; then exit 1; fi
+echo 'PASS two entry points, defaults, fallbacks and isolated network action'
