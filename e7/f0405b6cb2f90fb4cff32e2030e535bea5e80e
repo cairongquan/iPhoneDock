@@ -1,0 +1,43 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_8a3c6d00a96b92 11-14,17
+HANDOFF.md
+  s_b9ff2d874031ee::t_9614e0d6783ded 1-3
+README.md
+  s_b9ff2d874031ee::t_0b8ea47500508a 3-5,9
+ROADMAP.md
+  s_b9ff2d874031ee::t_7f431831ac7d06 1,3-5
+STATUS.md
+  s_b9ff2d874031ee::t_021870f7a57b09 1-3
+TASKS.md
+  s_b9ff2d874031ee::t_b93403cecb3340 3-4
+docs/history/README.md
+  s_b9ff2d874031ee::t_1aaf684510d85c 179
+docs/results/J210-DESKTOP-INPUT.md
+  s_b9ff2d874031ee::t_834ec6c8c1488a 18-25
+iphonedock_smc_test.sh
+  s_b9ff2d874031ee::t_b3e2bf6f6f7921 1-12
+iphonedock_touch_v2.sh
+  s_b9ff2d874031ee::t_d23764a96c1d0b 1-12
+tools/desktop/tablet-style.sh
+  s_b9ff2d874031ee::t_9107aec3f5fd7b 1-57
+tools/desktop/twilight.svg
+  s_b9ff2d874031ee::t_4ef8b50350f368 1-21
+tools/touch/j210-touch-v2.py
+  s_b9ff2d874031ee::t_e415bb1370576b 1-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "e7f0405b6cb2f90fb4cff32e2030e535bea5e80e",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
