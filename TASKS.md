@@ -1,12 +1,14 @@
 # J210 任务清单
 
+[v0.3.8 · 扬声器核查与方向适配](docs/results/J210-AV.md) · 已安装方向判断与手动回退。扬声器、自动旋转、Wi-Fi 尚未在实机打通，GPU 暂缓。
+
 [v0.3.7 · J210 无线总线诊断](docs/results/J210-RADIO.md) · 识别 BCM4377 与端口 2，禁用拓扑离线检查通过。真机未枚举无线网卡。
 
 [v0.3.6 · 触摸启动项与 XFCE 平板界面](docs/results/J210-DESKTOP-INPUT.md) · 新增 ./iphonedock_touch_v2.sh，镜像回读通过，冷启动待验。已调整软键盘和桌面。
 
-**最新实机** · [第三版 SMC 与 Z2 复测](docs/results/J210-SMC.md)。机主确认 XFCE 手指触摸可用，Z2 中断从 15 增至 430。仅限 SMC 测试项加临时 9D 模块，重启即失效。
+**最新实机** · [第三版 SMC 与 Z2 复测](docs/results/J210-SMC.md)。机主确认 XFCE 手指触摸可用，Z2 中断从 15 增至 430。当前为临时 9D 模块。下次用 `./iphonedock_touch_v2.sh` 验证独立项，不自动重启。
 
-[横屏、软键盘与外设](docs/results/J210-DESKTOP-INPUT.md) · XFCE 已横屏，Onboard 窗口已显示。下次登录待测。未枚举 Wi-Fi、蓝牙和声卡。
+[横屏、软键盘与外设](docs/results/J210-DESKTOP-INPUT.md) · XFCE 已横屏，Onboard 窗口已显示。锁屏后切横屏可能需要重新呼出键盘。未枚举 Wi-Fi、蓝牙和声卡。
 
 [双会话与触摸补验](docs/results/J210-DUAL-LAB.md) · 隔离 VM 通过双 XFCE 和 kmod 别名对照。真机先采样 SIO、SPI、SMC，绑定后再测触摸事件。
 

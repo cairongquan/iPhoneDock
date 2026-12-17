@@ -1,5 +1,7 @@
 # iPhoneDock
 
+[v0.3.8 · 扬声器核查与方向适配](docs/results/J210-AV.md) · 已安装方向判断与手动回退。扬声器、自动旋转、Wi-Fi 尚未在实机打通，GPU 暂缓。
+
 [v0.3.7 · J210 无线总线诊断](docs/results/J210-RADIO.md) · 识别 BCM4377 与端口 2，禁用拓扑离线检查通过。真机未枚举无线网卡。
 
 [v0.3.6 · 触摸启动项与 XFCE 平板界面](docs/results/J210-DESKTOP-INPUT.md) · 新增 ./iphonedock_touch_v2.sh，镜像回读通过，冷启动待验。已调整软键盘和桌面。
@@ -8,7 +10,7 @@
 
 **唯一目标是让这台 iPad mini 5 Wi-Fi 64 GB（J210，A12）原生运行 Linux。** 先从 Mac 通过 USB 网络登录，再让 iPad 内屏运行可操作的 Debian XFCE 桌面。最终目标包括硬件渲染、独立外屏、触控输入和独立启动。
 
-当前版本 **v0.3.7**。真机已识别为 iPad11,1 / J210AP。安装前系统为 iPadOS 26.0.1（23A355）。当前已整盘写入 Debian，再次启动仍需这台 Mac、DFU 和引导板。[设备与验收依据](docs/J210.md) · [接手指南](HANDOFF.md) · [当前阻塞](STATUS.md)
+当前版本 **v0.3.8**。真机已识别为 iPad11,1 / J210AP。安装前系统为 iPadOS 26.0.1（23A355）。当前已整盘写入 Debian，再次启动仍需这台 Mac、DFU 和引导板。[设备与验收依据](docs/J210.md) · [接手指南](HANDOFF.md) · [当前阻塞](STATUS.md)
 
 | 里程碑 | 已有证据 | 尚缺的真机证据 |
 |---|---|---|

@@ -1,0 +1,16 @@
+// Offline only. No deployment, boot arguments or device calibration provided.
+/dts-v1/;
+/plugin/;
+/ {
+    fragment@1 {
+        target-path = "/aliases";
+        __overlay__ {
+            aop = "/soc/aop@24a400000";
+        };
+    };
+};
+&aop {
+    firmware-name = "apple/aop-ipad11.bin";
+    apple,aop-memory-alignment = <0x80>;
+    status = "okay";
+};

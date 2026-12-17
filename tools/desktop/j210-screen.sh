@@ -17,12 +17,13 @@ case ${1:-start} in
       *' left ('*) orientation=normal ;;
       *) orientation=right ;;
     esac ;;
-  normal|right|left) orientation=$1 ;;
+  normal|right|left|inverted) orientation=$1 ;;
   *) exit 2 ;;
 esac
 case $orientation in
   right) matrix='0 1 0 -1 0 1 0 0 1' ;;
   left) matrix='0 -1 1 1 0 0 0 0 1' ;;
+  inverted) matrix='-1 0 1 0 -1 1 0 0 1' ;;
   normal) matrix='1 0 0 0 1 0 0 0 1' ;;
   *) exit 2 ;;
 esac
@@ -35,4 +36,9 @@ if xinput list --id-only "$touch" >/dev/null 2>&1; then
     fi
 fi
 printf '%s\n' "$orientation" > "$state/orientation"
-if [ "${1:-start}" = start ]; then exec onboard; fi
+if [ "${1:-start}" = start ]; then
+    if [ -x "$HOME/.local/bin/j210-orientation" ]; then
+        "$HOME/.local/bin/j210-orientation" &
+    fi
+    exec onboard
+fi

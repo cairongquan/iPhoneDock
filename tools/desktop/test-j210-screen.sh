@@ -28,6 +28,9 @@ ROT=right run_screen
 test "$(cat "$tmp/matrix")" = '0 -1 1 1 0 0 0 0 1'
 ROT=left run_screen
 test "$(cat "$tmp/matrix")" = '1 0 0 0 1 0 0 0 1'
+sh "$root/j210-screen.sh" inverted
+test "$(cat "$tmp/matrix")" = '-1 0 1 0 -1 1 0 0 1'
+sh "$root/j210-screen.sh" normal
 export FAIL=1 ROT=normal
 if run_screen; then exit 1; fi
 test "$(tail -1 "$tmp/outputs")" = normal
