@@ -1,0 +1,17 @@
+# Source in the launcher process only. Respect existing shell overrides.
+use_local_https_proxy() {
+    [ -z "${https_proxy:-}${HTTPS_PROXY:-}${ALL_PROXY:-}${all_proxy:-}" ] || return 0
+    port=$(awk '
+      $1=="HTTPSEnable" {enabled=$3}
+      $1=="HTTPSProxy" {host=$3}
+      $1=="HTTPSPort" {port=$3}
+      END {if (enabled==1 && host=="127.0.0.1" && port ~ /^[0-9]+$/ && port>0 && port<65536) print port}')
+    [ -n "$port" ] || return 0
+    HTTPS_PROXY="http://127.0.0.1:$port"
+    https_proxy=$HTTPS_PROXY
+    NO_PROXY="${NO_PROXY:-${no_proxy:-}}${NO_PROXY:+,}"
+    case "$NO_PROXY" in ''|*,) ;; *) NO_PROXY="$NO_PROXY," ;; esac
+    NO_PROXY="${NO_PROXY}localhost,127.0.0.1,::1,172.16.42.1"
+    no_proxy=$NO_PROXY
+    export HTTPS_PROXY https_proxy NO_PROXY no_proxy
+}

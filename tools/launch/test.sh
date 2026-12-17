@@ -7,7 +7,7 @@ d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 mkdir -p "$d/tools/launch" "$d/diagnostics/orchard-patched"
 cp iphonedock*.sh "$d"
-cp tools/launch/dispatch "$d/tools/launch"
+cp tools/launch/dispatch tools/launch/proxy "$d/tools/launch"
 echo 'echo net' > "$d/tools/launch/share-usb"
 mock=$d/diagnostics/orchard-patched/orchard
 if "$d/iphonedock.sh" 2>/dev/null; then exit 1; fi
@@ -32,3 +32,22 @@ for script in "$a" "$b";do
 done
 if "$a" smc 2>/dev/null; then exit 1; fi
 echo 'PASS two entry points, defaults, fallbacks and isolated network action'
+(
+    unset HTTPS_PROXY https_proxy ALL_PROXY all_proxy NO_PROXY no_proxy
+    . ./tools/launch/proxy
+    sample(){ printf 'HTTPSEnable : %s\nHTTPSProxy : %s\nHTTPSPort : 7890\n' "$1" "$2"; }
+    sample 0 127.0.0.1 > "$d/sample"
+    use_local_https_proxy < "$d/sample"
+    test -z "${HTTPS_PROXY:-}"
+    sample 1 192.0.2.1 > "$d/sample"
+    use_local_https_proxy < "$d/sample"
+    test -z "${HTTPS_PROXY:-}"
+    sample 1 127.0.0.1 > "$d/sample"
+    use_local_https_proxy < "$d/sample"
+    test "$HTTPS_PROXY" = http://127.0.0.1:7890
+    test "$NO_PROXY" = localhost,127.0.0.1,::1,172.16.42.1
+    HTTPS_PROXY=override
+    use_local_https_proxy < "$d/sample"
+    test "$HTTPS_PROXY" = override
+)
+echo 'PASS proxy scope and override'
