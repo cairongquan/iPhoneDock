@@ -13,8 +13,30 @@ BEGIN {
     key["724c4435"]="rLD5"; key["724c446e"]="rLDn"
     key["43484953"]="CHIS"; key["43483052"]="CH0R"
     key["4e544150"]="NTAP"; key["234b4559"]="#KEY"
+    key["43484345"]="CHCE"
+    key["43484343"]="CHCC"
+    key["42534643"]="BSFC"
+    key["43485343"]="CHSC"
+    key["42304156"]="B0AV"
+    key["4230524d"]="B0RM"
     op["10"]="read"; op["11"]="write"; op["13"]="info"; op["20"]="rw"
 }
+/macsmc .*phase=(send|reply) rc=-?[0-9]+ op=[0-9a-f][0-9a-f] key=/ {
+    detail="unclassified"
+    for (i=1;i<=NF;i++) {
+        if ($i ~ /^rc=-?[0-9]+$/) rc=$i
+        if ($i ~ /^op=[0-9a-f][0-9a-f]$/) code=substr($i,4)
+        if ($i ~ /^key=/) label=substr($i,5)
+    }
+    if (code in op) for (k in key) if (key[k]==label) detail=op[code] " " label
+    phase=($0 ~ /phase=send/) ? "send_failure" : "reply_timeout"
+    mark(phase,detail " " rc)
+    if (detail ~ /rLD5|rLDn/) mark("rail_" phase,detail " " rc)
+    next
+}
+/unable to get analog supply/ {mark("analog_lookup_failure")}
+/unable to get LDO supply/ {mark("ldo_lookup_failure")}
+/unable to request IRQ/ && /apple-z2/ {mark("touch_irq_failure")}
 /macsmc .*Command timed out/ {
     detail="unclassified"
     msg=tolower($0)
@@ -25,6 +47,7 @@ BEGIN {
         if ((k in key) && (o in op)) detail=op[o] " " key[k]
     }
     mark("reply_timeout",detail)
+    if (detail ~ /rLD5|rLDn/) mark("rail_reply_timeout",detail)
 }
 /macsmc .*Failed to wake up SMC/ {mark("wake_error")}
 /macsmc .*Timed out initializing SMC/ {mark("init_timeout")}
@@ -32,7 +55,7 @@ BEGIN {
 /macsmc .*RTKit: Device is crashed/ {mark("rtkit_crashed")}
 /macsmc .*RTKit: Endpoint .*not running/ {mark("endpoint_down")}
 /macsmc .*Received message for unknown endpoint/ {mark("unknown_endpoint")}
-/macsmc .*Command timed out/ && detail ~ /rLD5|rLDn/ {mark("touch_rail_timeout",detail)}
+
 /macsmc .*Failed to send command/ {mark("send_failure")}
 /macsmc .*Command sequence mismatch/ {mark("sequence_error")}
 /macsmc .*SMC crashed/ {mark("smc_crash")}

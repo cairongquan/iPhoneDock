@@ -34,7 +34,7 @@ out=$(awk -v start=10 -v stop=20 -f smc.awk <<'LOG'
 [   21.120] macsmc controller: Failed to send command
 LOG
 )
-for expected in 'reply_timeout read CHIS' 'touch_rail_timeout write rLD5' 'window_count send_failure 1' 'count send_failure 2'; do
+for expected in 'reply_timeout read CHIS' 'rail_reply_timeout write rLD5' 'window_count send_failure 1' 'count send_failure 2'; do
     echo "$out" | grep -Fq "$expected"
 done
 echo 'OK IRQ and window fixtures'
@@ -63,3 +63,15 @@ cpu_case=$(printf 'sample 1\n CPU2 CPU3\n 15: 1 2 AIC 256 Level 23e408000.mbox-r
 echo "$cpu_case" | awk -f irq.awk | grep -q 'recv IRQ_DELTA 6'
 echo "$cpu_case" | sed '5s/CPU3/CPU4/' | awk -f irq.awk | grep -q 'recv IRQ_UNAVAILABLE'
 echo 'OK nonzero CPU index and topology changes'
+out=$(awk -f smc.awk <<'LOG'
+[  1.300] apple-z2 spi0.0: unable to get analog supply
+[  1.400] macsmc controller: Failed to send command phase=send rc=-110 op=11 key=rLD5 id=4
+[  1.500] macsmc controller: Command timed out phase=reply rc=-110 op=10 key=CHCE id=7
+[  1.600] macsmc controller: Command timed out phase=reply rc=-110 op=10 key=hidden id=9
+LOG
+)
+for expected in 'rail_send_failure write rLD5 rc=-110' 'reply_timeout read CHCE rc=-110' 'count reply_timeout 2' 'count analog_lookup_failure 1'; do
+    echo "$out" | grep -Fq "$expected"
+done
+case "$out" in *hidden*) exit 1;; esac
+echo 'OK candidate SMC format and regulator lookup'

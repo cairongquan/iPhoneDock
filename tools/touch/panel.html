@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>J210 · 触摸检查</title>
+<style>
+*{box-sizing:border-box}body{background:#0d1924;color:#eef8ff;font:16px system-ui;margin:0 auto;padding:2vh 4vw;max-width:1200px}
+header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(20px,3vw,34px);margin:.4em 0}small{color:#67edd1;letter-spacing:.14em}p{color:#b6c9d7}
+button{background:#20384b;color:inherit;font:inherit;border:1px solid #496378;border-radius:10px;padding:12px 18px;min-height:48px}
+main{position:relative;touch-action:none;user-select:none;overflow:hidden;border:1px solid #426178;border-radius:18px;height:55vh;min-height:250px;background:radial-gradient(#284253 1px,transparent 1px) 0 0/18px 18px,#112638}
+i,b{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+i{width:min(10vw,10vh,70px);aspect-ratio:1;display:grid;place-items:center;border:2px solid #6aa0bc;font:600 20px system-ui;background:#17334a}
+.hit{background:#67edd1;color:#0d1924;border-color:#67edd1}b{border:3px solid #ffd174;width:36px;height:36px}
+section{padding:16px 0;font-variant-numeric:tabular-nums}output{color:#67edd1}footer{margin-top:14px}
+</style>
+<header><div><small>IPHONEDOCK　/　J210</small><h1>九点触摸检查</h1></div><button id="reset">重新测试</button></header>
+<p>依次点按并松开九个圆点，再用两指同时滑动。仅统计触屏事件，鼠标和触控笔不计入。</p>
+<section><output id="status"></output><span id="stats"></span></section>
+<main id="pad" aria-label="九点触摸区"></main>
+<footer><span id="detail"></span><button id="save">导出摘要</button></footer>
+<p>只测当前浏览器可见区域。旋转或调整窗口后自动重置。摘要不含坐标或轨迹。</p>
+<script id="model">
+function measure(){
+ const down=new Map(), hits=new Set()
+ let peak=0, moves=0, released=0, cancelled=0
+ return {
+  event(type,id,kind,target){
+   if(kind!=='touch')return
+   if(type==='pointerdown'){down.set(id,target);peak=Math.max(peak,down.size);return}
+   if(!down.has(id))return
+   if(type==='pointermove'){moves++;return}
+   if(type==='pointerup'){
+    released++
+    if(target>=0 && target===down.get(id))hits.add(target)
+   }else cancelled++
+   down.delete(id)
+  },
+  report(){return {targets:[...hits].sort(),active:down.size,peak,moves,released,cancelled}}
+ }
+}
+</script>
+<script>
+const el=id=>document.getElementById(id),pad=el('pad'), dots=[], rings=new Map()
+let test=measure()
+for(let i=0;i<9;i++){
+ const d=document.createElement('i');d.textContent=i+1
+ d.style.left=(10+40*(i%3))+'%';d.style.top=(10+40*Math.floor(i/3))+'%'
+ pad.append(d);dots.push(d)
+}
+function paint(){
+ const r=test.report()
+ dots.forEach((d,i)=>d.classList.toggle('hit',r.targets.includes(i)))
+ el('status').textContent='命中 '+r.targets.length+' / 9　当前 '+r.active+' 指　峰值 '+r.peak+' 指'
+ el('stats').textContent='移动 '+r.moves+'　抬起 '+r.released+'　取消 '+r.cancelled
+ el('detail').textContent=r.peak?'已收到触屏事件，需人工核对落点与手势':'等待触屏事件'
+}
+function reset(){test=measure();rings.forEach(b=>b.remove());rings.clear();paint()}
+for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture']){
+ pad.addEventListener(type,e=>{
+  if(e.pointerType!=='touch'||!e.isTrusted)return
+  const id=e.pointerId
+  if(type==='pointerdown'){
+   pad.setPointerCapture(id)
+   const b=document.createElement('b');pad.append(b);rings.set(id,b)
+  }
+  if(!rings.has(id))return
+  const target=dots.findIndex(d=>{
+   const r=d.getBoundingClientRect()
+   return Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<=r.width/2
+  })
+  test.event(type,id,e.pointerType,target)
+  const b=rings.get(id),r=pad.getBoundingClientRect()
+  b.style.left=e.clientX-r.left+'px'; b.style.top=e.clientY-r.top+'px'
+  if(type!=='pointermove'&&type!=='pointerdown'){b.remove();rings.delete(id)}
+  paint()
+ })
+}
+el('reset').onclick=reset
+window.addEventListener('resize',reset)
+el('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.download='j210-touch.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(test.report())],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+paint()
+</script>
+</html>
