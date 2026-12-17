@@ -1,10 +1,10 @@
 # J210 任务清单
 
-**最新实机** · [第二版触摸供电失败](docs/results/J210-SMC.md)，电池温度监测已停用。独立 j210-smc-test 已回读，未重启。优先检查域状态、温度监测和 Z2 绑定。
+**最新实机** · [第三版 SMC 与 Z2 复测](docs/results/J210-SMC.md)。温度监测正常，触摸在 0x9D 返回后报 -71。候选仅离线编译，待核对内核导出符号，未部署。
 
 [双会话与触摸补验](docs/results/J210-DUAL-LAB.md) · 隔离 VM 通过双 XFCE 和 kmod 别名对照。真机先采样 SIO、SPI、SMC，绑定后再测触摸事件。
 
-[v0.3.5 离线验证](docs/results/J210-V035.md) · 两个驱动目标在历史 ARM64 基线上编译通过。真机保持第二版不变，先采样，后验收触摸。
+[v0.3.5 离线验证](docs/results/J210-V035.md) · 两个驱动目标在历史 ARM64 基线上编译通过。该轮仅验证编译。
 
 在仓库根目录运行 `node tools/check.mjs`。唯一实机为 iPad mini 5 Wi-Fi 64 GB。按[设备计划](docs/J210.md)记录各阶段证据。新接手先读 [HANDOFF](HANDOFF.md)。
 
@@ -28,7 +28,7 @@
 
 ## 下一步
 
-- [SMC 调查](docs/results/J210-SMC.md)与触摸优先。首版供电初始化超时，第二版待测。先运行 `sh tools/touch/test-smc.sh` 和 `sh tools/touch/test-touch.sh`。真机在线后按报告联合采样，先保持第二版不变。尚未验证手指输入。
+- [SMC 调查](docs/results/J210-SMC.md)已定位到 Z2 协议检查。先验证候选模块兼容性，再另行确认真机测试。
 - 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
 
 - [ ] 系统起来后，若 SSH 不通，先只读核对 USB 产品和网卡地址。主机停在链路本地地址时，先恢复静态地址，再测登录。
