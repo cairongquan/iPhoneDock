@@ -21,6 +21,14 @@ printf 'apple,j210\000' >"$tree/compatible"
 expect 3 TOUCH_TREE_MISSING
 printf '%s\000' "$node" >"$tree/aliases/touchscreen0"
 expect 6 TOUCH_SPI_MISSING
+expect 6 'platform sio missing'
+platform=$tmp/sys/bus/platform/devices/test
+mkdir -p "$platform" "$tree/soc/dma-controller@236400000"
+ln -s "$tree/soc/dma-controller@236400000" "$platform/of_node"
+expect 6 'platform sio unbound'
+mkdir "$platform/driver"
+expect 6 'platform sio bound'
+expect 6 'platform spi missing'
 mkdir -p "$dev"
 ln -s "$tree$node" "$dev/of_node"
 echo spi:j210-touchscreen >"$dev/modalias"

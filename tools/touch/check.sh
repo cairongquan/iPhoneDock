@@ -11,6 +11,17 @@ if [ ! -r "$tree/aliases/touchscreen0" ] || [ "$(tr -d '\000' < "$tree/aliases/t
     exit 3
 fi
 echo TOUCH_TREE_PRESENT
+for pair in sio:dma-controller@236400000 spi:spi@23510c000; do
+    state=missing
+    for device in "$sys"/bus/platform/devices/*; do
+        [ -L "$device/of_node" ] || continue
+        [ "$(readlink -f "$device/of_node")" = "$tree/soc/${pair#*:}" ] || continue
+        state=unbound
+        if [ -d "$device/driver" ]; then state=bound; fi
+        break
+    done
+    echo "platform ${pair%%:*} $state"
+done
 for prop in apple,z2-cal-blob apple,z2-display-offset-cal-blob apple,z2-firefly-cal-blob apple,z2-firefly-p100-cal-blob; do
     if [ -s "$tree$node/$prop" ]; then echo "$prop present"; else echo "$prop absent"; fi
 done

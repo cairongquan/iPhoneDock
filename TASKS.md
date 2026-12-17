@@ -1,5 +1,7 @@
 # J210 任务清单
 
+[双会话与触摸补验](docs/results/J210-DUAL-LAB.md) · 隔离 VM 通过双 XFCE 和 kmod 别名对照。真机先采样 SIO、SPI、SMC，绑定后再测触摸事件。
+
 [v0.3.5 离线验证](docs/results/J210-V035.md) · 两个驱动目标在历史 ARM64 基线上编译通过。真机保持第二版不变，先采样，后验收触摸。
 
 在仓库根目录运行 `node tools/check.mjs`。唯一实机为 iPad mini 5 Wi-Fi 64 GB。按[设备计划](docs/J210.md)记录各阶段证据。新接手先读 [HANDOFF](HANDOFF.md)。
