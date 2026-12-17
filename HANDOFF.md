@@ -1,6 +1,6 @@
 # J210 接手指南 · v0.3.5
 
-**最新实机** · [第三版 SMC 与 Z2 复测](docs/results/J210-SMC.md)。9D 候选临时加载，Z2 绑定成功，Xorg 已识别触摸屏。待同步验证手指事件。重启恢复原模块。
+**最新实机** · [第三版 SMC 与 Z2 复测](docs/results/J210-SMC.md)。机主确认 XFCE 手指触摸可用，Z2 中断从 15 增至 430。仅限 SMC 测试项加临时 9D 模块，重启即失效。
 
 [双会话与触摸补验](docs/results/J210-DUAL-LAB.md) · 隔离 VM 通过双 XFCE 和 kmod 别名对照。真机先采样 SIO、SPI、SMC，绑定后再测触摸事件。
 
@@ -82,7 +82,7 @@ node tools/check.mjs
 
 ## 下一项工作
 
-- [SMC 调查](docs/results/J210-SMC.md)已通过临时绑定。下一步同步采样触摸中断、手指事件和桌面响应。
+- [SMC 调查](docs/results/J210-SMC.md)已确认基本手指触摸。下一步经授权后用独立启动项验证重启保留，另测多点与唤醒。
 - 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
 
 1. 若当前 SSH 可用，下一步在这台已运行的 XFCE 桌面上比较 CPU 软件渲染与 GPU 路径。先记录 `/dev/dri`、实际渲染器、CPU 占用、帧时间和温度。`/dev/dri/card0` 存在不能单独证明硬件加速。对照 [图形复核](docs/results/J210-GRAPHICS-FEASIBILITY.md) 和总计划的 G1 到 G6。
