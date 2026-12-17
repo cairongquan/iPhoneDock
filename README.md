@@ -1,10 +1,12 @@
 # iPhoneDock
 
-[v0.3.5 离线验证](docs/results/J210-V035.md) · 两个驱动目标在历史 ARM64 基线上编译通过。真机保持第二版不变，先采样，后验收触摸。
+[v0.3.6 · 触摸启动项与 XFCE 平板界面](docs/results/J210-DESKTOP-INPUT.md) · 新增 ./iphonedock_touch_v2.sh，镜像回读通过，冷启动待验。已调整软键盘和桌面。
+
+[v0.3.5 离线验证](docs/results/J210-V035.md) · 两个驱动目标在历史 ARM64 基线上编译通过。该轮仅验证编译。
 
 **唯一目标是让这台 iPad mini 5 Wi-Fi 64 GB（J210，A12）原生运行 Linux。** 先从 Mac 通过 USB 网络登录，再让 iPad 内屏运行可操作的 Debian XFCE 桌面。最终目标包括硬件渲染、独立外屏、触控输入和独立启动。
 
-当前版本 **v0.3.5**。真机已识别为 iPad11,1 / J210AP。安装前系统为 iPadOS 26.0.1（23A355）。当前已整盘写入 Debian，再次启动仍需这台 Mac、DFU 和引导板。[设备与验收依据](docs/J210.md) · [接手指南](HANDOFF.md) · [当前阻塞](STATUS.md)
+当前版本 **v0.3.6**。真机已识别为 iPad11,1 / J210AP。安装前系统为 iPadOS 26.0.1（23A355）。当前已整盘写入 Debian，再次启动仍需这台 Mac、DFU 和引导板。[设备与验收依据](docs/J210.md) · [接手指南](HANDOFF.md) · [当前阻塞](STATUS.md)
 
 | 里程碑 | 已有证据 | 尚缺的真机证据 |
 |---|---|---|

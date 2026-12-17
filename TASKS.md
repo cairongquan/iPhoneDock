@@ -1,5 +1,7 @@
 # J210 任务清单
 
+[v0.3.6 · 触摸启动项与 XFCE 平板界面](docs/results/J210-DESKTOP-INPUT.md) · 新增 ./iphonedock_touch_v2.sh，镜像回读通过，冷启动待验。已调整软键盘和桌面。
+
 **最新实机** · [第三版 SMC 与 Z2 复测](docs/results/J210-SMC.md)。机主确认 XFCE 手指触摸可用，Z2 中断从 15 增至 430。仅限 SMC 测试项加临时 9D 模块，重启即失效。
 
 [横屏、软键盘与外设](docs/results/J210-DESKTOP-INPUT.md) · XFCE 已横屏，Onboard 窗口已显示。下次登录待测。未枚举 Wi-Fi、蓝牙和声卡。
