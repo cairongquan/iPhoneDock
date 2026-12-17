@@ -1,0 +1,41 @@
+iphonedock.sh
+  s_b9ff2d874031ee::t_e1be539de7149a 4
+iphonedock_test.sh
+  s_b9ff2d874031ee::t_4502ec125504e6 4
+tools/desktop/tablet/keyboard-test.html
+  s_b9ff2d874031ee::t_6230c5b71c2375 1-32
+tools/desktop/tablet/panel.sh
+  s_b9ff2d874031ee::t_b0011f52698c7f 72
+tools/launch/dispatch
+  s_b9ff2d874031ee::t_ddf97c259676d0 2,5-27,29
+tools/launch/test.sh
+  s_b9ff2d874031ee::t_e1a10728a019e7 3-34
+tools/peripherals/build-wifi-test.sh
+  s_b9ff2d874031ee::t_6e022258df4d7e 1-34
+tools/peripherals/install-wifi-test.py
+  s_b9ff2d874031ee::t_2792b7c58be276 1-62
+tools/peripherals/j210-board.py
+  s_b9ff2d874031ee::t_c3a4101a59cbc3 64-65
+tools/peripherals/j210-wifi-test.dtso
+  s_b9ff2d874031ee::t_80831f9ba86da6 1-41
+tools/peripherals/test-radio.sh
+  s_b9ff2d874031ee::t_52bdc369ce89d7 28-31,35-40,45
+tools/peripherals/wifi-status.sh
+  s_b9ff2d874031ee::t_f20e7cb70dae3d 24-38,40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "74f16c719ae7c461ba5276c2e05469735c883ac2",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
