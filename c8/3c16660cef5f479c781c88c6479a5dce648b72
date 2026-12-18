@@ -1,0 +1,47 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_ff97cfc242a529 3
+HANDOFF.md
+  s_b9ff2d874031ee::t_b2f5f4dd874007 3
+README.md
+  s_b9ff2d874031ee::t_371ffef5c1351c 3
+ROADMAP.md
+  s_b9ff2d874031ee::t_82faa78a820ce9 3
+STATUS.md
+  s_b9ff2d874031ee::t_30c86bcb3be6d7 3
+TASKS.md
+  s_b9ff2d874031ee::t_f44e8edf64fec8 3
+compatibility/drivers.json
+  s_b9ff2d874031ee::t_c4240633ea6e76 87-88,111-112
+docs/history/README.md
+  s_b9ff2d874031ee::t_f38579905ea528 192-194
+docs/results/J210-WIFI-POWER.md
+  s_b9ff2d874031ee::t_02dae293c284cb 19-36
+tools/desktop/tablet/j210-browser
+  s_b9ff2d874031ee::t_fd9e418e55406e 7-11
+tools/desktop/tablet/test-browser.sh
+  s_b9ff2d874031ee::t_2cf534239202e4 1-19
+tools/peripherals/90-j210.conf
+  s_b9ff2d874031ee::t_359cc8355e5821 1-6
+tools/peripherals/save-wifi-address.py
+  s_b9ff2d874031ee::t_255feff189e29c 1-43
+tools/peripherals/test-radio.sh
+  s_b9ff2d874031ee::t_cbb66476c38d27 38-40
+tools/peripherals/wifi-status.sh
+  s_b9ff2d874031ee::t_41c19005cc2f50 30-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "c83c16660cef5f479c781c88c6479a5dce648b72",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
