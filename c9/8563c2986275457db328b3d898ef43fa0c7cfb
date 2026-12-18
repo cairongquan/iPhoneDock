@@ -1,0 +1,35 @@
+tools/perf/audit.py
+  s_b9ff2d874031ee::t_7be0d9306b8697 1-57
+tools/perf/bench.py
+  s_b9ff2d874031ee::t_8feed3d37b0ee9 1-234
+tools/perf/hwdecode.py
+  s_b9ff2d874031ee::t_12f85775e819a9 1-71
+tools/perf/lab.sh
+  s_b9ff2d874031ee::t_32fcecf259d141 1-41
+tools/perf/make-clips.sh
+  s_b9ff2d874031ee::t_3a43bf7e42ab09 1-18
+tools/perf/playback.html
+  s_b9ff2d874031ee::t_78de2b097b3143 1-53
+tools/perf/remux.sh
+  s_b9ff2d874031ee::t_48b1e01a84204f 1-18
+tools/perf/scene.py
+  s_b9ff2d874031ee::t_be222a4c1f51b1 1-118
+tools/perf/test_perf.py
+  s_b9ff2d874031ee::t_d69d24f320fdf6 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "c98563c2986275457db328b3d898ef43fa0c7cfb",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
