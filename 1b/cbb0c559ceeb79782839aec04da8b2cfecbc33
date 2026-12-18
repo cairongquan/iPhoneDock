@@ -1,0 +1,31 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_fbf9c71302a99a 3-4
+HANDOFF.md
+  s_b9ff2d874031ee::t_4c85a57bb200e0 3-4
+README.md
+  s_b9ff2d874031ee::t_550b53fdd0d84e 3-4
+STATUS.md
+  s_b9ff2d874031ee::t_574fb76b173841 3-4
+TASKS.md
+  s_b9ff2d874031ee::t_49e4c3f1f0cadf 3-4
+docs/history/README.md
+  s_b9ff2d874031ee::t_490b22cae95fa5 199
+docs/results/J210-PERFORMANCE.md
+  s_b9ff2d874031ee::t_aaa4e94f1d317e 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "1bcbb0c559ceeb79782839aec04da8b2cfecbc33",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
