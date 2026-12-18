@@ -1,0 +1,51 @@
+CHANGELOG.md
+  s_b9ff2d874031ee::t_0748cc65377674 3
+HANDOFF.md
+  s_b9ff2d874031ee::t_8bc3852697a302 3
+README.md
+  s_b9ff2d874031ee::t_5d770314b1f500 3
+ROADMAP.md
+  s_b9ff2d874031ee::t_419d3ed2f4fc68 3
+STATUS.md
+  s_b9ff2d874031ee::t_9273d96e339321 3
+TASKS.md
+  s_b9ff2d874031ee::t_7413493960481d 3
+docs/history/README.md
+  s_b9ff2d874031ee::t_f852c0e83391db 190-191
+docs/results/J210-P0.md
+  s_b9ff2d874031ee::t_1527d191a2eeb7 12
+docs/results/J210-WIFI-POWER.md
+  s_b9ff2d874031ee::t_f8472f46f7db7f 1-18
+tools/launch/dispatch
+  s_b9ff2d874031ee::t_eedfe942f621f6 7,19-20
+tools/launch/test.sh
+  s_b9ff2d874031ee::t_219c83c0ae94d3 23-24
+tools/peripherals/build-wifi-power.sh
+  s_b9ff2d874031ee::t_e875a0726c5a76 1-24
+tools/peripherals/install-wifi-test.py
+  s_b9ff2d874031ee::t_f6392d9a559122 1,17-21,24,33,35-36,61-63,68-69
+tools/peripherals/j210-board.py
+  s_b9ff2d874031ee::t_9a615d1f70490a 42,62-70
+tools/peripherals/j210-wifi-power.dtso
+  s_b9ff2d874031ee::t_3cd90f50e7d255 1-27
+tools/peripherals/test-wifi-power.py
+  s_b9ff2d874031ee::t_76fd1f41e6998e 1-31
+tools/peripherals/verify-wifi.py
+  s_b9ff2d874031ee::t_f68cc2fafd8f41 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "c05c789f934e201b69a915095733655c4009e6f5",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
