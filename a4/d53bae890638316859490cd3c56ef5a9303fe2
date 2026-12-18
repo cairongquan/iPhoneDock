@@ -1,0 +1,21 @@
+docs/history/README.md
+  s_b9ff2d874031ee::t_adf413319640d2 196
+docs/timeline/iPhoneDock-2026-12-18.html
+  s_b9ff2d874031ee::t_d50096b75fb23f 1-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "a4d53bae890638316859490cd3c56ef5a9303fe2",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
