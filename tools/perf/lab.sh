@@ -1,0 +1,41 @@
+#!/bin/bash
+# Disposable APFS clone of the existing v0.3.4 VM, no network or physical device.
+set -eu
+export LC_ALL=C
+mkdir -p build/perf
+work=$(mktemp -d "$PWD/build/perf/vm.XXXXXXXX")
+echo "$work"
+mkdir "$work/exchange"
+cp tools/perf/{scene,bench}.py "$work/exchange"
+cp -c build/v034/exchange/root.img "$work/trial.img"
+trap 'rm -f "$work/trial.img"' EXIT
+cp build/v034/exchange/vmlinuz "$work/Image"
+cp build/v034/exchange/initrd "$work/initrd"
+clang -fobjc-arc -framework Foundation -framework Virtualization tools/arm64-lab/launch.m -o "$work/launcher"
+codesign -f -s - --entitlements build/v031/local.plist "$work/launcher"
+cd "$work"
+cat > exchange/test.sh <<'GUEST'
+set -eu
+test "$(uname -m)" = aarch64
+test "$(ls /sys/class/net)" = lo
+test -z "$(find /dev/dri -name 'renderD*' 2>/dev/null || true)"
+install -d -o desktop -g desktop -m 700 /run/lab
+cp /mnt/*.py /run/lab/
+runuser -u desktop -- env XDG_RUNTIME_DIR=/run/lab LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless \
+ timeout 45 python3 /run/lab/bench.py --lab --cpu --gpu --seconds 2 --size 640x360 >/mnt/results.json
+echo PERF_LAB_DONE
+sync
+GUEST
+/usr/bin/python3 - <<'PY'
+import subprocess,json
+with open('console.log','wb') as out:
+    subprocess.run(['./launcher','desktop'],stdout=out,stderr=subprocess.STDOUT,timeout=120,check=True)
+assert 'PERF_LAB_DONE' in open('console.log').read()
+r = json.load(open('exchange/results.json'))
+assert r['environment']=='lab' and not r['inventory']['render']
+t=r['tests']
+assert t['single']['sha256_mib_s']>0 and t['multi']['workers']==2
+for mode in ('egl_software','egl'):
+    assert t[mode]['pixel_test'] and t[mode]['path']=='software'
+print(t)
+PY

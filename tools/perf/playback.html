@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>J210 · 本地视频掉帧测试</title>
+<style>
+body{background:#101821;color:#ecf2f9;font:18px system-ui;margin:2vw}
+video{width:100%;height:60vh;background:#000}
+output{display:block;color:#89e9ca;font-variant-numeric:tabular-nums;margin:1em 0}
+input::file-selector-button{padding:12px;font-size:18px}
+</style>
+<h1>J210 · 本地视频掉帧测试</h1>
+<p>选择一段本地样片，全程保持前台。只测播放体验，无法判断是否硬解。</p>
+<input type="file" accept="video/*" aria-label="选择样片">
+<output>等待选择</output>
+<video muted playsinline></video>
+<script>
+const file = document.querySelector('input')
+const result = document.querySelector('output')
+let player = document.querySelector('video')
+file.onchange = async () => {
+  if (!file.files.length) return
+  const old = player
+  old.pause()
+  if (old.src) URL.revokeObjectURL(old.src)
+  const v = player = old.cloneNode(false)
+  old.replaceWith(v)
+  v.muted = true
+  v.src = URL.createObjectURL(file.files[0])
+  let hidden = document.hidden, stalls = 0, started = false
+  document.onvisibilitychange = () => { if (document.hidden) hidden = true }
+  v.onplaying = () => { started = true }
+  v.onwaiting = () => { if (started) stalls++ }
+  const show = label => {
+    if (v !== player) return
+    if (!v.getVideoPlaybackQuality) {
+      result.textContent = '浏览器不支持掉帧统计'
+      return
+    }
+    const {totalVideoFrames:n, droppedVideoFrames:d} = v.getVideoPlaybackQuality()
+    const rate = n ? (100*d/n).toFixed(2)+'%' : '无统计'
+    result.textContent = [hidden ? '切过后台，请重测' : label,
+      v.videoWidth+'×'+v.videoHeight, v.currentTime.toFixed(1)+' 秒',
+      '掉帧 '+d+'/'+n, rate, '等待 '+stalls+' 次'].join(' · ')
+  }
+  v.ontimeupdate = () => show(v.ended ? '结束' : '播放中')
+  v.onended = () => show('结束')
+  v.onerror = () => { if (v === player) result.textContent = '无法播放，请检查封装及解码支持' }
+  try { await v.play() } catch { v.onerror() }
+}
+</script>
+</html>
