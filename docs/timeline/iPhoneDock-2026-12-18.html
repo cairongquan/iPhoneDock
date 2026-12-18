@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>iPhoneDock · iPad mini 5 的 Linux 改造时间轴</title>
+<style>@page{size:1200px 1696px;margin:0}body{margin:0;background:#f8f7f1;print-color-adjust:exact;-webkit-print-color-adjust:exact}svg{display:block;width:100%;height:auto}text{font-family:"Helvetica Neue","PingFang SC",sans-serif}.mono{font-family:Menlo,monospace;letter-spacing:1px}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1696">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#81dbcd"/><stop offset="1" stop-color="#f8e4a1"/></linearGradient>
+<pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#a5eccc" opacity=".25"/></pattern>
+</defs>
+<path fill="#f8f7f1" d="M0 0H1200V1696H0Z"/>
+<path fill="#0a3436" d="M0 0H1200V340H0Z"/>
+<path fill="url(#dots)" d="M643 0H1200V340H643Z"/>
+<g transform="translate(756 56) rotate(-6 181 112)">
+<rect x="5" y="13" width="365" height="235" rx="25" fill="#052527"/>
+<rect width="365" height="235" rx="25" fill="#102328" stroke="#afcfbf" stroke-width="3"/>
+<circle cx="347" cy="118" r="9" fill="none" stroke="#a2b9ad" stroke-width="2"/>
+<circle cx="16" cy="118" r="3" fill="#48767a"/>
+<g transform="translate(32 14)">
+<rect width="296" height="207" rx="4" fill="url(#sky)"/>
+<circle cx="230" cy="83" r="35" fill="#ffed98"/>
+<path d="M0 164L81 75 149 131 196 94 230 125 296 83V206H0Z" fill="#498f83"/>
+<path d="M0 174L77 131 129 170 219 137 296 167V207H0Z" fill="#11666a"/>
+<path d="M0 166Q111 213 296 159V207H0Z" fill="#0b4448"/>
+<rect width="296" height="16" fill="#111e24"/><g fill="#c4ead6"><circle cx="11" cy="8" r="3"/><rect x="133" y="6" width="32" height="4" rx="2"/><rect x="272" y="5" width="14" height="6" rx="1"/></g>
+<rect x="32" y="39" width="151" height="102" rx="7" fill="#09292d" opacity=".96"/>
+<g fill="#ff8a64"><circle cx="43" cy="50" r="3"/><circle cx="53" cy="50" r="3" fill="#ffdc87"/><circle cx="63" cy="50" r="3" fill="#77dfb4"/></g>
+<text x="44" y="77" font-size="13" class="mono" fill="#92ebbc">$ uname -m</text>
+<text x="44" y="98" font-size="13" class="mono" fill="#fff">aarch64</text>
+<text x="44" y="121" font-size="13" class="mono" fill="#92ebbc">$ ▌</text>
+<g stroke="#103f40" fill="none" stroke-linecap="round" stroke-width="4"><path d="M238 44q16 -14 32 0M244 51q10 -9 20 0"/><circle cx="254" cy="57" r="1"/></g>
+</g></g>
+<text x="72" y="64" font-size="34" fill="#9fe8ba" font-weight="700" class="">iPhoneDock</text>
+<text x="310" y="61" font-size="19" fill="#c2dad1" font-weight="400" class="mono">/   2026.12.14 — 12.18</text>
+<text x="68" y="159" font-size="72" fill="#fbfaf2" font-weight="700" class="">让 iPad mini 5</text>
+<text x="68" y="246" font-size="72" fill="#fbfaf2" font-weight="700" class="">原生运行 Linux</text>
+<text x="73" y="303" font-size="21" fill="#b1d5c8" font-weight="500" class="">J210   /   Apple A12   /   64 GB   /   Debian ARM64</text>
+<text x="72" y="410" font-size="36" fill="#103b3c" font-weight="700" class="">项目时间轴</text>
+<text x="916" y="405" font-size="23" fill="#087466" font-weight="600" class="">2026 年 12 月</text>
+<path d="M72 438 L1128 438" stroke="#d0dcd5" stroke-width="1"/>
+<path d="M221 488 L221 978" stroke="#8ccab6" stroke-width="4"/>
+<text x="73" y="504" font-size="29" fill="#087466" font-weight="700" class="mono">12.14</text>
+<circle cx="221" cy="493" r="15" fill="#087466"/><path d="M214 493l5 5 9 -11" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="269" y="503" font-size="31" fill="#103b3c" font-weight="700" class="">从 iPhone SE2 起步，转向 iPad mini 5</text>
+<text x="269" y="544" font-size="22" fill="#365658" font-weight="400" class="">建立仓库，完成源码审计，编译 J210 内核与 150 个配套模块。</text>
+<path d="M269 574 L1128 574" stroke="#d0dcd5" stroke-width="1"/>
+<text x="73" y="620" font-size="29" fill="#087466" font-weight="700" class="mono">12.15</text>
+<circle cx="221" cy="609" r="15" fill="#087466"/><path d="M214 609l5 5 9 -11" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="269" y="619" font-size="31" fill="#103b3c" font-weight="700" class="">在虚拟机中验证 Debian 桌面</text>
+<text x="269" y="660" font-size="22" fill="#365658" font-weight="400" class="">验证 ARM64 版 XFCE，完成 RP2350 启动板的双片式保护壳设计。</text>
+<path d="M269 690 L1128 690" stroke="#d0dcd5" stroke-width="1"/>
+<text x="73" y="736" font-size="29" fill="#087466" font-weight="700" class="mono">12.16</text>
+<circle cx="221" cy="725" r="15" fill="#087466"/><path d="M214 725l5 5 9 -11" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="269" y="735" font-size="31" fill="#103b3c" font-weight="700" class="">真机首次进入 Linux 桌面</text>
+<text x="269" y="776" font-size="22" fill="#365658" font-weight="400" class="">把 Debian 写入 iPad 内置存储，验证 USB SSH 重连和内屏 XFCE 显示。</text>
+<path d="M269 806 L1128 806" stroke="#d0dcd5" stroke-width="1"/>
+<text x="73" y="852" font-size="29" fill="#087466" font-weight="700" class="mono">12.17</text>
+<circle cx="221" cy="841" r="15" fill="#087466"/><path d="M214 841l5 5 9 -11" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="269" y="851" font-size="31" fill="#103b3c" font-weight="700" class="">手指可以直接操控桌面</text>
+<text x="269" y="892" font-size="22" fill="#365658" font-weight="400" class="">修正 SMC 与触摸驱动初始化，机主确认触控可用，加入手动旋转。</text>
+<rect x="52" y="920" width="1096" height="125" rx="18" fill="#dbf2df"/><path d="M221 920V956" stroke="#8ccab6" stroke-width="4"/>
+<text x="73" y="968" font-size="29" fill="#087466" font-weight="700" class="mono">12.18</text>
+<circle cx="221" cy="957" r="15" fill="#087466"/><path d="M214 957l5 5 9 -11" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="269" y="967" font-size="31" fill="#103b3c" font-weight="700" class="">补齐日常操作，打通内置 Wi-Fi</text>
+<text x="269" y="1008" font-size="22" fill="#365658" font-weight="400" class="">Home 回桌面、顶部键锁屏，软键盘可输入。Firefox 经 5 GHz Wi-Fi 独立联网。</text>
+<text x="74" y="1105" font-size="28" fill="#087466" font-weight="700" class="">当前进度</text>
+<text x="268" y="1104" font-size="26" fill="#103b3c" font-weight="600" class="">可独立上网，冷启动仍需 Mac 和启动板。</text>
+<text x="268" y="1145" font-size="22" fill="#365658" font-weight="400" class="">蓝牙芯片已识别，尚未验证配对。音量键有响应，扬声器无声，GPU 加速待验证。</text>
+<rect y="1196" width="1200" height="500" fill="#0a3436"/>
+<text x="72" y="1264" font-size="36" fill="#fbfaf2" font-weight="700" class="">接下来做什么</text>
+<text x="843" y="1260" font-size="21" fill="#bad6cb" font-weight="500" class="">按验证顺序排列 · 暂未排期</text>
+<path d="M72 1293 L1128 1293" stroke="#306060" stroke-width="1"/>
+<text x="74" y="1341" font-size="24" fill="#ffc884" font-weight="600" class="mono">01</text>
+<text x="149" y="1341" font-size="27" fill="#fbfaf2" font-weight="600" class="">无线稳定性</text>
+<text x="423" y="1340" font-size="23" fill="#d2e8dc" font-weight="400" class="">复测冷启动自动联网、热点断线重连和休眠唤醒。</text>
+<path d="M72 1372 L1128 1372" stroke="#306060" stroke-width="1"/>
+<text x="74" y="1420" font-size="24" fill="#ffc884" font-weight="600" class="mono">02</text>
+<text x="149" y="1420" font-size="27" fill="#fbfaf2" font-weight="600" class="">耳机与扬声器</text>
+<text x="423" y="1419" font-size="23" fill="#d2e8dc" font-weight="400" class="">先验证 3.5 mm 耳机输出，再适配双扬声器与音量控制。</text>
+<path d="M72 1451 L1128 1451" stroke="#306060" stroke-width="1"/>
+<text x="74" y="1499" font-size="24" fill="#ffc884" font-weight="600" class="mono">03</text>
+<text x="149" y="1499" font-size="27" fill="#fbfaf2" font-weight="600" class="">GPU 与视频</text>
+<text x="423" y="1498" font-size="23" fill="#d2e8dc" font-weight="400" class="">核对 AGX 固件与 Mesa，分别测试桌面加速和视频硬解。</text>
+<path d="M72 1530 L1128 1530" stroke="#306060" stroke-width="1"/>
+<text x="74" y="1578" font-size="24" fill="#ffc884" font-weight="600" class="mono">04</text>
+<text x="149" y="1578" font-size="27" fill="#fbfaf2" font-weight="600" class="">平板体验与扩展</text>
+<text x="423" y="1577" font-size="23" fill="#d2e8dc" font-weight="400" class="">验证蓝牙外设、自动旋转，探索独立引导与外接显示。</text>
+<path d="M72 1612 L1128 1612" stroke="#306060" stroke-width="1"/>
+<text x="73" y="1661" font-size="19" fill="#9fe8ba" font-weight="500" class="mono">iPhoneDock   /   J210</text>
+<text x="676" y="1661" font-size="18" fill="#b0cfc5" font-weight="500" class="">依据 Git 提交与实机测试记录   ·   截至 2026.12.18</text>
+</svg></html>
