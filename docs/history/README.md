@@ -194,6 +194,7 @@
 | 183 · 2026-12-18 | 机主允许关闭重开 Firefox | USB 代理关闭，绑定 wlan0 的 HTTPS 与文件摘要通过，Firefox 直连成功。未复测休眠。 | [实测](../results/J210-WIFI-POWER.md) |
 | 184 · 2026-12-18 | 离线查看 GPU 和音量，按键有提示但视频无声 | 核对静态树、音频数据通路与耳机候选，记录 AGX 依赖。未接机或改驱动。 | [离线复核](../results/J210-AV-OFFLINE.md) |
 | 185 · 2026-12-18 | 项目开始至当前进度及未来计划时间轴 | 依 Git 和实机报告绘制 12 月 14 至 18 日时间轴，未来计划未排期。 | [时间轴](../timeline/iPhoneDock-2026-12-18.png) |
+| 186 · 2026-12-18 | 能否发挥 A12 的 CPU 和 GPU 来改善视频体验 | 离线确认 J210 原厂 avd-version 为 2，与 T8027 有共同点，所查 AVD2 无 T8020 匹配。iPad 8 有 GPU 桌面和满载降速记录。未测真机帧率或改系统。 | [同芯片参考](https://github.com/OrchardLinux/orchard/blob/main/docs/devices/j171a.md) · [AVD2](https://github.com/OrchardLinux/linux/blob/189dc4e4c75b911aa3a927b86d360fd8c15bf166/drivers/media/platform/apple/avd2/avd-drv.c) |
 
 前 17 轮于 2026-12-14 按可见项目会话回填，编号为主题顺序。早期尚未建仓的文件编辑没有独立 Git 快照。后续按日期、序号、需求、答复、改动和验证追加。当前提交可用标签或 git log -- docs/history/README.md 定位，后续轮次可补前一轮哈希。纯讨论不必提升项目版本。
 
