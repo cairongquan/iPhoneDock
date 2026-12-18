@@ -1,0 +1,27 @@
+// Apply ONLY to the pinned J210 PCIe test tree. 22G100 /amfm -> SMC gP13.
+/dts-v1/;
+/plugin/;
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            j210_wlan_supply: regulator-wlan-vdd {
+                compatible = "regulator-fixed";
+                regulator-name = "j210-wlan-vdd";
+                gpio = <&smc_gpio 19 0>;
+                enable-active-high;
+                off-on-delay-us = <2500>;
+            };
+        };
+    };
+    fragment@1 {
+        target-path = "/soc/pcie@610000000/pci@2,0/wifi@0,0";
+        __overlay__ {
+            compatible = "pci14e4,4488";
+            vdd-supply = <&j210_wlan_supply>;
+            brcm,board-type = "apple,meekoa";
+            brcm,ccode-map-trivial;
+            local-mac-address = [00 00 00 00 00 00];
+        };
+    };
+};

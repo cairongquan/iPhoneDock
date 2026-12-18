@@ -1,6 +1,6 @@
 # J210 路线图 · v0.3.8
 
-[当前启动与 P0 实测](docs/results/J210-P0.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认验证 Wi-Fi 总线，回退 `./iphonedock_test.sh touch-v2`。Firefox 软键盘通过。无线测试项已启动，DART2 正常初始化，仅发现根端口，下一步核查 WLAN 供电与复位时序。
+[无线供电测试](docs/results/J210-WIFI-POWER.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认 j210-wifi-power，回退 `./iphonedock_test.sh touch-v2`。已核对 J210 REG_ON 和固件，待实测内置联网。
 
 [v0.3.8 · 扬声器核查与方向适配](docs/results/J210-AV.md) · 已安装方向判断与手动回退。扬声器、自动旋转、Wi-Fi 尚未在实机打通，GPU 暂缓。
 

@@ -39,6 +39,7 @@ def load(path):
         for _ in range(children):
             node(name)
     node('')
+    nodes['/device-tree/arm-io/@amfm'] = nodes['/device-tree/amfm']
     return {k[len('/device-tree/arm-io/'):]:v for k,v in nodes.items()
             if k.startswith('/device-tree/arm-io/')}
 
@@ -58,7 +59,15 @@ def wireless(nodes):
     mapper = nodes['dart-apcie2/mapper-apcie2']
     if not wifi['iommu-parent'] == bt['iommu-parent'] == mapper['AAPL,phandle']:
         raise ValueError('unexpected IOMMU topology')
-    return dict(port=word(port['apcie-port']),max_link=word(port['maximum-link-speed']),
+    control = nodes['@amfm']['function-pcie_port_control']
+    power = nodes['@amfm']['function-reg_on']
+    expected = nodes['apcie']['AAPL,phandle'] + b'CtrP' + port['AAPL,phandle']
+    pmu = nodes['smc/iop-smc-nub/smc-pmu']['AAPL,phandle']
+    if 'amfm-managed-port-control' not in nodes['wlan'] or control != expected:
+        raise ValueError('WLAN port management not verified')
+    if power != pmu + b'4WKp31Pg' + bytes(4):
+        raise ValueError('unexpected SMC REG_ON function')
+    return dict(reg_on_smc_gpio=int(power[8:10][::-1], 16), port=word(port['apcie-port']),max_link=word(port['maximum-link-speed']),
                 compatible=wifi['compatible'].split(b'\0')[0].decode(),
                 board=nodes['wlan']['module-instance'].rstrip(b'\0').decode(),
                 mapper='dart-apcie2',mapper_reg=word(mapper['reg']),

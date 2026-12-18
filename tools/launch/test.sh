@@ -20,7 +20,8 @@ check() {
 a=$d/iphonedock.sh
 b=$d/iphonedock_test.sh
 check debian-22a31a18-7.3.0-rc1-orchard-apple-16k relaunch "$a"
-check j210-wifi-test wifi-test "$b"
+check j210-wifi-power wifi-power "$b"
+check j210-wifi-power wifi-power "$b" wifi-power
 check j210-wifi-test wifi-test "$b" wifi
 check j210-touch-v2 touch-v2 "$b" touch-v2
 check j210-smc-test smc-test "$b" smc
