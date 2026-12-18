@@ -1,6 +1,6 @@
 # J210 任务清单
 
-[无线供电测试](docs/results/J210-WIFI-POWER.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认 j210-wifi-power，回退 `./iphonedock_test.sh touch-v2`。已核对 J210 REG_ON 和固件，待实测内置联网。
+[无线供电测试](docs/results/J210-WIFI-POWER.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认 j210-wifi-power，回退 `./iphonedock_test.sh touch-v2`。**内置 Wi-Fi 已通过 5 GHz 关联、独立 HTTPS、文件校验及 Firefox 实测**。下次复核冷启动自动连接、断线重连和休眠恢复。以下按版本保留历史结果。
 
 [12 月 18 日实机更新](docs/results/J210-TABLET.md) · 已确认 Home 和锁屏，GTK 收到输入，Firefox 经 USB 上网。优先核实 WLAN 供电和 DART，复查 tools/peripherals/wifi-status.sh。未识别声卡，冷启动待验。
 

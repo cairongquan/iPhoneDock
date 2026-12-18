@@ -35,6 +35,9 @@ test "$(probe)" = no_wireless_phy
 dev=$SYS_ROOT/bus/pci/devices/fixture
 echo 0x14e4 > "$dev/vendor"
 echo 0x028000 > "$dev/class"
+echo 0x5fa0 > "$dev/device"
+test "$(probe)" = no_wireless_phy
+echo 0x4488 > "$dev/device"
 test "$(probe)" = broadcom_unbound
 mkdir -p "$dev/driver"
 test "$(probe)" = no_wireless_phy

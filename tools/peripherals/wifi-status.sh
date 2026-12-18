@@ -27,6 +27,8 @@ bound=0
 for dev in "$root"/bus/pci/devices/*; do
  [ -r "$dev/vendor" ] && [ -r "$dev/class" ] || continue
  [ "$(cat "$dev/vendor")" = 0x14e4 ] || continue
+ # The Bluetooth sibling 5fa0 also reports class 028000.
+ [ -r "$dev/device" ] && [ "$(cat "$dev/device")" = 0x4488 ] || continue
  case $(cat "$dev/class") in
   0x0280??)
    broadcom=$((broadcom + 1))
