@@ -1,0 +1,21 @@
+docs/history/README.md
+  s_b9ff2d874031ee::t_c4b389ab5ae884 195
+docs/results/J210-AV-OFFLINE.md
+  s_b9ff2d874031ee::t_01786ba86c1386 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "de41f1fa4b932cf68c7973d555709ffb1cbf525a",
+  "prompts": {},
+  "sessions": {
+    "s_b9ff2d874031ee": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a262f6-70af-7020-a516-e9754cb467df",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
