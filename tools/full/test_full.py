@@ -8,6 +8,16 @@ import unittest
 
 
 class TestFull(unittest.TestCase):
+    def test_overlap(self):
+        import sys
+        sys.path.insert(0,'tools/perf')
+        from device import overlap
+        samples = [(1,3,10)]*6
+        self.assertTrue(overlap(1.1,2,samples))
+        for bad in [(1.2,3,10),(1,1.9,10),(1,3,0)]:
+            self.assertFalse(overlap(1.1,2,samples[:5]+[bad]))
+        self.assertFalse(overlap(1.1,2,samples[:5]))
+
     def test_log(self):
         good = 'GPU firmware 20g81\nagx 206400000.gpu: firmware up\n'
         self.assertTrue(run.healthy(good))

@@ -13,8 +13,8 @@ install = Path('diagnostics/j210-install')
 key = Path.home()/'Library/Caches/orchard/private/ssh/id_ed25519'
 known = Path('diagnostics/j210-ssh/known_hosts')
 pins = {
-    'frame':'253545f843c283ca9dfc9e47190fe6e0f855c4eb9861a40d27538557fe0df1f2',
-    'frag.spv':'041f62ec881921ac15e605c591d6824d799fd4c7049c1d78fa039c024bbb0365',
+    'frame':'a0511116a87400e8888842fb45ec65251288fe4a7712d70c099bfd152a4b06e7',
+    'frag.spv':'38b7ca5db49fcfd18c7138d94c3e8eccbb425d3e7fcc808f6f276d2d8d82c572',
     'vert.spv':'6c616cd0cb6832037f57c63debbbe42583d4319d0bacbfc70363366157720c4e',
     'libvulkan_asahi.so':'dd76333965ad14f348cdbefc9e91dabea03c05d8c225480e8f604c9c796465c7',
     'libdisplay-info.so.3':'c0c314ecf1e018e0f7feb3647934ffe2d266cd9a99e4978ecb75b452d7326c48',
@@ -88,6 +88,8 @@ def main(mode):
             if run('test -d /sys/class/bluetooth/hci0 && echo yes || echo no').strip()=='yes':
                 root('systemctl start bluetooth')
                 print('Bluetooth powered', bool(re.search(r'current settings:.*\bpowered\b',root('btmgmt info'))))
+                profiles = run('bluetoothctl show')
+                print('A2DP source', '0000110a-' in profiles, 'sink', '0000110b-' in profiles)
         except subprocess.SubprocessError:
             print('Bluetooth service or controller check failed')
         for codec in ('h264','hevc'):
@@ -110,10 +112,11 @@ def main(mode):
                 print('AGX skipped')
                 break
             try:
-                print(run(test+backend),end='')
+                print(run(test+backend+" 2>frame.err"),end='')
                 hardware = backend=='agx'
             except subprocess.CalledProcessError as err:
                 print(err.stdout.decode())
+                print(run(cd+"grep -E '^failed line [0-9]+:' frame.err || true").strip())
                 print(backend,'failed',err.returncode)
                 break
             finally:

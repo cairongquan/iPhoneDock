@@ -34,7 +34,7 @@ def present(agx, window, linear=False):
     return display_frame(data, w, h, window, result)
 
 
-def display_frame(data, w, h, window, result):
+def display_frame(data, w, h, window, result, origin=(48, 64)):
     import gi
     gi.require_version('Gtk', '3.0')
     from gi.repository import Gtk, Gdk, GdkPixbuf, GLib
@@ -54,7 +54,7 @@ def display_frame(data, w, h, window, result):
         return dict(result, x11_pixmap_pixels=w*h)
     win = Gtk.Window(type=Gtk.WindowType.POPUP)
     win.set_accept_focus(False)
-    win.move(48, 64)
+    win.move(*origin)
     win.add(Gtk.Image.new_from_pixbuf(pix))
     win.show_all()
     result['error'] = 'window_readback'

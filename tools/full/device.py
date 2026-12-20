@@ -1,4 +1,4 @@
-"""Unprivileged checks on J210. Never submit a second hardware job."""
+"""Unprivileged checks on J210. Stop the sequence on the first failure."""
 from pathlib import Path
 import json
 import os
@@ -45,6 +45,34 @@ def inventory():
     print('CPU peak', 'PASS' if cpu() else 'unconfirmed')
 
 
+def overlap(start, finish, intervals):
+    return len(intervals)==6 and all(a <= start < finish <= b and n > 0 for a,b,n in intervals)
+
+
+def joint(env):
+    # One bounded sequence. Confirm the entire Vulkan process fits inside all six loads.
+    start = time.monotonic()+1
+    jobs = []
+    try:
+        for _ in range(6):
+            jobs.append(subprocess.Popen([sys.executable,'-B','bench.py','_worker',str(start),'2'],
+                                         stdout=subprocess.PIPE))
+        time.sleep(max(0,start+0.25-time.monotonic()))
+        if not cool() or any(p.poll() is not None for p in jobs):
+            raise SystemExit('combined test preconditions')
+        before = time.monotonic()
+        subprocess.run(['./frame','agx'],env=env,check=True,timeout=18)
+        end = time.monotonic()
+        samples = [json.loads(p.communicate(timeout=4)[0]) for p in jobs]
+        print('CPU + AGX overlap', overlap(before,end,samples),
+              'process ms',round(1000*(end-before),2),'m°C',bench.sample()['milli_c'])
+    finally:
+        for p in jobs:
+            if p.poll() is None:
+                p.kill()
+            p.wait()
+
+
 def draw(mode):
     env = dict(os.environ, MESA_SHADER_CACHE_DISABLE='true')
     if mode == 'agx':
@@ -60,11 +88,14 @@ def draw(mode):
     else:
         env['VK_DRIVER_FILES']='/usr/share/vulkan/icd.d/lvp_icd.json'
     Path('frame.rgba').unlink(missing_ok=True)
-    subprocess.run(['./frame',mode],env=env,check=True,timeout=18)
+    if mode=='agx':
+        joint(env)
+    else:
+        subprocess.run(['./frame',mode],env=env,check=True,timeout=18)
     import present
     data = Path('frame.rgba').read_bytes()
     for window in (False,True):
-        report = present.display_frame(data,640,384,window,{})
+        report = present.display_frame(data,1536,2048,window,{},origin=(0,0))
         print(mode, report)
         if 'error' in report:
             raise SystemExit(1)
