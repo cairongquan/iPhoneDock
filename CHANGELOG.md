@@ -1,5 +1,7 @@
 # 变更记录
 
+[第 215 轮实测](docs/results/J210-VAO.md) · USB 已验证，Firefox 位置 1 通过，位置 0 仍失败。先用 `./iphonedock_test.sh online` 复核新增项，再比较同帧双目标。登录桌面、硬解和内放未验收。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_integration.py`。
+
 第 214 轮 · `./iphonedock_test.sh online` 立即显示 USB 进度，连接限时 20 秒，连接失败保留旧结果。先见 DFU，后无 USB，实测 20.08 秒退出 1，未进入硬件测试。下一步在已启动 Debian 上验证 SSH 成功与整机测试衔接，再续第 213 轮。复核 `/usr/bin/python3 -B tools/full/test_full.py`、`node tools/check.mjs`。
 
 [第 213 轮实测与交接](docs/results/J210-XFCE-REBIND.md) · 可见画布重绑及嵌套 XFCE 继承通过，默认网页、登录桌面全局加速、硬解和内放仍阻塞。先跑 `./iphonedock_test.sh online`，再对照 GLES 顶点状态与菜单继承，核对 T8020 固件及功放保护。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_integration.py`。
