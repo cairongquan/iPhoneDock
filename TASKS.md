@@ -1,5 +1,7 @@
 # J210 任务清单
 
+[2026-12-20 · 第三轮 GFX](docs/results/J210-GFX-DRAW.md) · 普通纹理无读回绘制卡 TA。当前停测，下一次干净 GPU 引导查日志后仅测 scene.py --vbo --draw-sync。复核 `node tools/check.mjs`、`python3 -B tools/perf/test_perf.py`。
+
 [2026-12-20 · 第二轮 GFX](docs/results/J210-GFX-SYNC.md) · 清屏同步返回，线性绘制 TA 超时。当前停测，下一次干净 GFX 引导核验日志后仅测 scene.py --draw-sync。复核 `node tools/check.mjs`、`python3 -B tools/perf/test_perf.py`。
 
 [2026-12-20 · GFX 实测](docs/results/J210-GFX-READBACK.md) · 桌面正常，首次清屏读回时 AGX 超时。本次引导停止提交。下次干净 GFX 引导先查日志，再单测 scene.py --clear-sync。复核 `sh tools/launch/test.sh`、`node tools/check.mjs`。
