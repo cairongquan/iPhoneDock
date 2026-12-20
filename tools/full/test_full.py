@@ -77,6 +77,12 @@ class TestFull(unittest.TestCase):
             (dt/'sio/apple,dma-configs').write_bytes(pack(44,33,0,384,204,0,0,0))
             self.assertFalse(check()['shim44'])
             self.assertEqual(check()['amp_bound'],1)
+            other=pack(44,34,0,192,96,0,0,0)
+            expected=pack(44,33,0,192,96,0,0,0)
+            (dt/'sio/apple,dma-configs').write_bytes(other+expected)
+            self.assertFalse(check()['shim44'])
+            (dt/'sio/apple,dma-configs').write_bytes(expected+other)
+            self.assertTrue(check()['shim44'])
 
     def test_media(self):
         from media_status import avdc,tx1a,resolve

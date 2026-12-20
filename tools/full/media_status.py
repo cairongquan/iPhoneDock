@@ -57,6 +57,9 @@ def speaker_route(dt,mca,sio,bus,aliases,devices=Path('/sys/bus/i2c/devices')):
     nco1=(len(clock)==4 and read_raw(mca/'clocks')[8:16]==clock+struct.pack('>I',1))
     shim=read_raw(sio/'apple,dma-configs')
     tx=struct.pack('>8I',44,33,0,192,96,0,0,0)
+    # apple-sio-rtkit keeps only the first record of each endpoint.
+    first=next((shim[i:i+32] for i in range(0,len(shim),32)
+                if shim[i:i+4]==tx[:4]),None)
     endpoints={}
     for child in bus.iterdir():
         if not child.is_dir():
@@ -65,7 +68,7 @@ def speaker_route(dt,mca,sio,bus,aliases,devices=Path('/sys/bus/i2c/devices')):
         if reg in (0x39,0x3a):
             endpoints[reg]=child
     bound=set()
-    for dev in devices.glob('*-00[3][9a]'):
+    for dev in devices.glob('*-003[9a]'):
         if (dev/'driver').is_dir():
             bound.add((dev/'of_node').resolve())
     attached=sum(child.resolve() in bound for child in endpoints.values())
@@ -80,7 +83,7 @@ def speaker_route(dt,mca,sio,bus,aliases,devices=Path('/sys/bus/i2c/devices')):
         route=(len(cpu_phandle)==4 and ports==cpu_phandle+struct.pack('>I',7)+cpu_phandle+struct.pack('>I',1)
                and len(set(amps))==2 and all(len(x)==4 for x in amps)
                and read_raw(card/'codec/sound-dai')==b''.join(amps))
-    return dict(nco1=nco1,shim44=len(shim)%32==0 and tx in [shim[i:i+32] for i in range(0,len(shim),32)],
+    return dict(nco1=nco1,shim44=len(shim)%32==0 and first==tx,
                 speaker_alias='apple,t8020-speakers' in aliases,speaker_nodes=len(cards),
                 route_matches_candidate=route,protection_requested=protected,amp_bound=attached)
 

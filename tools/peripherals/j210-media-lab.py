@@ -93,6 +93,7 @@ def speaker():
     print('Left node contains paired metadata, GPIO reference 207. No calibration decoded.')
     records = list(struct.iter_unpack('<8I',mca['dma-channels']))
     tx, = [r for r in records if r[:2]==(0x2c,0x21)]
+    require(next(r for r in records if r[0]==44)==tx and tx[3]>tx[4],'SIO first record and threshold')
     require(tx[2:]==(0,0xc0,0x60,0,0,0),'J210 TX candidate')
     require(get(base,symbol('i2c2'),'status')=='disabled','bus')
     # A rehearsal only. Keep SIO and MCA disabled, with no codec or card.
