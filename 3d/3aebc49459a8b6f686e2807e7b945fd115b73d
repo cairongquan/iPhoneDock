@@ -1,0 +1,34 @@
+tools/launch/dispatch
+  s_52ff9ef2847183::t_b502907300ee6e 8,18,26-28
+  s_22255ef00a41eb::t_12f243bb1b182d 7
+tools/launch/90-j210-software.conf
+  s_52ff9ef2847183::t_754a822cb18cd7 1-6
+tools/launch/test.sh
+  s_52ff9ef2847183::t_b502907300ee6e 14,31-36
+  s_22255ef00a41eb::t_4782611fb441c9 29
+  s_22255ef00a41eb::t_5069eb37c116b8 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "3d3aebc49459a8b6f686e2807e7b945fd115b73d",
+  "prompts": {},
+  "sessions": {
+    "s_22255ef00a41eb": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d959f5f1-1dce-45cb-8120-e008a8a3e0bb",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
