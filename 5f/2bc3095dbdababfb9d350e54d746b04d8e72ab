@@ -1,0 +1,21 @@
+tools/launch/dispatch
+  s_52ff9ef2847183::t_811f3405293ebd 50-52,54-66
+tools/launch/test.sh
+  s_52ff9ef2847183::t_811f3405293ebd 42-60,64
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "5f2bc3095dbdababfb9d350e54d746b04d8e72ab",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
