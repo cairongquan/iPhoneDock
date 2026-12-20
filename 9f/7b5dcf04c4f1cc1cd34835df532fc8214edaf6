@@ -1,0 +1,27 @@
+tools/full/run.py
+  s_52ff9ef2847183::t_82effaac8f2c8e 37
+tools/full/test_full.py
+  s_52ff9ef2847183::t_82effaac8f2c8e 11-30
+tools/peripherals/j210-media-lab.py
+  s_52ff9ef2847183::t_c6384cf9fe9600 1-92
+tools/full/media_status.py
+  s_52ff9ef2847183::t_82effaac8f2c8e 1-58
+tools/full/device.py
+  s_52ff9ef2847183::t_82effaac8f2c8e 41-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "9f7b5dcf04c4f1cc1cd34835df532fc8214edaf6",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
