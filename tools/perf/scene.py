@@ -59,7 +59,7 @@ def _display(egl, software):
     return dpy, fd, render.name
 
 
-def run(seconds, width, height, software=False, capture=False):
+def run(seconds, width, height, software=False, capture=False, clear_sync=False):
     # Keep X11 from claiming the default EGL display when using the GPU path.
     saved_display = os.environ.pop('DISPLAY', None)
     gbm_fd = None
@@ -157,13 +157,26 @@ def run(seconds, width, height, software=False, capture=False):
                         target='pbuffer' if surface and not capture else 'texture_fbo', samples={})
 
         def sample(stage, expected):
+            # Distinguish a zero pixel from an untouched output buffer.
+            pixel[:] = (17, 34, 51, 68)
+            started = time.monotonic()
             read(width // 2, height // 2, 1, 1, 0x1908, 0x1401, pixel)
+            evidence.setdefault('read_ms', {})[stage] = round(1000*(time.monotonic()-started), 3)
             evidence['samples'][stage] = list(pixel)
-            if error() or any(abs(pixel[n] - v) > 3 for n, v in expected.items()):
+            gl_error = error()
+            if gl_error:
+                return dict(evidence, pixel_test=False, gl_error=gl_error, error=stage + '_gl_error')
+            if any(abs(pixel[n] - v) > 3 for n, v in expected.items()):
                 return dict(evidence, pixel_test=False, error=stage + '_readback')
 
         _bind(gl, 'glClearColor', None, f, f, f, f)(1., 0., 1., 1.)
         _bind(gl, 'glClear', None, i)(0x4000)
+        if clear_sync:
+            started = time.monotonic()
+            finish()
+            gl_error = error()
+            return dict(evidence, finish_ms=round(1000*(time.monotonic()-started), 3),
+                        gl_error=gl_error, pixel_test=None, readback_attempted=False)
         failure = sample('clear', {0:255, 1:0, 2:255, 3:255})
         if failure:
             return failure
@@ -205,7 +218,7 @@ def run(seconds, width, height, software=False, capture=False):
                     process_cpu_pct=round(100 * (time.process_time() - cpu) / elapsed, 1),
                     median_ms=round(statistics.median(times), 3),
                     p95_ms=round(sorted(times)[math.ceil(len(times) * 0.95) - 1], 3),
-                    pixel_test=True, pixel_readback='ok', target=evidence['target'], samples=evidence['samples'])
+                    read_ms=evidence['read_ms'], pixel_test=True, pixel_readback='ok', target=evidence['target'], samples=evidence['samples'])
     finally:
         if saved_display is not None:
             os.environ['DISPLAY'] = saved_display
@@ -222,4 +235,13 @@ if __name__ == '__main__':
     if args and args[0] == '--software':
         software = True
         args = args[1:]
-    print(json.dumps(run(*map(int, args), software=software)))
+    if args == ['--clear-sync']:
+        if not software and _pick_render() is None:
+            raise SystemExit('no_agx_render_node')
+        result = run(0, 160, 96, software=software, capture=True, clear_sync=True)
+        print(json.dumps(result))
+        if result['gl_error'] or (not software and
+                (not result['opened_render'] or 'g11p' not in result['renderer'].lower())):
+            sys.exit(1)
+    else:
+        print(json.dumps(run(*map(int, args), software=software)))

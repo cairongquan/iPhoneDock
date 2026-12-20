@@ -23,6 +23,9 @@ install -d -o desktop -g desktop -m 700 /run/lab
 cp /mnt/*.py /run/lab/
 runuser -u desktop -- env XDG_RUNTIME_DIR=/run/lab LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless \
  timeout 45 python3 /run/lab/bench.py --lab --cpu --gpu --seconds 2 --size 640x360 >/mnt/results.json
+runuser -u desktop -- env XDG_RUNTIME_DIR=/run/lab timeout 15 python3 /run/lab/scene.py --software --clear-sync >/mnt/sync.json
+if runuser -u desktop -- python3 /run/lab/scene.py --clear-sync 2>/mnt/reject.txt; then exit 1; fi
+grep -q no_agx_render_node /mnt/reject.txt
 echo PERF_LAB_DONE
 sync
 GUEST
@@ -33,9 +36,13 @@ with open('console.log','wb') as out:
 assert 'PERF_LAB_DONE' in open('console.log').read()
 r = json.load(open('exchange/results.json'))
 assert r['environment']=='lab' and not r['inventory']['render']
+s = json.load(open('exchange/sync.json'))
+assert not s['gl_error'] and not s['readback_attempted'] and s['pixel_test'] is None
+assert s['samples'] == {} and s['target'] == 'texture_fbo' and s['finish_ms'] >= 0
 t=r['tests']
 assert t['single']['sha256_mib_s']>0 and t['multi']['workers']==2
 for mode in ('egl_software','egl'):
+    assert set(t[mode]['read_ms']) == {'clear','low','high'}
     assert t[mode]['pixel_test'] and t[mode]['path']=='software'
 print(t)
 PY
