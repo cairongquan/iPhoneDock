@@ -24,6 +24,7 @@ cp /mnt/*.py /run/lab/
 runuser -u desktop -- env XDG_RUNTIME_DIR=/run/lab LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless \
  timeout 45 python3 /run/lab/bench.py --lab --cpu --gpu --seconds 2 --size 640x360 >/mnt/results.json
 runuser -u desktop -- env XDG_RUNTIME_DIR=/run/lab timeout 15 python3 /run/lab/scene.py --software --clear-sync >/mnt/sync.json
+runuser -u desktop -- env XDG_RUNTIME_DIR=/run/lab timeout 15 python3 /run/lab/scene.py --software --draw-sync >/mnt/draw.json
 if runuser -u desktop -- python3 /run/lab/scene.py --clear-sync 2>/mnt/reject.txt; then exit 1; fi
 grep -q no_agx_render_node /mnt/reject.txt
 echo PERF_LAB_DONE
@@ -36,7 +37,11 @@ with open('console.log','wb') as out:
 assert 'PERF_LAB_DONE' in open('console.log').read()
 r = json.load(open('exchange/results.json'))
 assert r['environment']=='lab' and not r['inventory']['render']
+draw = json.load(open('exchange/draw.json'))
+assert draw['operation']=='draw' and not draw['gl_error'] and not draw['readback_attempted']
+assert draw['samples']=={} and draw['pixel_test'] is None
 s = json.load(open('exchange/sync.json'))
+assert s['operation']=='clear'
 assert not s['gl_error'] and not s['readback_attempted'] and s['pixel_test'] is None
 assert s['samples'] == {} and s['target'] == 'texture_fbo' and s['finish_ms'] >= 0
 t=r['tests']

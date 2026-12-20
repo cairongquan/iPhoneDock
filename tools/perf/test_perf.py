@@ -7,9 +7,23 @@ from unittest.mock import Mock, patch
 import bench
 import hwdecode
 import present
+import linear
 
 
 class Controls(TestCase):
+    def test_dmabuf_stride_and_sync(self):
+        t = linear.Target.__new__(linear.Target)
+        t.w, t.h, t.stride, t.fd = 1, 2, 8, 12
+        t.mapping = b'abcd----efgh----'
+        with patch('linear.fcntl.ioctl') as sync:
+            self.assertEqual(t.pixels(), b'abcdefgh')
+            self.assertEqual([struct.unpack('Q', call.args[2])[0] for call in sync.call_args_list],
+                             [1, 5])
+            t.mapping = None
+            with self.assertRaises(TypeError):
+                t.pixels()
+            self.assertEqual(sync.call_args.args[2], struct.pack('Q',5))
+
     def test_x11_readback(self):
         image = Mock()
         image.get_width.return_value = 1

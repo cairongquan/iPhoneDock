@@ -39,11 +39,11 @@ def _display(egl, software):
         os.environ.pop('GALLIUM_DRIVER', None)
         os.environ.pop('MESA_LOADER_DRIVER_OVERRIDE', None)
         dpy = getplat(0x31DD, None, None)  # SURFACELESS_MESA
-        return dpy, None, None
+        return dpy, None, None, None
     render = _pick_render()
     if render is None:
         dpy = _bind(egl, 'eglGetDisplay', ptr, ptr)(None)
-        return dpy, None, None
+        return dpy, None, None, None
     os.environ.setdefault('GALLIUM_DRIVER', 'asahi')
     os.environ.setdefault('MESA_LOADER_DRIVER_OVERRIDE', 'asahi')
     gbm = c.CDLL('libgbm.so.1')
@@ -56,11 +56,12 @@ def _display(egl, software):
     if not dpy:
         os.close(fd)
         raise RuntimeError('display')
-    return dpy, fd, render.name
+    return dpy, fd, render.name, dev
 
 
-def run(seconds, width, height, software=False, capture=False, clear_sync=False):
+def run(seconds, width, height, software=False, capture=False, clear_sync=False, linear=False, draw_sync=False):
     # Keep X11 from claiming the default EGL display when using the GPU path.
+    target = None
     saved_display = os.environ.pop('DISPLAY', None)
     gbm_fd = None
     try:
@@ -73,7 +74,7 @@ def run(seconds, width, height, software=False, capture=False, clear_sync=False)
                 raise RuntimeError(stage)
             return result
 
-        display, gbm_fd, render_name = _display(egl, software)
+        display, gbm_fd, render_name, device = _display(egl, software)
         check(display, 'display')
         check(_bind(egl, 'eglInitialize', i, ptr, ptr, ptr)(display, None, None), 'initialize')
         cfg, count = ptr(), i()
@@ -97,14 +98,20 @@ def run(seconds, width, height, software=False, capture=False, clear_sync=False)
             check(make(display, surface, surface, context), 'make current')
         else:
             check(make(display, None, None, context), 'make current')
-        if not surface or capture:
+        if not surface or capture or linear:
             # Use the same texture target for software and AGX presentation.
             fb, tex = i(), i()
             _bind(gl, 'glGenFramebuffers', None, i, ptr)(1, c.byref(fb))
             _bind(gl, 'glGenTextures', None, i, ptr)(1, c.byref(tex))
             _bind(gl, 'glBindTexture', None, i, i)(0xDE1, tex.value)
-            _bind(gl, 'glTexImage2D', None, i, i, i, i, i, i, i, i, ptr)(
-                0xDE1, 0, 0x1908, width, height, 0, 0x1908, 0x1401, None)
+            if linear:
+                if not device:
+                    raise RuntimeError('no AGX device')
+                from linear import Target
+                target = Target(egl, display, device, width, height)
+            else:
+                _bind(gl, 'glTexImage2D', None, i, i, i, i, i, i, i, i, ptr)(
+                    0xDE1, 0, 0x1908, width, height, 0, 0x1908, 0x1401, None)
             _bind(gl, 'glBindFramebuffer', None, i, i)(0x8D40, fb.value)
             _bind(gl, 'glFramebufferTexture2D', None, i, i, i, i, i)(
                 0x8D40, 0x8CE0, 0xDE1, tex.value, 0)
@@ -156,11 +163,22 @@ def run(seconds, width, height, software=False, capture=False, clear_sync=False)
         evidence = dict(renderer=renderer, opened_render=[render_name] if render_name else [],
                         target='pbuffer' if surface and not capture else 'texture_fbo', samples={})
 
+        if target:
+            evidence.update(target='linear_dmabuf', stride=target.stride)
+            if 'g11p' not in renderer.lower():
+                raise RuntimeError('unexpected renderer')
+
         def sample(stage, expected):
             # Distinguish a zero pixel from an untouched output buffer.
             pixel[:] = (17, 34, 51, 68)
             started = time.monotonic()
-            read(width // 2, height // 2, 1, 1, 0x1908, 0x1401, pixel)
+            if target:
+                finish()
+                data = target.pixels()
+                off = 4*((height//2)*width + width//2)
+                pixel[:] = data[off:off+4]
+            else:
+                read(width // 2, height // 2, 1, 1, 0x1908, 0x1401, pixel)
             evidence.setdefault('read_ms', {})[stage] = round(1000*(time.monotonic()-started), 3)
             evidence['samples'][stage] = list(pixel)
             gl_error = error()
@@ -171,11 +189,15 @@ def run(seconds, width, height, software=False, capture=False, clear_sync=False)
 
         _bind(gl, 'glClearColor', None, f, f, f, f)(1., 0., 1., 1.)
         _bind(gl, 'glClear', None, i)(0x4000)
-        if clear_sync:
+        if clear_sync or draw_sync:
+            if draw_sync:
+                uniform(phase, 0.2)
+                draw(5, 0, 4)
             started = time.monotonic()
             finish()
             gl_error = error()
-            return dict(evidence, finish_ms=round(1000*(time.monotonic()-started), 3),
+            return dict(evidence, operation='draw' if draw_sync else 'clear',
+                        finish_ms=round(1000*(time.monotonic()-started), 3),
                         gl_error=gl_error, pixel_test=None, readback_attempted=False)
         failure = sample('clear', {0:255, 1:0, 2:255, 3:255})
         if failure:
@@ -187,7 +209,10 @@ def run(seconds, width, height, software=False, capture=False, clear_sync=False)
                 return failure
         if capture:
             rgba = (c.c_ubyte * (width * height * 4))()
-            read(0, 0, width, height, 0x1908, 0x1401, rgba)
+            if target:
+                rgba = target.pixels()
+            else:
+                read(0, 0, width, height, 0x1908, 0x1401, rgba)
             check(error() == 0, 'frame_readback')
             stride = width * 4
             rows = [bytes(rgba[y:y+stride]) for y in range(0, len(rgba), stride)]
@@ -220,6 +245,8 @@ def run(seconds, width, height, software=False, capture=False, clear_sync=False)
                     p95_ms=round(sorted(times)[math.ceil(len(times) * 0.95) - 1], 3),
                     read_ms=evidence['read_ms'], pixel_test=True, pixel_readback='ok', target=evidence['target'], samples=evidence['samples'])
     finally:
+        if target:
+            target.close()
         if saved_display is not None:
             os.environ['DISPLAY'] = saved_display
         if gbm_fd is not None:
@@ -235,10 +262,16 @@ if __name__ == '__main__':
     if args and args[0] == '--software':
         software = True
         args = args[1:]
-    if args == ['--clear-sync']:
+    linear = args[:1] == ['--linear']
+    if linear:
+        args = args[1:]
+        if software or args not in (['--clear-sync'], ['--draw-sync']):
+            raise SystemExit('--linear requires AGX and --clear-sync or --draw-sync')
+    if args in (['--clear-sync'], ['--draw-sync']):
         if not software and _pick_render() is None:
             raise SystemExit('no_agx_render_node')
-        result = run(0, 160, 96, software=software, capture=True, clear_sync=True)
+        result = run(0, 160, 96, software=software, capture=True, linear=linear,
+                     clear_sync=args[0]=='--clear-sync', draw_sync=args[0]=='--draw-sync')
         print(json.dumps(result))
         if result['gl_error'] or (not software and
                 (not result['opened_render'] or 'g11p' not in result['renderer'].lower())):

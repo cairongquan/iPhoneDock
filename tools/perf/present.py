@@ -19,14 +19,14 @@ def matches(copy, data, w, h):
     return True
 
 
-def present(agx, window):
+def present(agx, window, linear=False):
     import gi
     gi.require_version('Gtk', '3.0')
     from gi.repository import Gtk, Gdk, GdkPixbuf, GLib
     if agx and not scene._pick_render():
         return dict(error='no_agx_render_node')
     w, h = 160, 96
-    result = scene.run(0, w, h, software=not agx, capture=True)
+    result = scene.run(0, w, h, software=not agx, capture=True, linear=linear)
     if 'error' in result:
         return result
     data = result.pop('rgba')
@@ -78,7 +78,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--agx', action='store_true', help='only after checking kernel health')
     parser.add_argument('--window', action='store_true', help='requires an active visible session')
+    parser.add_argument('--linear', action='store_true', help='map a linear DMA-BUF instead of glReadPixels')
     args = parser.parse_args()
-    report = present(args.agx, args.window)
+    if args.linear and not args.agx:
+        parser.error('--linear requires --agx')
+    report = present(args.agx, args.window, args.linear)
     print(json.dumps(report))
     sys.exit(int('error' in report))
