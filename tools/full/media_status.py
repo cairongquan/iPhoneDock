@@ -50,6 +50,41 @@ def read_raw(path):
     return path.read_bytes() if path.is_file() else b''
 
 
+def speaker_route(dt,mca,sio,bus,aliases,devices=Path('/sys/bus/i2c/devices')):
+    # Match actual OF nodes. Linux adapter numbers are not DT controller numbers.
+    cpu_phandle=read_raw(mca/'phandle')
+    clock=read_raw(resolve(dt,'nco')/'phandle')
+    nco1=(len(clock)==4 and read_raw(mca/'clocks')[8:16]==clock+struct.pack('>I',1))
+    shim=read_raw(sio/'apple,dma-configs')
+    tx=struct.pack('>8I',44,33,0,192,96,0,0,0)
+    endpoints={}
+    for child in bus.iterdir():
+        if not child.is_dir():
+            continue
+        reg=int.from_bytes(read_raw(child/'reg'),'big')
+        if reg in (0x39,0x3a):
+            endpoints[reg]=child
+    bound=set()
+    for dev in devices.glob('*-00[3][9a]'):
+        if (dev/'driver').is_dir():
+            bound.add((dev/'of_node').resolve())
+    attached=sum(child.resolve() in bound for child in endpoints.values())
+    cards=[f.parent for f in dt.glob('*/compatible')
+           if b'apple,t8020-speakers' in read(f).split(b'\0')]
+    route=protected=False
+    if len(cards)==1:
+        card=cards[0]
+        protected=(card/'apple,needs-speaker-protection').is_file()
+        ports=read_raw(card/'cpu/sound-dai')
+        amps=[read_raw(endpoints[a]/'phandle') for a in (0x3a,0x39) if a in endpoints]
+        route=(len(cpu_phandle)==4 and ports==cpu_phandle+struct.pack('>I',7)+cpu_phandle+struct.pack('>I',1)
+               and len(set(amps))==2 and all(len(x)==4 for x in amps)
+               and read_raw(card/'codec/sound-dai')==b''.join(amps))
+    return dict(nco1=nco1,shim44=len(shim)%32==0 and tx in [shim[i:i+32] for i in range(0,len(shim),32)],
+                speaker_alias='apple,t8020-speakers' in aliases,speaker_nodes=len(cards),
+                route_matches_candidate=route,protection_requested=protected,amp_bound=attached)
+
+
 def inventory():
     dt=Path('/sys/firmware/devicetree/base')
     if b'apple,j210' not in read(dt/'compatible').split(b'\0'):
@@ -70,6 +105,7 @@ def inventory():
                 max98728_alias='max98728' in aliases,
                 avd_domain=domain.is_dir(),avd_node=any(dt.glob('soc/video-codec@*')),
                 **media_routes(dt,bus,aliases),
+                **speaker_route(dt,mca,sio,bus,aliases),
                 avd2_files=len(firmware),avdc_headers=sum(x is not None for x in firmware))
 
 

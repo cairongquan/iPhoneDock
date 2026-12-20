@@ -1,0 +1,29 @@
+// J210 topology check only. No compatible, gain, reset writes or codec configuration.
+/dts-v1/;
+/plugin/;
+
+&i2c2 {
+    status = "disabled";
+    #address-cells = <1>;
+    #size-cells = <0>;
+    lab_left: amplifier@3a {
+        status = "disabled";
+        reg = <0x3a>;
+        #sound-dai-cells = <0>;
+    };
+    lab_right: amplifier@39 {
+        status = "disabled";
+        reg = <0x39>;
+        #sound-dai-cells = <0>;
+    };
+};
+
+&{/} {
+    j210-speaker-lab {
+        status = "disabled";
+        apple,needs-speaker-protection;
+        // Six MCA clusters. DAI array indices, not the internal DAI IDs.
+        cpu { sound-dai = <&mca 7>, <&mca 1>; };
+        codec { sound-dai = <&lab_left>, <&lab_right>; };
+    };
+};

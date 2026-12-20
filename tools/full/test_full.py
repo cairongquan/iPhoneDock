@@ -39,6 +39,45 @@ class TestFull(unittest.TestCase):
             run.connect('online')
         self.assertIn('已等待 6 秒',output.call_args_list[1].args[0])
 
+    def test_speaker_path(self):
+        from media_status import speaker_route
+        import struct
+        def pack(*cells):
+            return struct.pack('>'+str(len(cells))+'I',*cells)
+        with TemporaryDirectory() as folder:
+            dt=Path(folder)
+            for name in ('__symbols__','soc/nco','mca','sio','bus/left','bus/right','devices','card/cpu','card/codec'):
+                (dt/name).mkdir(parents=True)
+            def check():
+                return speaker_route(dt,dt/'mca',dt/'sio',dt/'bus','apple,t8020-speakers',dt/'devices')
+            (dt/'__symbols__/nco').write_bytes(b'/soc/nco\0')
+            (dt/'soc/nco/phandle').write_bytes(pack(71))
+            (dt/'mca/clocks').write_bytes(pack(71,0,71,1))
+            (dt/'mca/phandle').write_bytes(pack(55))
+            (dt/'card/compatible').write_bytes(b'apple,t8020-speakers\0')
+            (dt/'card/cpu/sound-dai').write_bytes(pack(55,7,55,1))
+            (dt/'card/codec/sound-dai').write_bytes(pack(57,58))
+            (dt/'card/apple,needs-speaker-protection').touch()
+            (dt/'sio/apple,dma-configs').write_bytes(pack(44,33,0,192,96,0,0,0))
+            for addr,name in ((58,'left'),(57,'right')):
+                dev=dt/'devices'/f'12-{addr:04x}'
+                dev.mkdir()
+                amp=dt/'bus'/name
+                (amp/'reg').write_bytes(pack(addr))
+                (amp/'phandle').write_bytes(pack(addr))
+                (dev/'of_node').symlink_to(amp)
+                (dev/'driver').mkdir()
+            self.assertFalse(check()['route_matches_candidate'])
+            (dt/'card/codec/sound-dai').write_bytes(pack(58,57))
+            r=check()
+            self.assertTrue(r['nco1'] and r['shim44'] and r['route_matches_candidate'])
+            self.assertEqual(r['amp_bound'],2)
+            self.assertTrue(r['protection_requested'])
+            (dt/'devices/12-0039/driver').rmdir()
+            (dt/'sio/apple,dma-configs').write_bytes(pack(44,33,0,384,204,0,0,0))
+            self.assertFalse(check()['shim44'])
+            self.assertEqual(check()['amp_bound'],1)
+
     def test_media(self):
         from media_status import avdc,tx1a,resolve
         header=bytes(0x400)+b'AVDc'+bytes([7])+bytes(251)

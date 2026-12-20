@@ -40,6 +40,9 @@ def summary(r):
     m=r.get('media',{})
     blockers=[]
     if not m.get('tx1a_44'): blockers.append('缺 tx1a DMA')
+    if m.get('shim44') is False: blockers.append('缺 J210 SIO 44 配置')
+    if m.get('speaker_nodes')==0: blockers.append('无 T8020 声卡节点')
+    if 'amp_bound' in m: blockers.append(f"功放绑定 {m['amp_bound']}/2")
     if m.get('i2c2')=='disabled': blockers.append('I²C 2 关闭')
     if not m.get('max98728_alias'): blockers.append('未检出 MAX98728 别名')
     add('内置扬声器',False,'，'.join(blockers+['未验证实播']))

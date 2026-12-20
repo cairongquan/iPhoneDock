@@ -68,6 +68,25 @@ def speaker():
     reset=left['function-reset']
     require(reset[:4]==nodes['gpio']['AAPL,phandle'] and reset[4:8]==b'OIPG'
             and cells(reset)[2]==207,'speaker reset reference')
+    require(left['interrupt-parent']==nodes['gpio']['AAPL,phandle']
+            and cells(left['interrupts'])[0]==209,'interrupt reference')
+    bus=nodes['i2c2']
+    pins=[cells(bus['gpio-iic_'+k])[0] for k in ('scl','sda')]
+    require(pins==[128,120],'speaker bus pins')
+    pinmux=get(base,symbol('i2c2_pins'),'pinmux','u')
+    require(pinmux==' '.join(str(0x10000|pin) for pin in pins),'pinmux mismatch')
+    require(get(base,symbol('i2c2'),'pinctrl-0','x')==get(base,symbol('i2c2_pins'),'phandle','x'),'pin mapping')
+    require(mca['external-power-provider']==mca['dma-parent'],'SIO provider')
+    require(cells(nodes['mca-switch']['numClusters'])==(6,) and
+            mca['function-i2s_route'][:4]==nodes['mca-switch']['AAPL,phandle'],'switch reference')
+    clk=mca['function-mclk_frequency']
+    require(clk[:4]==nodes['nco']['AAPL,phandle'] and cells(clk)[2]==1,'NCO channel')
+    require(get(base,symbol('mca'),'clocks','u').split()[2:4]==
+            [get(base,symbol('nco'),'phandle','u'),'1'],'MCA1 clock')
+    data=nodes['mca1/mca1a/audio-speaker-cn-left']
+    require(data['compatible'].rstrip(b'\0')==b'audio-data,max98728','speaker data model')
+    require(cells(data['reg'])[3:8]==(0x10080,0,3,15,0x10100402),'J210 data layout changed')
+    print('SCL 128, SDA 120, IRQ 209, MCA1 NCO1. TDM interpretation not confirmed.')
     sizes={'tdm-config':12,'speaker-calib':29,'speaker-protection':4,
            'speaker-config':40,'speaker-eq':12,'bde-config':64,'path-config':16}
     require(all(len(left[k])==v and k not in right for k,v in sizes.items()),'paired speaker metadata')
@@ -86,7 +105,23 @@ def speaker():
         src,obj,out = [Path(tmp)/name for name in ('lab.dts','lab.dtbo','lab.dtb')]
         src.write_text(overlay)
         call('dtc','-@','-I','dts','-O','dtb','-o',obj,src)
-        call('fdtoverlay','-i',base,'-o',out,obj)
+        topology=Path(tmp)/'topology.dtbo'
+        call('dtc','-@','-I','dts','-O','dtb','-o',topology,'tools/peripherals/j210-speaker-lab.dtso')
+        call('fdtoverlay','-i',base,'-o',out,obj,topology)
+        card='/j210-speaker-lab'
+        amps=[symbol('i2c2')+'/amplifier@'+a for a in ('3a','39')]
+        for path in [card,*amps]:
+            require(get(out,path,'status')=='disabled','speaker lab must stay disabled')
+            props=set(call('fdtget','-p',out,path).splitlines())
+            require(not (props-{'status','phandle','reg','#sound-dai-cells','apple,needs-speaker-protection'}),
+                    'no codec or tuning properties permitted')
+        require('apple,needs-speaker-protection' in call('fdtget','-p',out,card).splitlines(),'protection marker')
+        ph=get(out,symbol('mca'),'phandle','u')
+        require(get(out,card+'/cpu','sound-dai','u')==f'{ph} 7 {ph} 1','MCA front/back indices')
+        require(get(out,card+'/codec','sound-dai','u').split()==
+                [get(out,amp,'phandle','u') for amp in amps],'both endpoints')
+        require([get(out,amp,'reg','x') for amp in amps]==['3a','39'],'left and right address')
+        print('Disabled topology readback: PCM1 -> I2S1 -> two unbound endpoints. No playback.')
         sio,controller = symbol('sio'),symbol('mca')
         for path in [sio,controller,symbol('i2c2')]:
             require(get(out,path,'status')=='disabled','offline only')
