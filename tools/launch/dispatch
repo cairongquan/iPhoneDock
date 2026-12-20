@@ -47,7 +47,22 @@ if [ "$id" = gpu-test ]; then
     trap 'rm -rf "$stage"' EXIT
     node tools/launch/gfx-data.mjs "$stage/data"
     echo '实验可能黑屏。若 GPU 卡死，停止测试，下次用 wifi-power 恢复。'
+    # Orchard appends to the same log. Only accept evidence from this invocation.
+    offset=0
+    if [ -f "$log" ]; then offset=$(wc -c < "$log"); fi
     ORCHARD_DATA="$stage/data" "$@"
-    exit 0
+    if [ -f "$log" ] && tail -c "+$((offset + 1))" "$log" | awk '
+        /Run log,/ { gfx=0; sent=0 }
+        /ibss: Sending the GFX firmware/ { gfx=1 }
+        /launcher: start command sent for j210-wifi-power/ { sent=gfx }
+        END { exit !sent }'; then
+        echo '已记录本次 GFX 发送和启动命令。仍需核对 Linux AGX 状态。'
+        exit 0
+    fi
+    echo '未核实本次 GFX 发送及启动命令。请保留当前状态，先查日志。' >&2
+    exit 3
+fi
+if [ "$id" = wifi-power ]; then
+    echo '普通启动，不加载 GFX。GPU 对照请使用 ./iphonedock_test.sh gpu-test'
 fi
 exec "$@"

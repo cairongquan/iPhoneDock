@@ -39,10 +39,29 @@ test ! -e "$d/mock-data"
 test -z "$(find "$d/diagnostics" -name 'gfx-test.*')"
 # Simulate a prepared cache without requiring firmware on a clean checkout.
 echo 'import {mkdirSync} from "node:fs"; mkdirSync(process.argv[2])' > "$d/tools/launch/gfx-data.mjs"
-check j210-wifi-power gpu-test "$b" gpu-test
+log="$d/diagnostics/j210-install/launch-gpu-test.log"
+printf '%s\n' 'ibss: Sending the GFX firmware' 'launcher: start command sent for j210-wifi-power' > "$log"
+# A stale good run and a fresh ordinary run must not pass.
+cat > "$mock" <<'MOCK'
+#!/bin/sh
+set -eu
+test "$*" = 'launch --entry j210-wifi-power --wait 0 --log diagnostics/j210-install/launch-gpu-test.log'
+test -d "$ORCHARD_DATA"
+echo "$ORCHARD_DATA" > mock-data
+echo 'Run log, test' >> "$7"
+if [ "${SEND_GFX:-}" = yes ]; then echo 'ibss: Sending the GFX firmware' >> "$7"; fi
+echo 'launcher: start command sent for j210-wifi-power' >> "$7"
+MOCK
+rc=0
+"$b" gpu-test > "$d/result" 2>&1 || rc=$?
+test "$rc" = 3
+grep -q '未核实' "$d/result"
+SEND_GFX=yes "$b" gpu-test > "$d/result"
+grep -q '已记录本次 GFX' "$d/result"
 stage_path=$(cat "$d/mock-data")
 case "$stage_path" in */diagnostics/gfx-test.*/data) ;; *) exit 1 ;; esac
 test ! -e "$stage_path"
+printf '%s\n' '#!/bin/sh' 'echo "${ORCHARD_DATA-unset}" > mock-data' 'echo "$*"' > "$mock"
 ORCHARD_DATA=stale check j210-wifi-power wifi-power "$b" wifi-power
 test "$(cat "$d/mock-data")" = unset
 for script in "$a" "$b";do
