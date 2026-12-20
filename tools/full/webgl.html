@@ -35,10 +35,13 @@ void main() {
   gl_FragColor=vec4(mod(floor(gl_FragCoord.x)+shift,256.)/255.,
                     floor(gl_FragCoord.y)/512.,0.6,1.);
 }`)
+const slot = location.hash === '#slot1' ? 1 : location.hash === '#slot0' ? 0 : null
+if (slot !== null) gl.bindAttribLocation(program,slot,'vertex')
 gl.linkProgram(program)
 requireGL(gl.getProgramParameter(program,gl.LINK_STATUS))
 gl.useProgram(program)
 const position=gl.getAttribLocation(program,'vertex')
+requireGL(slot === null || position === slot, 'slot')
 const shift=gl.getUniformLocation(program,'shift')
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
 gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW)

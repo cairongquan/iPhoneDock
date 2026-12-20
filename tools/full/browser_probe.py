@@ -73,6 +73,6 @@ user_pref("browser.sessionstore.resume_from_crash",false);
 if __name__=='__main__':
     import sys
     if (len(sys.argv) not in (2,3) or sys.argv[1] not in ('cpu','agx')
-            or len(sys.argv)==3 and sys.argv[2] not in ('--compose','--detached','--rebind')):
+            or len(sys.argv)==3 and sys.argv[2] not in ('--compose','--detached','--rebind','--slot0','--slot1')):
         raise SystemExit(2)
     print(json.dumps(run(sys.argv[1],sys.argv[2][2:] if len(sys.argv)==3 else '')))

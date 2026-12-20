@@ -65,7 +65,8 @@ def summary(r):
         ok=all(v.get('verified')==120 and v.get('target')==target and not v.get('error') for v in pair)
         ok=ok and 'llvmpipe' in pair[0].get('renderer','') and 'Apple A12' in pair[1].get('renderer','')
         add('GLES '+target,ok,'软件 / A12 校验帧数 '+ ' / '.join(str(v.get('verified',0)) for v in pair))
-    for suffix,label in [('', '默认画布'),('_compose','离屏合成'),('_detached','未挂载合成'),('_rebind','可见画布重绑')]:
+    for suffix,label in [('', '默认画布'),('_compose','离屏合成'),('_detached','未挂载合成'),('_rebind','可见画布重绑'),
+                         ('_slot0','属性位置 0'),('_slot1','属性位置 1')]:
         for key,name in [('cpu','软件对照'),('agx','A12')]:
             b=r.get('browser_'+key+suffix,{})
             add('Firefox '+label+' '+name,browser_ok(b,key=='agx'),

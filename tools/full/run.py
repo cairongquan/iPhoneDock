@@ -267,7 +267,8 @@ def main(mode, result_path=None, ssh=None):
                         break
                     if results[name].get('verified')!=120:
                         break
-            for suffix,option in [('', ''),('_compose',' --compose'),('_detached',' --detached'),('_rebind',' --rebind')]:
+            for suffix,option in [('', ''),('_compose',' --compose'),('_detached',' --detached'),('_rebind',' --rebind'),
+                                 ('_slot0',' --slot0'),('_slot1',' --slot1')]:
                 for backend in ('cpu','agx'):
                     name='browser_'+backend+suffix
                     if not probe(name,xvfb+'browser_probe.py '+backend+option):
