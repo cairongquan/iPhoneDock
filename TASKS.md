@@ -1,5 +1,7 @@
 # J210 任务清单
 
+[前台实测与下一位 Agent 任务](docs/results/J210-PANEL-WEBGL.md) · 内屏工作区、原生 GLES 及 Firefox 离屏合成通过，默认 WebGL 第 3 帧失败。下一步在 `./iphonedock_test.sh online` 基线上单独比较未挂载 DOM 的画布，继续核对 AVD 和功放。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_integration.py`。
+
 [在线整合](docs/results/J210-ONLINE.md) · 已开机用 `./iphonedock_test.sh online`。Xwayland 工作区隔离显示通过，待实屏。下一步对比 Firefox 第 3 帧与 GLES，继续核对 AVD 固件及功放支持。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_integration.py`。
 
 [2026-12-20 · 应用加速与媒体](docs/results/J210-SESSION-MEDIA.md) · A12 GPU 用户入口已装，GLX 连续测试与横屏通过。下一步查 Wayland EGL 静帧、T8020 AVD 固件与双 MAX98728 保护参数。默认 XFCE 不变。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_full.py`。
