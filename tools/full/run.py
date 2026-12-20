@@ -47,7 +47,7 @@ def bundle():
             clip = Path('build/perf/clips')/(codec+'-1080p30.mkv')
             tar.add(clip,clip.name)
         tar.add('tools/full/webgl.html','webgl.html')
-        for name in ['full/browser_probe','full/workspace','full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
+        for name in ['full/gles_compare','full/browser_probe','full/workspace','full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
             path = Path('tools/'+name+'.py')
             tar.add(path,path.name)
     return out.getvalue()
@@ -179,6 +179,19 @@ def main(mode, result_path=None):
         results['agx']=hardware
         if results.get('foreground'):
             results['foreground']=foreground()
+        if hardware and results.get('foreground') and health():
+            try:
+                cmd=cd+'python3 -B -c "import device,sys; sys.exit(not device.cool())" && '+(
+                    'ulimit -c 0 && DISPLAY=:0 XDG_RUNTIME_DIR=/run/user/$(id -u) python3 -Bu workspace.py --panel')
+                panel=json.loads(run(cmd,limit=32))
+                if not foreground():
+                    panel['error']='测试期间退出前台'
+                if not health():
+                    panel['error']='AGX fault'
+                results['panel_workspace']=panel
+                print('X11 workspace',panel)
+            except (subprocess.SubprocessError,ValueError):
+                results['panel_workspace']={'error':'内屏合成测试失败'}
         if hardware and virtual and health():
             try:
                 check=cd+'python3 -B -c "import device,sys; sys.exit(not device.cool())" && '+xvfb+'workspace.py --probe'
@@ -191,19 +204,35 @@ def main(mode, result_path=None):
         else:
             results['workspace']={'error':'缺少临时 Xvfb 或未通过 AGX 前置检查'}
         if report.workspace_ok(results['workspace']):
-            for backend in ('cpu','agx'):
+            def probe(name,command):
                 if not health():
-                    break
-                probe_key='browser_'+backend
+                    return False
+                gate='python3 -B -c "import device,sys; sys.exit(not device.cool())" && '
                 try:
-                    results[probe_key]=json.loads(run(cd+xvfb+'browser_probe.py '+backend,limit=35))
+                    results[name]=json.loads(run(cd+gate+command,limit=35))
                 except (subprocess.SubprocessError,ValueError):
-                    results[probe_key]={'error':'浏览器测试失败'}
+                    results[name]={'error':'probe_failed'}
                 if not health():
-                    results[probe_key]['error']='AGX fault'
-                    break
-                if not report.browser_ok(results[probe_key],backend=='agx'):
-                    break
+                    results[name]['error']='AGX fault'
+                    return False
+                print(name,results[name])
+                return results[name].get('error')!='probe_failed'
+
+            for target in ('texture','pbuffer'):
+                for backend in ('cpu','agx'):
+                    name='gles_'+target+'_'+backend
+                    prefix='python3 -B ~/.local/share/j210-gpu/gpu-session.py run ' if backend=='agx' else ''
+                    if not probe(name,prefix+'python3 -B gles_compare.py '+backend+' '+target):
+                        break
+                    if results[name].get('verified')!=120:
+                        break
+            for suffix,option in [('', ''),('_compose',' --compose')]:
+                for backend in ('cpu','agx'):
+                    name='browser_'+backend+suffix
+                    if not probe(name,xvfb+'browser_probe.py '+backend+option):
+                        break
+                    if not report.browser_ok(results[name],backend=='agx'):
+                        break
         return report.save(result_path,results)
     finally:
         run('rm -rf -- '+tmp)

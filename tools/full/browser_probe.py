@@ -10,10 +10,11 @@ import time
 from workspace import launch,uses_agx
 
 
-def run(backend):
+def run(backend,compose=False):
     if not os.getenv('J210_VIRTUAL') or os.environ['DISPLAY']==':0':
         raise ValueError('requires isolated display')
-    profile=Path.cwd()/('profile-'+backend)
+    suffix='-compose' if compose else ''
+    profile=Path.cwd()/('profile-'+backend+suffix)
     profile.mkdir(mode=0o700)
     (profile/'user.js').write_text('''user_pref("browser.shell.checkDefaultBrowser",false);
 user_pref("browser.aboutwelcome.enabled",false);
@@ -27,7 +28,7 @@ user_pref("browser.sessionstore.resume_from_crash",false);
     if backend=='cpu':
         env['LIBGL_ALWAYS_SOFTWARE']='1'
     cmd=(launch if backend=='agx' else [])+['firefox-esr','-no-remote','-new-instance','-offline','-profile',str(profile),
-                '-width','810','-height','630',Path('webgl.html').resolve().as_uri()]
+                '-width','810','-height','630',Path('webgl.html').resolve().as_uri()+('#compose' if compose else '')]
     p=sp.Popen(cmd,env=env,stderr=sp.DEVNULL,stdout=sp.DEVNULL,start_new_session=True)
     samples=set()
     counts=[]
@@ -67,6 +68,6 @@ user_pref("browser.sessionstore.resume_from_crash",false);
 
 if __name__=='__main__':
     import sys
-    if sys.argv[1:] not in (['cpu'],['agx']):
+    if sys.argv[1:] not in (['cpu'],['agx'],['agx','--compose'],['cpu','--compose']):
         raise SystemExit(2)
-    print(json.dumps(run(sys.argv[1])))
+    print(json.dumps(run(sys.argv[1],len(sys.argv)==3)))

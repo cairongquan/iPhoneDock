@@ -26,6 +26,11 @@ class Integration(unittest.TestCase):
     def test_static_frame(self):
         w=dict(display='Xvfb',compositor=True,application=True,samples=6,distinct=6)
         self.assertTrue(report.workspace_ok(w))
+        self.assertFalse(report.workspace_ok(w,'X11'))
+        panel=dict(w,display='X11')
+        self.assertTrue(report.workspace_ok(panel,'X11'))
+        self.assertFalse(report.workspace_ok(panel))
+        self.assertFalse(report.workspace_ok(dict(panel,error='lost foreground'),'X11'))
         for bad in (dict(distinct=1),dict(application=False),dict(compositor=False)):
             self.assertFalse(report.workspace_ok(dict(w,**bad)))
 
@@ -35,6 +40,33 @@ class Integration(unittest.TestCase):
         self.assertFalse(report.browser_ok(b,False))
         for bad in (dict(changing=1),dict(verified=2),dict(error='failure')):
             self.assertFalse(report.browser_ok(dict(b,**bad),True))
+
+    def test_canvas_paths_are_separate(self):
+        r=dict(browser_agx_compose=dict(display='Xvfb',agx_open=True,samples=6,changing=6,verified=120),
+               browser_agx=dict(verified=2,error='webgl_check_failed',agx_open=True))
+        checks=report.summary(r)
+        self.assertTrue(checks['Firefox 离屏合成 A12']['ok'])
+        self.assertFalse(checks['Firefox 默认画布 A12']['ok'])
+
+    def test_native_pair(self):
+        a=dict(target='texture',renderer='zink Apple A12',verified=120)
+        b=dict(target='texture',renderer='llvmpipe',verified=120)
+        def ok(cpu,agx):
+            return report.summary(dict(gles_texture_cpu=cpu,gles_texture_agx=agx))['GLES texture']['ok']
+        self.assertTrue(ok(b,a))
+        self.assertFalse(ok(b,b))
+        self.assertFalse(ok(b,dict(a,target='pbuffer')))
+        self.assertFalse(ok(b,dict(a,verified=2)))
+
+    def test_glsl(self):
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'perf'))
+        from gles_compare import shaders
+        v,f=shaders(Path(__file__).with_name('webgl.html').read_text())
+        self.assertIn(b'attribute vec2 vertex',v)
+        self.assertIn(b'uniform float shift',f)
+        with self.assertRaises(ValueError):
+            shaders('')
 
     def test_hardware(self):
         d=dict(path='avd_candidate',device='video1',frames=150)

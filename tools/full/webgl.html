@@ -5,7 +5,11 @@
 <canvas width="640" height="384"></canvas>
 <script>
 'use strict'
-const gl = document.querySelector('canvas').getContext('webgl', {antialias:false})
+const visible = document.querySelector('canvas')
+const compose = location.hash === '#compose'
+const target = compose ? new OffscreenCanvas(visible.width,visible.height) : visible
+const output = compose ? visible.getContext('2d') : null
+const gl = target.getContext('webgl', {antialias:false})
 let n=0
 function requireGL(ok) {
   if (!ok) {
@@ -45,6 +49,12 @@ function draw() {
   gl.readPixels(16,128,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
   requireGL(!gl.getError() && Math.abs(pixel[0]-((16+n)%256))<=1 &&
     Math.abs(pixel[1]-64)<=1 && Math.abs(pixel[2]-153)<=1 && pixel[3]===255)
+  if (compose) {
+    output.drawImage(target,0,0)
+    // WebGL counts y from the bottom, 2D canvas counts from the top.
+    const copied=output.getImageData(16,visible.height-1-128,1,1).data
+    requireGL(copied.every((value,index)=>Math.abs(value-pixel[index])<=1))
+  }
   if (++n%10===0) document.title='J210-ok-'+n
   requestAnimationFrame(draw)
 }

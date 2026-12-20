@@ -1,4 +1,4 @@
-"""Local Weston + Xwayland session. Probe only inside a dedicated Xvfb server."""
+"""Local Weston + Xwayland session. Probe only the test compositor window."""
 from contextlib import contextmanager
 import hashlib
 import json
@@ -50,7 +50,7 @@ def motion(window):
     frames=set()
     for _ in range(6):
         data=sp.check_output(['xwd','-silent','-id',window],timeout=3)
-        # Fixed private 840x644 Xvfb window at depth 24, ignore decorations.
+        # Fixed 840x644 test window at depth 24, ignore decorations.
         pixels=data[-840*644*4:]
         if len(pixels)!=840*644*4:
             raise ValueError('short frame')
@@ -60,12 +60,21 @@ def motion(window):
     return len(frames)
 
 
-def probe_client(weston,env,folder):
-    # Only the newly created virtual display is sampled. Never capture XFCE.
-    tree=sp.check_output(['xwininfo','-root','-tree'],text=True,timeout=3)
-    windows=re.findall(r'(0x[0-9a-f]+) "Weston Compositor - screen0".*840x644',tree)
+def test_windows():
+    tree=sp.check_output(['xwininfo','-root','-tree'],timeout=3).decode(errors='replace')
+    return set(re.findall(r'(0x[0-9a-f]+) "Weston Compositor - screen0".*840x644',tree))
+
+
+def probe_client(weston,env,folder,prior,panel):
+    # Exclude windows present before this invocation. Never capture the root.
+    for _ in range(30):
+        windows=test_windows()-prior
+        if windows:
+            break
+        time.sleep(.1)
     if len(windows)!=1:
         raise ValueError('no unique test surface')
+    window=windows.pop()
     with (folder/'renderer').open('w+') as output, child(
             launch+['stdbuf','-oL','glxgears','-info','-geometry','540x440+40+70'],
             env=env,stdout=output) as app:
@@ -78,15 +87,21 @@ def probe_client(weston,env,folder):
         else:
             raise RuntimeError('renderer identity')
         time.sleep(.6)
-        distinct=motion(windows[0])
+        if window not in test_windows() or weston.poll() is not None:
+            raise RuntimeError('test window closed')
+        distinct=motion(window)
+        if window not in test_windows() or weston.poll() is not None or app.poll() is not None:
+            raise RuntimeError('test stopped')
         return dict(compositor=uses_agx(weston),application=uses_agx(app),
-                    distinct=distinct,samples=6,display='Xvfb')
+                    distinct=distinct,samples=6,display='X11' if panel else 'Xvfb')
 
 
-def session(probe=False):
+def session(probe=False,panel=False):
     if hashlib.sha256(gpu.read_bytes()).hexdigest()!='4ae94e73888f976877a40d86a2bd073485cf925763bc503f4e832e25d62e8555':
         raise ValueError('unexpected launcher')
-    if probe and (not os.environ.get('J210_VIRTUAL') or os.environ['DISPLAY']==':0'):
+    if panel and (not probe or os.environ.get('DISPLAY')!=':0' or os.getenv('J210_VIRTUAL')):
+        raise ValueError('requires foreground X11')
+    if probe and not panel and (not os.environ.get('J210_VIRTUAL') or os.environ['DISPLAY']==':0'):
         raise ValueError('requires isolated display')
     runtime=Path(os.environ['XDG_RUNTIME_DIR'])
     with tempfile.TemporaryDirectory(dir=runtime,prefix='j210-') as tmp:
@@ -100,6 +115,7 @@ def session(probe=False):
         cmd=launch+['weston','--xwayland','--backend=x11-backend.so','--renderer=gl',
                     '--config='+str(config),'--socket='+sock,'--log='+str(log),
                     '--width='+str(width),'--height='+str(height),'--idle-time=0']
+        prior=test_windows() if probe else set()
         with child(cmd,stdout=sp.DEVNULL) as weston:
             for _ in range(100):
                 if weston.poll() is not None:
@@ -113,7 +129,7 @@ def session(probe=False):
             env=dict(os.environ,DISPLAY=display)
             env.pop('WAYLAND_DISPLAY',None)
             if probe:
-                return probe_client(weston,env,folder)
+                return probe_client(weston,env,folder,prior,panel)
             with child(launch+['xfce4-terminal','--disable-server','--title=A12 GPU'],env=env):
                 return weston.wait()
 
@@ -124,6 +140,8 @@ if __name__=='__main__':
     signal.signal(signal.SIGTERM,stop)
     if sys.argv[1:]==['--probe']:
         print(json.dumps(session(True)))
+    elif sys.argv[1:]==['--panel']:
+        print(json.dumps(session(True,True)))
     elif not sys.argv[1:]:
         sys.exit(session())
     else:
