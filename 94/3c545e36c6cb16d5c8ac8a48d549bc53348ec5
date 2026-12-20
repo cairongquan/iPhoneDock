@@ -1,0 +1,35 @@
+tools/full/test_full.py
+  s_52ff9ef2847183::t_276e03dc711475 11-20
+tools/full/run.py
+  s_52ff9ef2847183::t_17d7458dd099f5 115,119
+  s_52ff9ef2847183::t_899efb65aff6f0 17
+  s_52ff9ef2847183::t_e6e1bdea760a81 16,91-92
+tools/full/frame.frag
+  s_52ff9ef2847183::t_470b60674f5369 3,6
+tools/full/device.py
+  s_52ff9ef2847183::t_276e03dc711475 48-52,54-75,91-94
+  s_52ff9ef2847183::t_899efb65aff6f0 1,53
+  s_52ff9ef2847183::t_ee6bc89a2b1388 98
+tools/perf/present.py
+  s_52ff9ef2847183::t_ee6bc89a2b1388 37,57
+tools/full/frame.c
+  s_52ff9ef2847183::t_ee6bc89a2b1388 9,165
+  s_52ff9ef2847183::t_9c47ec0c14d443 53-55
+  s_52ff9ef2847183::t_470b60674f5369 1,97-98,125-160,162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "943c545e36c6cb16d5c8ac8a48d549bc53348ec5",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
