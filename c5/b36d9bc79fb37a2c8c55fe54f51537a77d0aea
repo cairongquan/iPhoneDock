@@ -1,0 +1,21 @@
+tools/meter/test_meter.py
+  s_52ff9ef2847183::t_5d811521b20982 36-77
+tools/meter/orbit.py
+  s_52ff9ef2847183::t_9a4f1740bad434 12-60,62,88,113,122-123,127,132,135-136,195-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "c5b36d9bc79fb37a2c8c55fe54f51537a77d0aea",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
