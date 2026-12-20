@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_52ff9ef2847183::t_5b530f05c4b296 3-4
+HANDOFF.md
+  s_52ff9ef2847183::t_58812ce58662e5 3-4
+STATUS.md
+  s_52ff9ef2847183::t_27549e06e2095b 3-4
+TASKS.md
+  s_52ff9ef2847183::t_731992403d03b7 3-4
+docs/history/README.md
+  s_52ff9ef2847183::t_139f018c428599 207
+docs/results/J210-GFX-DRAW.md
+  s_52ff9ef2847183::t_a8060577165a7a 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "15c7e7eedb8d5b60bc142736ac374c0456eecee1",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
