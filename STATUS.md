@@ -1,6 +1,6 @@
 # J210 当前状态 · v0.3.8
 
-[2026-12-20 · J210 实机](docs/results/J210-FULL-NATIVE.md) · full 已引导。A12 Vulkan 与六进程 CPU 并发，1536×2048 连续 24 帧及末帧窗口通过。蓝牙控制器已上电。保留软件桌面，下一步查内置声卡和硬解节点、持续负载。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_full.py`。
+[2026-12-20 · J210 实机](docs/results/J210-FULL-NATIVE.md) · full 已引导。A12 Vulkan 与六进程 CPU 并发，1536×2048 连续 24 帧及末帧窗口通过。蓝牙已上电，授权安装两包后 A2DP 双向服务已注册，待配对实播。保留软件桌面，下一步查内置声卡和硬解节点、持续负载。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_full.py`。
 
 [2026-12-20 · 整机实验](docs/results/J210-FULL.md) · 已安装独立项，未重启。CPU 双簇达峰，软件整帧通过，旧 AGX 卡死，声卡和硬解缺节点。下次用 `./iphonedock_test.sh full` 自动检查蓝牙及 Vulkan，取代分步 VBO 计划。复核 `node tools/check.mjs`、`sh tools/launch/test.sh`、`/usr/bin/python3 -B tools/full/test_full.py`。
 
