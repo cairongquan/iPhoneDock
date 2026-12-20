@@ -1,0 +1,32 @@
+tools/meter/test_meter.py
+  s_52ff9ef2847183::t_e8ba84b17af745 1-43
+tools/meter/install.py
+  s_52ff9ef2847183::t_a87300785151f5 1-93
+tools/meter/j210-meter.socket
+  s_52ff9ef2847183::t_ac40e933f2ae8b 1-13
+tools/meter/panel.py
+  s_52ff9ef2847183::t_96e0d221d0fbce 1-78,80-150,152-189
+  s_52ff9ef2847183::t_4015f156b60a6f 79,151
+tools/meter/collector.py
+  s_52ff9ef2847183::t_ac40e933f2ae8b 1-76
+tools/meter/j210-meter@.service
+  s_52ff9ef2847183::t_ac40e933f2ae8b 1-13
+tools/meter/orbit.py
+  s_52ff9ef2847183::t_528f9437662e50 1-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "1ebf72527403daddf5f2910afc7131d160c6aacd",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
