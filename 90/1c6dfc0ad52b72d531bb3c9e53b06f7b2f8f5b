@@ -1,0 +1,21 @@
+tools/perf/gst-check.py
+  s_52ff9ef2847183::t_fdbe45da391255 1-22
+tools/perf/avd-lab.py
+  s_52ff9ef2847183::t_7f4921d04ca415 1-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "901c6dfc0ad52b72d531bb3c9e53b06f7b2f8f5b",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
