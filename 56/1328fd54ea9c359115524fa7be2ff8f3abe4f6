@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_52ff9ef2847183::t_b7164cfbc0ac49 3-4
+HANDOFF.md
+  s_52ff9ef2847183::t_576f3ec7f1f327 3-4
+STATUS.md
+  s_52ff9ef2847183::t_9af4113d66c5e7 3-4
+TASKS.md
+  s_52ff9ef2847183::t_a6bca352a207d2 3-4
+docs/history/README.md
+  s_52ff9ef2847183::t_193aabdf46cd8d 220
+docs/results/J210-SPEAKER-FRAMES.md
+  s_52ff9ef2847183::t_af15d20a9170d4 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "561328fd54ea9c359115524fa7be2ff8f3abe4f6",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
