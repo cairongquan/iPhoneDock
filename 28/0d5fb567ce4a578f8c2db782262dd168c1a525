@@ -1,0 +1,25 @@
+tools/full/run.py
+  s_52ff9ef2847183::t_8886cc48dbe740 262
+tools/full/test_integration.py
+  s_52ff9ef2847183::t_8886cc48dbe740 102-111
+tools/full/report.py
+  s_52ff9ef2847183::t_8886cc48dbe740 63
+tools/full/gles_compare.py
+  s_52ff9ef2847183::t_6b690f26634e48 49-50,77-90,98-108,112-122,135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "280d5fb567ce4a578f8c2db782262dd168c1a525",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
