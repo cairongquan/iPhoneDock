@@ -1,5 +1,7 @@
 # J210 任务清单
 
+[第 217 轮内放与帧时间](docs/results/J210-SPEAKER-FRAMES.md) · 实机无声卡，先查 MAX98728 驱动、TDM 和保护。游戏已备份更新，54.54 FPS，真人触摸待验。复核 `/usr/bin/python3 -B tools/peripherals/j210-media-lab.py`、`node tools/check.mjs`。
+
 [第 216 轮面板、小游戏与恢复](docs/results/J210-METER.md) · 已安装，双轮约 40 FPS。下一步对照面板和截图开关查掉帧及触摸，再核对功放、外设与显示。全局加速、默认 WebGL 和硬解未通过。复核 `/usr/bin/python3 -B tools/meter/test_meter.py`、`node tools/check.mjs`。
 
 [第 215 轮实测](docs/results/J210-VAO.md) · USB 已验证，Firefox 位置 1 通过，位置 0 仍失败。先用 `./iphonedock_test.sh online` 复核新增项，再比较同帧双目标。登录桌面、硬解和内放未验收。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_integration.py`。
