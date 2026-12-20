@@ -1,6 +1,10 @@
-"""Run from repo root. Only dispatch full requests hardware on a fresh boot."""
+"""Run from repo root. Online and fresh boot share the same hardware gates."""
 from pathlib import Path
 import hashlib
+import json
+import os
+import report
+import fcntl
 import subprocess
 import sys
 import tarfile
@@ -23,6 +27,9 @@ pins = {
 }
 
 
+xvfb_pin='2d1cfb5cd9ab9c453a3cdb8193e737deb1d89165213c5b94671f26bb7afa839b'
+
+
 def bundle():
     out = io.BytesIO()
     with tarfile.open(fileobj=out,mode='w',dereference=True) as tar:
@@ -31,10 +38,16 @@ def bundle():
             if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
                 raise SystemExit('hash mismatch '+name)
             tar.add(path,name)
+        xvfb=cache/'xvfb.deb'
+        if xvfb.exists():
+            if hashlib.sha256(xvfb.read_bytes()).hexdigest()!=xvfb_pin:
+                raise ValueError('Xvfb hash mismatch')
+            tar.add(xvfb,'xvfb.deb')
         for codec in ('h264','hevc'):
             clip = Path('build/perf/clips')/(codec+'-1080p30.mkv')
             tar.add(clip,clip.name)
-        for name in ['full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
+        tar.add('tools/full/webgl.html','webgl.html')
+        for name in ['full/browser_probe','full/workspace','full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
             path = Path('tools/'+name+'.py')
             tar.add(path,path.name)
     return out.getvalue()
@@ -59,13 +72,14 @@ def healthy(log):
             and not re.search(r'wedged|stuck in its TA|agx .*?(fault|timeout|timed out|panic)|dart.*fault',log,re.I))
 
 
-def main(mode):
-    archive = bundle()
+def main(mode, result_path=None):
+    archive = bundle() if mode!='workspace' else None
     password = (install/'password').read_bytes().splitlines()[0]+b'\n'
     if not (password.strip() and key.is_file() and known.is_file()):
         raise SystemExit('missing local SSH prerequisites')
     if mode=='check':
         return 0
+    results={'mode':mode,'started':int(time.time())}
     ssh = connect()
     def run(cmd,data=b'',limit=40):
         return subprocess.run(ssh+[cmd],input=data,stdout=subprocess.PIPE,timeout=limit,check=True).stdout.decode()
@@ -76,6 +90,20 @@ def main(mode):
         print('AGX health', 'OK' if healthy(log) else 'blocked',
               'wedged', 'wedged' in log, 'TA stuck', 'stuck in its TA' in log)
         return healthy(log)
+    def foreground():
+        props=run('s=$(loginctl show-seat seat0 -p ActiveSession --value) && test -n "$s" && '
+                  'loginctl show-session "$s" -p Type -p Class -p Display -p Active -p LockedHint || true')
+        return report.active(props)
+    if mode=='workspace':
+        if not foreground():
+            raise SystemExit('当前桌面未在前台，未打开 GPU 工作区。')
+        if not health():
+            raise SystemExit('AGX 状态异常，停止。')
+        print('工作区运行期间请保持 USB 连接，关闭 Weston 窗口即可退出。')
+        proc=subprocess.run(ssh+['export DISPLAY=:0 XDG_RUNTIME_DIR=/run/user/$(id -u); '
+                                 'ulimit -c 0; exec python3 -Bu -'],
+                            input=Path('tools/full/workspace.py').read_bytes())
+        return proc.returncode if health() else 3
     tmp = run('mktemp -d /dev/shm/j210.XXXXXXXX').strip()
     if not re.fullmatch('/dev/shm/j210[.][a-zA-Z0-9]{8}',tmp):
         raise SystemExit('invalid tmpfs path')
@@ -83,54 +111,106 @@ def main(mode):
         cd = 'cd '+tmp+' && '
         run(cd+'tar xf -',archive)
         test = cd+'ulimit -c 0 && DISPLAY=:0 python3 -Bu device.py '
-        print(run(test+'inventory'),end='')
+        inventory=run(test+'inventory')
+        print(inventory,end='')
+        results['cpu']='CPU peak PASS' in inventory
+        for line in inventory.splitlines():
+            if line.startswith('J210 media '):
+                results['media']=json.loads(line[len('J210 media '):])
         try:
             if run('test -d /sys/class/bluetooth/hci0 && echo yes || echo no').strip()=='yes':
                 root('systemctl start bluetooth')
-                print('Bluetooth powered', bool(re.search(r'current settings:.*\bpowered\b',root('btmgmt info'))))
+                powered=bool(re.search(r'current settings:.*\bpowered\b',root('btmgmt info')))
+                print('Bluetooth powered',powered)
                 profiles = run('bluetoothctl show')
+                results['bluetooth']=powered and all(p in profiles for p in ('0000110a-','0000110b-'))
                 print('A2DP source', '0000110a-' in profiles, 'sink', '0000110b-' in profiles)
         except subprocess.SubprocessError:
             print('Bluetooth service or controller check failed')
         for codec in ('h264','hevc'):
             try:
-                print(codec,run(cd+'python3 -B hwdecode.py '+codec+'-1080p30.mkv '+codec+' 150',limit=75).strip())
+                results[codec]=json.loads(run(cd+'python3 -B hwdecode.py '+codec+'-1080p30.mkv '+codec+' 150',limit=75))
+                print(codec,results[codec])
             except subprocess.SubprocessError:
                 print(codec,'probe failed')
         run(cd+'LD_LIBRARY_PATH=. python3 -Bc \'import ctypes; ctypes.CDLL("./libvulkan_asahi.so").vk_icdGetInstanceProcAddr\'')
         print('Orchard ICD loaded')
         ready = health()
-        for _ in range(45):
-            if run('DISPLAY=:0 xset q >/dev/null 2>&1 && echo yes || echo no').strip()=='yes':
+        for _ in range(45 if mode=='boot' else 1):
+            if foreground() and run('DISPLAY=:0 xset q >/dev/null 2>&1 && echo yes || echo no').strip()=='yes':
+                results['foreground']=True
                 break
-            time.sleep(2)
+            if mode=='boot':
+                time.sleep(2)
+        virtual=run(cd+'if test -f xvfb.deb; then dpkg-deb -x xvfb.deb . && echo yes; fi').strip()=='yes'
+        xvfb=('ulimit -c 0 && export TMPDIR=$PWD PATH=$PWD/usr/bin:$PATH XDG_RUNTIME_DIR=/run/user/$(id -u) '
+              'J210_VIRTUAL=1 && ./usr/bin/xvfb-run -a -s "-screen 0 1536x2048x24 -nolisten tcp" python3 -Bu ')
+        if results.get('foreground'):
+            results['surface']='内屏 X11'
+        elif virtual:
+            print('桌面不在前台，使用私有 Xvfb，跳过内屏验收')
+            results['surface']='Xvfb 离屏'
+            test=cd+xvfb+'device.py '
         else:
-            raise SystemExit('X11 unavailable')
-        hardware = False
+            results['surface']='无活动桌面或临时 Xvfb'
+            return report.save(result_path,results)
+        hardware=False
         for backend in ['cpu','agx']:
-            if backend=='agx' and (mode!='boot' or not ready or not health()):
+            if backend=='agx' and (mode=='control' or not ready or not health()):
                 print('AGX skipped')
                 break
+            if results.get('foreground') and not foreground():
+                results['foreground']=False
+                break
             try:
-                print(run(test+backend+" 2>frame.err"),end='')
-                hardware = backend=='agx'
-            except subprocess.CalledProcessError as err:
-                print(err.stdout.decode())
+                output=run(test+backend+" 2>frame.err")
+                print(output,end='')
+                hardware=backend=='agx' and '24 distinct RGBA frames verified' in output and 'x11_rgb_pixels' in output
+                if hardware:
+                    results['joint']='CPU + AGX overlap True' in output
+            except (subprocess.CalledProcessError,subprocess.TimeoutExpired) as err:
+                print((err.stdout or b'').decode(errors='replace'))
                 print(run(cd+"grep -E '^failed line [0-9]+:' frame.err || true").strip())
-                print(backend,'failed',err.returncode)
+                print(backend,'failed')
                 break
             finally:
                 if backend=='agx':
-                    hardware = health() and hardware
-        print('AGX 窗口绘制', '通过' if hardware else '未通过或跳过')
-        print('内置扬声器缺少安全的输出验证，整机验收未通过（退出码 3）')
-        return 3
+                    hardware=health() and hardware
+        results['agx']=hardware
+        if results.get('foreground'):
+            results['foreground']=foreground()
+        if hardware and virtual and health():
+            try:
+                check=cd+'python3 -B -c "import device,sys; sys.exit(not device.cool())" && '+xvfb+'workspace.py --probe'
+                results['workspace']=json.loads(run(check,limit=32))
+                if not health():
+                    results['workspace']={'error':'AGX fault'}
+            except (subprocess.SubprocessError,ValueError):
+                results['workspace']={'error':'工作区检查失败，请检查启动器和 AGX 状态'}
+                health()
+        else:
+            results['workspace']={'error':'缺少临时 Xvfb 或未通过 AGX 前置检查'}
+        if report.workspace_ok(results['workspace']):
+            for backend in ('cpu','agx'):
+                if not health():
+                    break
+                probe_key='browser_'+backend
+                try:
+                    results[probe_key]=json.loads(run(cd+xvfb+'browser_probe.py '+backend,limit=35))
+                except (subprocess.SubprocessError,ValueError):
+                    results[probe_key]={'error':'浏览器测试失败'}
+                if not health():
+                    results[probe_key]['error']='AGX fault'
+                    break
+                if not report.browser_ok(results[probe_key],backend=='agx'):
+                    break
+        return report.save(result_path,results)
     finally:
         run('rm -rf -- '+tmp)
 
 
 if __name__=='__main__':
-    if sys.argv[1:] not in (['check'],['control'],['boot']):
+    if sys.argv[1:] not in (['check'],['control'],['boot'],['online'],['workspace']):
         raise SystemExit(2)
     class Tee:
         def write(self,data):
@@ -141,6 +221,18 @@ if __name__=='__main__':
             sys.__stdout__.flush()
     if sys.argv[1]=='check':
         sys.exit(main('check'))
-    with (install/('full-'+('result' if sys.argv[1]=='boot' else 'control')+'.log')).open('w') as result:
-        sys.stdout = Tee()
-        sys.exit(main(sys.argv[1]))
+    os.umask(0o077)
+    base=install/('full-control' if sys.argv[1]=='control' else 'full-result')
+    with base.with_suffix('.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit('已有测试在运行')
+        if sys.argv[1]=='workspace':
+            sys.exit(main('workspace'))
+        path=base.with_suffix('.json')
+        if path.exists():
+            path.unlink()
+        with base.with_suffix('.log').open('w') as result:
+            sys.stdout = Tee()
+            sys.exit(main(sys.argv[1],path))

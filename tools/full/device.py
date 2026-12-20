@@ -42,7 +42,7 @@ def inventory():
     print('ALSA cards', len(cards), 'playback',len(list(Path('/dev/snd').glob('pcm*p'))))
     import media_status
     try:
-        print('J210 media', media_status.inventory())
+        print('J210 media', json.dumps(media_status.inventory()))
     except (OSError,ValueError) as error:
         print('media binding check unavailable',type(error).__name__)
     print('Video',info['video'],'media', info['media_nodes'])

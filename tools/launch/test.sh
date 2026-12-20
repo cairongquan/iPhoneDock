@@ -62,6 +62,12 @@ mkdir -p "$d/tools/full"
 echo 'import sys; print("mode",sys.argv[1])' > "$d/tools/full/run.py"
 sed -e s/j210-wifi-power/j210-full/g -e s/launch-gpu-test/launch-full/g "$mock" > "$mock.new"
 cat "$mock.new" > "$mock"
+"$b" online > "$d/result"
+grep -qx 'mode online' "$d/result"
+"$b" workspace > "$d/result"
+grep -qx 'mode workspace' "$d/result"
+if "$a" workspace 2>/dev/null; then exit 1; fi
+if "$a" online 2>/dev/null; then exit 1; fi
 SEND_GFX=yes "$b" full > "$d/result"
 grep -q '^mode boot$' "$d/result"
 if "$b" full > "$d/result" 2>&1; then exit 1; fi
