@@ -1,0 +1,27 @@
+CHANGELOG.md
+  s_52ff9ef2847183::t_b7766d4616ce6c 3-4
+HANDOFF.md
+  s_52ff9ef2847183::t_b119d55d98d60a 3-4
+STATUS.md
+  s_52ff9ef2847183::t_ac415e9db839b8 3-4
+TASKS.md
+  s_52ff9ef2847183::t_7defc6bd03e2aa 3-4
+docs/results/J210-XORG-1220.md
+  s_52ff9ef2847183::t_2fa28b74ef6e29 1-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "1c6809bd361315bcc7cb5da4c266cd0a324f0eab",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
