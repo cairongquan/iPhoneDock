@@ -8,6 +8,37 @@ import unittest
 
 
 class TestFull(unittest.TestCase):
+    @patch('builtins.print')
+    @patch('run.subprocess.run')
+    def test_online_dfu(self,call,output):
+        result=run.subprocess.CompletedProcess
+        call.side_effect=[result([],1,'','未找到唯一的 Debian USB 网卡'),result([],0,'DFU Mode','')]
+        with self.assertRaisesRegex(SystemExit,'DFU.*iphonedock_test.sh full'):
+            run.connect('online')
+        self.assertEqual(call.call_count,2)
+        self.assertIn('20 秒',output.call_args_list[0].args[0])
+
+    @patch('builtins.print')
+    @patch('run.time.sleep')
+    @patch('run.subprocess.run')
+    def test_boot_waits_for_usb(self,call,sleep,output):
+        result=run.subprocess.CompletedProcess
+        call.side_effect=[result([],1,'','未找到唯一的 Debian USB 网卡'),
+                          result([],0,'test',''),result([],0)]
+        ssh=run.connect('boot')
+        self.assertIn('-oStrictHostKeyChecking=yes',ssh)
+        self.assertIn('120 秒',output.call_args_list[0].args[0])
+        sleep.assert_called_once()
+
+    @patch('builtins.print')
+    @patch('run.time.sleep')
+    @patch('run.time.monotonic',side_effect=[0,0,0,6,6,6,20,20])
+    @patch('run.subprocess.run',side_effect=run.subprocess.TimeoutExpired('usb',5))
+    def test_online_timeout(self,call,clock,sleep,output):
+        with self.assertRaisesRegex(SystemExit,'连接超时'):
+            run.connect('online')
+        self.assertIn('已等待 6 秒',output.call_args_list[1].args[0])
+
     def test_media(self):
         from media_status import avdc,tx1a,resolve
         header=bytes(0x400)+b'AVDc'+bytes([7])+bytes(251)

@@ -59,18 +59,43 @@ def bundle():
     return out.getvalue()
 
 
-def connect():
-    for _ in range(60):
-        probe = subprocess.run(['sh','tools/full/usb'],capture_output=True,text=True)
-        if not probe.returncode:
-            ssh = ['ssh','-F','/dev/null','-i',str(key),'-oBatchMode=yes','-oIdentitiesOnly=yes',
-                   '-oStrictHostKeyChecking=yes','-oUserKnownHostsFile='+str(known),
-                   '-oHostKeyAlias=172.16.42.1','-oConnectTimeout=4','tablet@'+probe.stdout.strip()]
-            if not subprocess.run(ssh+['grep -aq apple,j210 /proc/device-tree/compatible'],
-                                  capture_output=True,timeout=10).returncode:
-                return ssh
-        time.sleep(2)
-    raise SystemExit('USB SSH unavailable')
+def connect(mode='boot'):
+    online=mode in ('online','workspace')
+    limit=20 if online else 120
+    print(f'正在检查 Debian USB 网卡和 J210 SSH，连接时限 {limit} 秒…',flush=True)
+    start=time.monotonic()
+    deadline=start+limit
+    notice=start
+    reason='未找到唯一的 Debian USB 网卡'
+    while time.monotonic()<deadline:
+        try:
+            reason='等待 USB 网卡和邻居地址'
+            probe=subprocess.run(['sh','tools/full/usb'],capture_output=True,text=True,
+                                 timeout=min(5,max(.01,deadline-time.monotonic())))
+            if probe.returncode:
+                if online and '未找到唯一的 Debian USB 网卡' in probe.stderr:
+                    usb=subprocess.run(['ioreg','-p','IOUSB','-w0'],capture_output=True,text=True,
+                                       timeout=min(2,max(.01,deadline-time.monotonic())))
+                    if 'DFU Mode' in usb.stdout:
+                        raise SystemExit('检测到 DFU 模式，未找到 Debian USB 网卡。online 只能测试已启动的系统。'
+                                         '若目标 iPad 在 DFU 且辅助板已就绪，引导并测试请用 ./iphonedock_test.sh full（有黑屏风险）。')
+            else:
+                reason='已找到 USB 网卡，等待 SSH 和 J210 机型验证'
+                ssh = ['ssh','-F','/dev/null','-i',str(key),'-oBatchMode=yes','-oIdentitiesOnly=yes',
+                       '-oStrictHostKeyChecking=yes','-oUserKnownHostsFile='+str(known),
+                       '-oHostKeyAlias=172.16.42.1','-oConnectTimeout=4','tablet@'+probe.stdout.strip()]
+                if not subprocess.run(ssh+['grep -aq apple,j210 /proc/device-tree/compatible'],
+                                      capture_output=True,timeout=min(6,max(.01,deadline-time.monotonic()))).returncode:
+                    print('J210 USB SSH 已连接，机型验证通过。',flush=True)
+                    return ssh
+        except subprocess.TimeoutExpired:
+            pass
+        now=time.monotonic()
+        if notice<=now<deadline:
+            print(f'{reason}（已等待 {int(now-start)} 秒，可按 Ctrl+C 取消）',flush=True)
+            notice=now+5
+        time.sleep(max(0,min(2,deadline-now)))
+    raise SystemExit(f'连接超时，{reason}。请检查 USB 数据线和 Debian 启动状态，未开始测试。')
 
 
 def healthy(log):
@@ -78,7 +103,7 @@ def healthy(log):
             and not re.search(r'wedged|stuck in its TA|agx .*?(fault|timeout|timed out|panic)|dart.*fault',log,re.I))
 
 
-def main(mode, result_path=None):
+def main(mode, result_path=None, ssh=None):
     archive = bundle() if mode!='workspace' else None
     password = (install/'password').read_bytes().splitlines()[0]+b'\n'
     if not (password.strip() and key.is_file() and known.is_file()):
@@ -86,7 +111,7 @@ def main(mode, result_path=None):
     if mode=='check':
         return 0
     results={'mode':mode,'started':int(time.time())}
-    ssh = connect()
+    ssh = ssh or connect(mode)
     def run(cmd,data=b'',limit=40):
         return subprocess.run(ssh+[cmd],input=data,stdout=subprocess.PIPE,timeout=limit,check=True).stdout.decode()
     def root(cmd):
@@ -275,9 +300,12 @@ if __name__=='__main__':
             raise SystemExit('已有测试在运行')
         if sys.argv[1]=='workspace':
             sys.exit(main('workspace'))
+        # A failed connection must leave the last completed run intact.
+        ssh=connect(sys.argv[1])
         path=base.with_suffix('.json')
         if path.exists():
             path.unlink()
         with base.with_suffix('.log').open('w') as result:
             sys.stdout = Tee()
-            sys.exit(main(sys.argv[1],path))
+            print('正在校验测试包并准备上传…',flush=True)
+            sys.exit(main(sys.argv[1],path,ssh))
