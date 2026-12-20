@@ -1,5 +1,7 @@
 # 变更记录
 
+[2026-12-20 · 整机实验](docs/results/J210-FULL.md) · 已安装独立项，未重启。CPU 双簇达峰，软件整帧通过，旧 AGX 卡死，声卡和硬解缺节点。下次用 `./iphonedock_test.sh full` 自动检查蓝牙及 Vulkan，取代分步 VBO 计划。复核 `node tools/check.mjs`、`sh tools/launch/test.sh`、`/usr/bin/python3 -B tools/full/test_full.py`。
+
 [2026-12-20 · 第三轮 GFX](docs/results/J210-GFX-DRAW.md) · 普通纹理无读回绘制卡 TA。当前停测，下一次干净 GPU 引导查日志后仅测 scene.py --vbo --draw-sync。复核 `node tools/check.mjs`、`python3 -B tools/perf/test_perf.py`。
 
 [2026-12-20 · 第二轮 GFX](docs/results/J210-GFX-SYNC.md) · 清屏同步返回，线性绘制 TA 超时。当前停测，下一次干净 GFX 引导核验日志后仅测 scene.py --draw-sync。复核 `node tools/check.mjs`、`python3 -B tools/perf/test_perf.py`。
