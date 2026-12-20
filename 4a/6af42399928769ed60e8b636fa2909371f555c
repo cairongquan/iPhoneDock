@@ -1,0 +1,22 @@
+tools/full/install-session.py
+  s_52ff9ef2847183::t_71bd9ff2fa1f57 1-85
+tools/full/gpu-session.py
+  s_52ff9ef2847183::t_71bd9ff2fa1f57 1-5,7-39,43-75
+  s_52ff9ef2847183::t_f46e6dde915c03 6,40-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "4a6af42399928769ed60e8b636fa2909371f555c",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
