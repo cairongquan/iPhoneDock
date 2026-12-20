@@ -25,6 +25,7 @@ runuser -u desktop -- env XDG_RUNTIME_DIR=/run/lab LIBGL_ALWAYS_SOFTWARE=1 EGL_P
  timeout 45 python3 /run/lab/bench.py --lab --cpu --gpu --seconds 2 --size 640x360 >/mnt/results.json
 runuser -u desktop -- env XDG_RUNTIME_DIR=/run/lab timeout 15 python3 /run/lab/scene.py --software --clear-sync >/mnt/sync.json
 runuser -u desktop -- env XDG_RUNTIME_DIR=/run/lab timeout 15 python3 /run/lab/scene.py --software --draw-sync >/mnt/draw.json
+runuser -u desktop -- env XDG_RUNTIME_DIR=/run/lab timeout 15 python3 /run/lab/scene.py --software --vbo --draw-sync >/mnt/vbo.json
 if runuser -u desktop -- python3 /run/lab/scene.py --clear-sync 2>/mnt/reject.txt; then exit 1; fi
 grep -q no_agx_render_node /mnt/reject.txt
 echo PERF_LAB_DONE
@@ -38,6 +39,10 @@ assert 'PERF_LAB_DONE' in open('console.log').read()
 r = json.load(open('exchange/results.json'))
 assert r['environment']=='lab' and not r['inventory']['render']
 draw = json.load(open('exchange/draw.json'))
+vbo = json.load(open('exchange/vbo.json'))
+assert draw['vertex_source']=='client' and vbo['vertex_source']=='vbo'
+assert vbo['operation']=='draw' and not vbo['gl_error'] and not vbo['readback_attempted']
+assert vbo['sync_ms'] >= vbo['finish_ms'] and vbo['pixel_test'] is None
 assert draw['operation']=='draw' and not draw['gl_error'] and not draw['readback_attempted']
 assert draw['samples']=={} and draw['pixel_test'] is None
 s = json.load(open('exchange/sync.json'))

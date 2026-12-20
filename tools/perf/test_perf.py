@@ -8,9 +8,20 @@ import bench
 import hwdecode
 import present
 import linear
+import scene
 
 
 class Controls(TestCase):
+    def test_sync_timeout_with_zero_gl_error(self):
+        result = dict(gl_error=0, renderer='Apple G11P B1', opened_render=['renderD128'],
+                      sync_ms=5163.216)
+        for ms in (5163.216, 5000):
+            self.assertEqual(scene.sync_error(dict(result, sync_ms=ms), False), 'possible_agx_timeout')
+        self.assertIsNone(scene.sync_error(dict(result, sync_ms=1.096), False))
+        self.assertEqual(scene.sync_error(dict(result, opened_render=[]), False), 'unconfirmed_renderer')
+        self.assertEqual(scene.sync_error(dict(result, gl_error=1282), False), 'gl_error')
+        self.assertIsNone(scene.sync_error(result, True))
+
     def test_dmabuf_stride_and_sync(self):
         t = linear.Target.__new__(linear.Target)
         t.w, t.h, t.stride, t.fd = 1, 2, 8, 12

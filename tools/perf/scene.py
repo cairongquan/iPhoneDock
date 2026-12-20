@@ -10,6 +10,19 @@ import sys
 import time
 
 
+def sync_error(result, software):
+    if result['gl_error']:
+        return 'gl_error'
+    if not software:
+        if not result['opened_render'] or 'g11p' not in result['renderer'].lower():
+            return 'unconfirmed_renderer'
+        # JOB_TIMEOUT_MS in the pinned AGX driver. A slow return alone
+        # cannot confirm a wedge. Stop and check the current kernel log.
+        if result['sync_ms'] >= 5000:
+            return 'possible_agx_timeout'
+    return None
+
+
 def _bind(lib, name, result, *args):
     fn = getattr(lib, name)
     fn.restype, fn.argtypes = result, list(args)
@@ -59,7 +72,7 @@ def _display(egl, software):
     return dpy, fd, render.name, dev
 
 
-def run(seconds, width, height, software=False, capture=False, clear_sync=False, linear=False, draw_sync=False):
+def run(seconds, width, height, software=False, capture=False, clear_sync=False, linear=False, draw_sync=False, vbo=False):
     # Keep X11 from claiming the default EGL display when using the GPU path.
     target = None
     saved_display = os.environ.pop('DISPLAY', None)
@@ -144,8 +157,15 @@ def run(seconds, width, height, software=False, capture=False, clear_sync=False,
         phase = _bind(gl, 'glGetUniformLocation', i, i, string)(program, b't')
         check(pos >= 0 and phase >= 0, 'locations')
         vertices = (f * 8)(-1, -1, 1, -1, -1, 1, 1, 1)
+        if vbo:
+            buf = i()
+            _bind(gl, 'glGenBuffers', None, i, ptr)(1, c.byref(buf))
+            check(buf.value, 'vertex buffer')
+            _bind(gl, 'glBindBuffer', None, i, i)(0x8892, buf.value)
+            _bind(gl, 'glBufferData', None, i, c.c_ssize_t, ptr, i)(
+                0x8892, c.sizeof(vertices), vertices, 0x88E4)
         _bind(gl, 'glEnableVertexAttribArray', None, i)(pos)
-        _bind(gl, 'glVertexAttribPointer', None, i, i, i, i, i, ptr)(pos, 2, 0x1406, 0, 0, vertices)
+        _bind(gl, 'glVertexAttribPointer', None, i, i, i, i, i, ptr)(pos, 2, 0x1406, 0, 0, None if vbo else vertices)
         _bind(gl, 'glViewport', None, i, i, i, i)(0, 0, width, height)
         uniform = _bind(gl, 'glUniform1f', None, i, f)
         draw = _bind(gl, 'glDrawArrays', None, i, i, i)
@@ -187,6 +207,7 @@ def run(seconds, width, height, software=False, capture=False, clear_sync=False,
             if any(abs(pixel[n] - v) > 3 for n, v in expected.items()):
                 return dict(evidence, pixel_test=False, error=stage + '_readback')
 
+        sync_start = time.monotonic()
         _bind(gl, 'glClearColor', None, f, f, f, f)(1., 0., 1., 1.)
         _bind(gl, 'glClear', None, i)(0x4000)
         if clear_sync or draw_sync:
@@ -195,9 +216,11 @@ def run(seconds, width, height, software=False, capture=False, clear_sync=False,
                 draw(5, 0, 4)
             started = time.monotonic()
             finish()
+            ended = time.monotonic()
             gl_error = error()
-            return dict(evidence, operation='draw' if draw_sync else 'clear',
-                        finish_ms=round(1000*(time.monotonic()-started), 3),
+            return dict(evidence, vertex_source='vbo' if vbo else 'client',
+                        sync_ms=round(1000*(ended-sync_start), 3), operation='draw' if draw_sync else 'clear',
+                        finish_ms=round(1000*(ended-started), 3),
                         gl_error=gl_error, pixel_test=None, readback_attempted=False)
         failure = sample('clear', {0:255, 1:0, 2:255, 3:255})
         if failure:
@@ -262,6 +285,9 @@ if __name__ == '__main__':
     if args and args[0] == '--software':
         software = True
         args = args[1:]
+    vbo = args == ['--vbo', '--draw-sync']
+    if vbo:
+        args = args[1:]
     linear = args[:1] == ['--linear']
     if linear:
         args = args[1:]
@@ -270,11 +296,12 @@ if __name__ == '__main__':
     if args in (['--clear-sync'], ['--draw-sync']):
         if not software and _pick_render() is None:
             raise SystemExit('no_agx_render_node')
-        result = run(0, 160, 96, software=software, capture=True, linear=linear,
+        result = run(0, 160, 96, software=software, capture=True, linear=linear, vbo=vbo,
                      clear_sync=args[0]=='--clear-sync', draw_sync=args[0]=='--draw-sync')
+        failure = sync_error(result, software)
+        if failure:
+            result['error'] = failure
         print(json.dumps(result))
-        if result['gl_error'] or (not software and
-                (not result['opened_render'] or 'g11p' not in result['renderer'].lower())):
-            sys.exit(1)
+        sys.exit(int(bool(failure)))
     else:
         print(json.dumps(run(*map(int, args), software=software)))
