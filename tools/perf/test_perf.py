@@ -6,9 +6,23 @@ from unittest.mock import Mock, patch
 
 import bench
 import hwdecode
+import present
 
 
 class Controls(TestCase):
+    def test_x11_readback(self):
+        image = Mock()
+        image.get_width.return_value = 1
+        image.get_height.return_value = 2
+        image.get_rowstride.return_value = 4
+        image.get_n_channels.return_value = 3
+        image.get_pixels.return_value = bytes([1,2,3,0,4,5,6,0])
+        rgba = bytes([1,2,3,255,4,5,6,255])
+        self.assertTrue(present.matches(image,rgba,1,2))
+        self.assertFalse(present.matches(image,rgba,2,1))
+        self.assertFalse(present.matches(image,rgba[4:]+rgba[:4],1,2))
+        self.assertFalse(present.matches(None,rgba,1,2))
+
     def test_renderer(self):
         agx = {'renderD128':'agx'}
         self.assertEqual(bench.classify('llvmpipe (Apple)', agx), 'software')

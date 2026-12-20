@@ -59,7 +59,7 @@ def _display(egl, software):
     return dpy, fd, render.name
 
 
-def run(seconds, width, height, software=False):
+def run(seconds, width, height, software=False, capture=False):
     # Keep X11 from claiming the default EGL display when using the GPU path.
     saved_display = os.environ.pop('DISPLAY', None)
     gbm_fd = None
@@ -97,7 +97,8 @@ def run(seconds, width, height, software=False):
             check(make(display, surface, surface, context), 'make current')
         else:
             check(make(display, None, None, context), 'make current')
-            # Surfaceless: own color attachment.
+        if not surface or capture:
+            # Use the same texture target for software and AGX presentation.
             fb, tex = i(), i()
             _bind(gl, 'glGenFramebuffers', None, i, ptr)(1, c.byref(fb))
             _bind(gl, 'glGenTextures', None, i, ptr)(1, c.byref(tex))
@@ -153,7 +154,7 @@ def run(seconds, width, height, software=False):
 
         check(error() == 0, 'setup')
         evidence = dict(renderer=renderer, opened_render=[render_name] if render_name else [],
-                        target='pbuffer' if surface else 'texture_fbo', samples={})
+                        target='pbuffer' if surface and not capture else 'texture_fbo', samples={})
 
         def sample(stage, expected):
             read(width // 2, height // 2, 1, 1, 0x1908, 0x1401, pixel)
@@ -171,6 +172,13 @@ def run(seconds, width, height, software=False):
             failure = sample(stage, {0:255*t, 3:255})
             if failure:
                 return failure
+        if capture:
+            rgba = (c.c_ubyte * (width * height * 4))()
+            read(0, 0, width, height, 0x1908, 0x1401, rgba)
+            check(error() == 0, 'frame_readback')
+            stride = width * 4
+            rows = [bytes(rgba[y:y+stride]) for y in range(0, len(rgba), stride)]
+            return dict(evidence, pixel_test=True, rgba=b''.join(reversed(rows)))
         cpu = time.process_time()
         start = prev = time.perf_counter()
         times = []
