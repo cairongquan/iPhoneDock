@@ -1,0 +1,36 @@
+tools/full/gles_compare.py
+  s_52ff9ef2847183::t_07563f2ee4b080 1-100
+tools/full/webgl.html
+  s_52ff9ef2847183::t_4ea4ae773ecfd9 8-12,52-57
+tools/full/test_integration.py
+  s_52ff9ef2847183::t_66ca63efdb6087 29-33
+  s_52ff9ef2847183::t_403349cfe552ef 44-69
+  s_52ff9ef2847183::t_8a625575fdea99 70
+tools/full/workspace.py
+  s_52ff9ef2847183::t_e3103c2a11b5b1 1,53,63-74,77,90-94,96,99,102-104,118,132,143-144
+tools/full/run.py
+  s_52ff9ef2847183::t_66ca63efdb6087 182-194
+  s_52ff9ef2847183::t_07563f2ee4b080 50
+  s_52ff9ef2847183::t_545620ae5353d8 207,209-210,212,214,216-235
+tools/full/report.py
+  s_52ff9ef2847183::t_66ca63efdb6087 7-8,51-53
+  s_52ff9ef2847183::t_b043e7e42ecf6b 57-66
+tools/full/browser_probe.py
+  s_52ff9ef2847183::t_4ea4ae773ecfd9 13,16-17,31,71,73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "aedc1d99366677eb1efcdfe950ca66af890a4b47",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
