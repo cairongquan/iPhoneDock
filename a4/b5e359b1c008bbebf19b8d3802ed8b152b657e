@@ -1,0 +1,40 @@
+tools/full/browser_probe.py
+  s_52ff9ef2847183::t_74106c793a5c3d 16,44,46,78
+  s_52ff9ef2847183::t_f6afb9e9607720 50-52,55-56,58,62,75-76
+  s_52ff9ef2847183::t_c3d5346340bfe6 13-14,30-32,47
+tools/full/report.py
+  s_52ff9ef2847183::t_f6afb9e9607720 15,54-59,68
+  s_52ff9ef2847183::t_5daa7edb70d159 13-14
+tools/full/xfce_probe.py
+  s_52ff9ef2847183::t_f6afb9e9607720 1-75,85-113,115-118,122,124-130
+  s_52ff9ef2847183::t_3918f14b159573 114
+  s_52ff9ef2847183::t_80deb518679b20 76-84,119-121,123
+tools/full/run.py
+  s_52ff9ef2847183::t_f6afb9e9607720 41-46,56,201-210,245
+tools/peripherals/j210-media-lab.py
+  s_52ff9ef2847183::t_03bad5b658c6bb 46-47,68-74
+tools/full/test_integration.py
+  s_52ff9ef2847183::t_d47fecf8f5ee38 41,47-48,50-51,55-90
+  s_52ff9ef2847183::t_7e53d3aef0ec63 91
+tools/full/webgl.html
+  s_52ff9ef2847183::t_74106c793a5c3d 9-12,16,18,55-57
+  s_52ff9ef2847183::t_f6afb9e9607720 48,50-51
+tools/full/media_status.py
+  s_52ff9ef2847183::t_03bad5b658c6bb 5,35-52,72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "a4b5e359b1c008bbebf19b8d3802ed8b152b657e",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
