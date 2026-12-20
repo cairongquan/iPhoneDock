@@ -1,0 +1,29 @@
+docs/results/J210-P2-1220.md
+  s_52ff9ef2847183::t_7f899abc9b1b85 1-44
+CHANGELOG.md
+  s_52ff9ef2847183::t_85e045b97b7fa1 3-4
+HANDOFF.md
+  s_52ff9ef2847183::t_249214b96bf12c 3-4
+STATUS.md
+  s_52ff9ef2847183::t_48fc7bcf0f14fb 3-4
+TASKS.md
+  s_52ff9ef2847183::t_8c52404a4d4e36 3-4
+docs/history/README.md
+  s_52ff9ef2847183::t_747d69a5b1f056 201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "d5a005970c0c2dd55b97a0e29ec75cba416a3941",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
