@@ -259,7 +259,7 @@ def main(mode, result_path=None, ssh=None):
                 print(name,results[name])
                 return results[name].get('error')!='probe_failed'
 
-            for target in ('texture','pbuffer'):
+            for target in ('texture','pbuffer','vao','vao_rebind'):
                 for backend in ('cpu','agx'):
                     name='gles_'+target+'_'+backend
                     prefix='python3 -B ~/.local/share/j210-gpu/gpu-session.py run ' if backend=='agx' else ''

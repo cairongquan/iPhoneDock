@@ -99,6 +99,16 @@ class Integration(unittest.TestCase):
         self.assertFalse(ok(b,dict(a,target='pbuffer')))
         self.assertFalse(ok(b,dict(a,verified=2)))
 
+    def test_vao_requires_independent_results(self):
+        cpu=dict(target='vao',renderer='llvmpipe',verified=120)
+        agx=dict(target='vao',renderer='zink Apple A12',verified=120)
+        r=dict(gles_vao_cpu=cpu,gles_vao_agx=agx,
+               gles_vao_rebind_cpu=cpu,gles_vao_rebind_agx=agx)
+        self.assertTrue(report.summary(r)['GLES vao']['ok'])
+        self.assertFalse(report.summary(r)['GLES vao_rebind']['ok'])
+        r['gles_vao_agx']=dict(agx,error='stale_triangle')
+        self.assertFalse(report.summary(r)['GLES vao']['ok'])
+
     def test_glsl(self):
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'perf'))

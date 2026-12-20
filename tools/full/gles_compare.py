@@ -46,7 +46,8 @@ def run(backend, target):
             raise RuntimeError('unconfirmed AGX')
     elif 'llvmpipe' not in renderer:
         raise RuntimeError('unconfirmed CPU')
-    if target=='texture':
+    switch=target in ('vao','vao_rebind')
+    if target=='texture' or switch:
         fb,tex=i(),i()
         call('GenFramebuffers',1,c.byref(fb))
         call('GenTextures',1,c.byref(tex))
@@ -73,6 +74,20 @@ def run(backend, target):
     call('UseProgram',program)
     vertex=call('GetAttribLocation',program,b'vertex',ret=i)
     shift=call('GetUniformLocation',program,b'shift',ret=i)
+    if switch:
+        if b'GL_OES_vertex_array_object' not in call('GetString',0x1F03,ret=s).split():
+            raise RuntimeError('missing GLES VAO support')
+        lookup=_bind(egl,'eglGetProcAddress',p,s)
+        gen=lookup(b'glGenVertexArraysOES')
+        bind=lookup(b'glBindVertexArrayOES')
+        if not gen or not bind:
+            raise RuntimeError('VAO entry points')
+        vaos=(c.c_uint*2)()
+        c.CFUNCTYPE(None,i,p)(gen)(2,vaos)
+        if not all(vaos) or vaos[0]==vaos[1]:
+            raise RuntimeError('VAO creation')
+        bind_vao=c.CFUNCTYPE(None,c.c_uint)(bind)
+        bind_vao(vaos[0])
     buf=i()
     call('GenBuffers',1,c.byref(buf))
     call('BindBuffer',0x8892,buf.value)
@@ -80,9 +95,31 @@ def run(backend, target):
     _bind(gl,'glBufferData',None,i,c.c_ssize_t,p,i)(0x8892,c.sizeof(vertices),vertices,0x88E4)
     call('VertexAttribPointer',vertex,2,0x1406,0,0,None)
     call('EnableVertexAttribArray',vertex)
+    if switch:
+        # The second VAO uses a degenerate triangle. A stale binding cannot
+        # produce the reference gradient after a transparent clear.
+        bind_vao(vaos[1])
+        other=i()
+        call('GenBuffers',1,c.byref(other))
+        call('BindBuffer',0x8892,other.value)
+        _bind(gl,'glBufferData',None,i,c.c_ssize_t,p,i)(0x8892,c.sizeof(vertices),(f*6)(),0x88E4)
+        call('VertexAttribPointer',vertex,2,0x1406,0,0,None)
+        call('EnableVertexAttribArray',vertex)
+        call('BindBuffer',0x8892,buf.value)
     call('Viewport',0,0,640,384)
     result=dict(target=target,renderer=renderer,verified=0)
     for n in range(120):
+        if switch:
+            call('Clear',0x4000)
+            bind_vao(vaos[1])
+            call('DrawArrays',4,0,3)
+            blank=(c.c_ubyte*4)()
+            call('ReadPixels',16,128,1,1,0x1908,0x1401,blank)
+            if any(blank):
+                return dict(result,error='stale_triangle',pixel=list(blank))
+            bind_vao(vaos[0])
+            if target=='vao_rebind':
+                call('VertexAttribPointer',vertex,2,0x1406,0,0,None)
         call('Uniform1f',shift,float(n))
         call('DrawArrays',4,0,3)
         pixel=(c.c_ubyte*4)()
@@ -95,6 +132,6 @@ def run(backend, target):
 
 
 if __name__=='__main__':
-    if len(sys.argv)!=3 or sys.argv[1] not in ('cpu','agx') or sys.argv[2] not in ('texture','pbuffer'):
+    if len(sys.argv)!=3 or sys.argv[1] not in ('cpu','agx') or sys.argv[2] not in ('texture','pbuffer','vao','vao_rebind'):
         raise SystemExit(2)
     print(json.dumps(run(*sys.argv[1:])))

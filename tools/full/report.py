@@ -60,7 +60,7 @@ def summary(r):
     w=r.get('workspace',{})
     add('GPU 工作区',workspace_ok(w),w.get('error') or
         f"隔离显示，外层窗口变化采样 {w.get('distinct',0)}/{w.get('samples',0)}")
-    for target in ('texture','pbuffer'):
+    for target in ('texture','pbuffer','vao','vao_rebind'):
         pair=[r.get('gles_'+target+'_'+b,{}) for b in ('cpu','agx')]
         ok=all(v.get('verified')==120 and v.get('target')==target and not v.get('error') for v in pair)
         ok=ok and 'llvmpipe' in pair[0].get('renderer','') and 'Apple A12' in pair[1].get('renderer','')
