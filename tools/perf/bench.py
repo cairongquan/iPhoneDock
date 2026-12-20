@@ -110,13 +110,20 @@ def classify(renderer, drivers):
     name = renderer.lower()
     if any(s in name for s in ['llvmpipe', 'softpipe', 'swrast', 'swiftshader', 'software']):
         return 'software'
-    if ('apple' in name or 'agx' in name) and any('agx' in (d or '') for d in drivers.values()):
+    # Stock Mesa labels A12 as "Apple M-1 Unknown (G11P …)"; Orchard may say AGX/Apple.
+    appleish = ('apple' in name or 'agx' in name or 'g11p' in name)
+    if appleish and any('agx' in (d or '') for d in drivers.values()):
         return 'agx_candidate'
     return 'unconfirmed'
 
 
 def graphics(seconds, size, info, software=False):
-    args = [sys.executable, str(HERE/'scene.py'), str(seconds), *size.split('x')]
+    if not software and info.get('j210') and 'agx' not in info['render'].values():
+        return dict(path='unconfirmed', error='no_agx_render_node')
+    args = [sys.executable, str(HERE/'scene.py')]
+    if software:
+        args.append('--software')
+    args += [str(seconds), *size.split('x')]
     env = os.environ.copy()
     if software:
         env['LIBGL_ALWAYS_SOFTWARE'] = '1'
@@ -128,9 +135,24 @@ def graphics(seconds, size, info, software=False):
                     exit=result.returncode)
     data = json.loads(result.stdout)
     data['path'] = classify(data['renderer'], {k:v for k,v in info['render'].items() if k in data['opened_render']})
+    if data.get('pixel_test') is not True:
+        data['path'] = 'unconfirmed'
+        data.setdefault('error', 'pixel_unverified')
+        for key in ('fps', 'frames', 'median_ms', 'p95_ms'):
+            data.pop(key, None)
     if software and data['path'] != 'software':
         data['error'] = 'software_control_unconfirmed'
     return data
+
+
+def avd_probe(path, info):
+    if not info['video']:
+        return dict(error='no_video_device')
+    if not any('avd' in (driver or '').lower() for driver in info['video'].values()):
+        return dict(error='avd_driver_unconfirmed')
+    if not info['media_nodes']:
+        return dict(error='no_media_device')
+    return decode(path, hardware=True)
 
 
 def decode(path, hardware=False):
@@ -144,7 +166,8 @@ def decode(path, hardware=False):
                             '-select_streams','v:0','-show_entries','stream=codec_name,width,height,r_frame_rate',
                             '-of','json',str(path.resolve())], timeout=10, capture_output=True, check=True)
     stream = json.loads(probe.stdout)['streams'][0]
-    if stream != dict(codec_name=codec, width=1920, height=1080, r_frame_rate=hz+'/1'):
+    expected = dict(codec_name=codec, width=1920, height=1080, r_frame_rate=hz+'/1')
+    if any(stream.get(k) != v for k, v in expected.items()):
         raise ValueError('stream')
     result = dict(clip=path.name, sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     if hardware:
@@ -199,7 +222,9 @@ def main():
         try:
             value = fn()
         except (OSError, ValueError, KeyError, IndexError, RuntimeError, subprocess.SubprocessError) as exc:
-            value = dict(error=type(exc).__name__)
+            reason = str(exc) if isinstance(exc, ValueError) else ''
+            value = dict(error={'clip':'invalid_or_missing_clip', 'stream':'stream_mismatch'}.get(
+                reason, type(exc).__name__))
         finally:
             stop.set()
             thread.join()
@@ -222,7 +247,7 @@ def main():
                 clip = args.clips/f'{codec}-1080p{rate}.mkv'
                 measure(clip.stem, lambda: decode(clip))
                 if args.stateless:
-                    measure(clip.stem+'-avd', lambda: decode(clip, hardware=True))
+                    measure(clip.stem+'-avd', lambda: avd_probe(clip, info))
     print(json.dumps(report, indent=2))
     return int(any('error' in r for r in report['tests'].values()))
 

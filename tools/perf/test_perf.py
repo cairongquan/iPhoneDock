@@ -16,10 +16,37 @@ class Controls(TestCase):
         self.assertEqual(bench.classify('Apple A12', agx), 'agx_candidate')
 
     def test_unrelated_render_node(self):
-        data = dict(renderer='Apple A12', opened_render=['renderD129'])
+        data = dict(renderer='Apple A12', opened_render=['renderD129'], pixel_test=True)
         with patch('bench.subprocess.run', return_value=Mock(returncode=0,stdout=json.dumps(data))):
             gl = bench.graphics(1,'640x360',dict(render={'renderD128':'agx'}))
             self.assertEqual(gl['path'], 'unconfirmed')
+
+    def test_bad_pixels_reject_timing(self):
+        for result in (False, None):
+            data = dict(renderer='G11P', opened_render=['renderD128'], pixel_test=result,
+                        fps=999, median_ms=0.1, p95_ms=1, frames=100)
+            with patch('bench.subprocess.run', return_value=Mock(returncode=0, stdout=json.dumps(data))):
+                gl = bench.graphics(1,'640x360',dict(render={'renderD128':'agx'}))
+            self.assertEqual(gl['path'], 'unconfirmed')
+            self.assertIn('error', gl)
+            self.assertFalse({'fps','median_ms','p95_ms','frames'} & gl.keys())
+
+    def test_no_agx(self):
+        with patch('bench.subprocess.run') as run:
+            result = bench.graphics(1,'640x360',dict(j210=True,render={}))
+            self.assertEqual(result['error'], 'no_agx_render_node')
+            run.assert_not_called()
+
+    def test_avd_preflight(self):
+        with patch('bench.decode') as decode:
+            for video, media, error in [({},0,'no_video_device'),
+                    ({'video0':'uvcvideo'},1,'avd_driver_unconfirmed'),
+                    ({'video0':'apple-avd2'},0,'no_media_device')]:
+                result = bench.avd_probe(None,dict(video=video,media_nodes=media))
+                self.assertEqual(result['error'], error)
+            decode.assert_not_called()
+            bench.avd_probe(None,dict(video={'video1':'apple-avd2'},media_nodes=1))
+            decode.assert_called_once_with(None,hardware=True)
 
     def test_segment_layout(self):
         def check(*args):

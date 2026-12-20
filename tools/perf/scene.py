@@ -1,4 +1,4 @@
-"""One EGL pbuffer, fixed GLES2 workload, synchronous timings, no desktop capture."""
+"""One EGL GLES2 workload with synchronous timings. Prefer AGX render node via GBM."""
 import ctypes as c
 import json
 import math
@@ -10,109 +10,208 @@ import sys
 import time
 
 
-def run(seconds, width, height):
-    egl = c.CDLL('libEGL.so.1')
-    gl = c.CDLL('libGLESv2.so.2')
-    ptr, i, f, string = c.c_void_p, c.c_int, c.c_float, c.c_char_p
+def _bind(lib, name, result, *args):
+    fn = getattr(lib, name)
+    fn.restype, fn.argtypes = result, list(args)
+    return fn
 
-    def bind(lib, name, result, *args):
-        fn = getattr(lib, name)
-        fn.restype, fn.argtypes = result, args
-        return fn
 
-    def check(result, stage):
-        if not result:
-            raise RuntimeError(stage)
-        return result
+def _attrs(*items):
+    return (c.c_int * (len(items) + 1))(*items, 0x3038)
 
-    def attrs(*items):
-        return (i * (len(items)+1))(*items, 0x3038)
 
-    display = check(bind(egl, 'eglGetDisplay', ptr, ptr)(None), 'display')
-    check(bind(egl, 'eglInitialize', i, ptr, ptr, ptr)(display, None, None), 'initialize')
-    cfg, count = ptr(), i()
-    # Pbuffer, ES2, RGB888
-    options = attrs(0x3033, 1, 0x3040, 4, 0x3024, 8, 0x3023, 8, 0x3022, 8)
-    choose = bind(egl, 'eglChooseConfig', i, ptr, ptr, ptr, i, ptr)
-    check(choose(display, options, c.byref(cfg), 1, c.byref(count)) and count.value, 'config')
-    surface = bind(egl, 'eglCreatePbufferSurface', ptr, ptr, ptr, ptr)(
-        display, cfg, attrs(0x3057, width, 0x3056, height))
-    check(surface, 'pbuffer')
-    context = bind(egl, 'eglCreateContext', ptr, ptr, ptr, ptr, ptr)(
-        display, cfg, None, attrs(0x3098, 2))
-    check(context, 'context')
-    check(bind(egl, 'eglMakeCurrent', i, ptr, ptr, ptr, ptr)(
-        display, surface, surface, context), 'make current')
-    info = bind(gl, 'glGetString', string, i)
-    renderer = info(0x1F01).decode()
-    program = bind(gl, 'glCreateProgram', i)()
-    for kind, src in [
-        (0x8B31, b'attribute vec2 p; varying vec2 uv; void main(){uv=p; gl_Position=vec4(p,0.,1.);}'),
-        (0x8B30, b'''precision mediump float;
-        varying vec2 uv; uniform float t;
-        void main(){
-          vec2 z=uv;
-          for(int j=0;j<12;j++) z=sin(z.yx*1.3+uv+t);
-          gl_FragColor=vec4(t,0.5+0.5*z.x,0.5+0.5*z.y,1.);
-        }''')]:
-        shader = bind(gl, 'glCreateShader', i, i)(kind)
-        bind(gl, 'glShaderSource', None, i, i, ptr, ptr)(shader, 1, c.byref(string(src)), None)
-        bind(gl, 'glCompileShader', None, i)(shader)
-        ok = i()
-        bind(gl, 'glGetShaderiv', None, i, i, ptr)(shader, 0x8B81, c.byref(ok))
-        check(ok.value, 'compile')
-        bind(gl, 'glAttachShader', None, i, i)(program, shader)
-    bind(gl, 'glLinkProgram', None, i)(program)
-    bind(gl, 'glGetProgramiv', None, i, i, ptr)(program, 0x8B82, c.byref(ok))
-    check(ok.value, 'link')
-    bind(gl, 'glUseProgram', None, i)(program)
-    pos = bind(gl, 'glGetAttribLocation', i, i, string)(program, b'p')
-    phase = bind(gl, 'glGetUniformLocation', i, i, string)(program, b't')
-    check(pos >= 0 and phase >= 0, 'locations')
-    vertices = (f * 8)(-1, -1, 1, -1, -1, 1, 1, 1)
-    bind(gl, 'glEnableVertexAttribArray', None, i)(pos)
-    bind(gl, 'glVertexAttribPointer', None, i, i, i, i, i, ptr)(pos, 2, 0x1406, 0, 0, vertices)
-    bind(gl, 'glViewport', None, i, i, i, i)(0, 0, width, height)
-    uniform = bind(gl, 'glUniform1f', None, i, f)
-    draw = bind(gl, 'glDrawArrays', None, i, i, i)
-    finish = bind(gl, 'glFinish', None)
-    read = bind(gl, 'glReadPixels', None, i, i, i, i, i, i, ptr)
-    error = bind(gl, 'glGetError', i)
-    pixel = (c.c_ubyte * 4)()
-
-    def frame(t):
-        uniform(phase, t)
-        draw(5, 0, 4)
-        finish()
-
-    for t in (0.2, 0.8):
-        frame(t)
-        read(width//2, height//2, 1, 1, 0x1908, 0x1401, pixel)
-        check(error() == 0 and abs(pixel[0]-255*t) <= 3 and pixel[3] == 255, 'pixel')
-    cpu = time.process_time()
-    start = prev = time.perf_counter()
-    times = []
-    while prev-start < seconds:
-        frame((len(times) % 101)/100)
-        now = time.perf_counter()
-        times.append((now-prev)*1000)
-        prev = now
-    check(error() == 0, 'render')
-    elapsed = prev-start
-    opened = set()
-    for fd in Path('/proc/self/fd').glob('*'):
+def _pick_render():
+    for path in sorted(Path('/dev/dri').glob('renderD*')):
+        driver = Path('/sys/class/drm') / path.name / 'device/driver'
         try:
-            path = os.readlink(fd)
+            if driver.exists() and driver.resolve().name == 'agx':
+                return path
         except OSError:
             continue
-        if re.fullmatch('/dev/dri/renderD[0-9]+', path):
-            opened.add(Path(path).name)
-    return dict(opened_render=sorted(opened), renderer=renderer, version=info(0x1F02).decode(), size=[width, height],
-                frames=len(times), seconds=round(elapsed, 3), fps=round(len(times)/elapsed, 2),
-                process_cpu_pct=round(100*(time.process_time()-cpu)/elapsed, 1),
-                median_ms=round(statistics.median(times), 3),
-                p95_ms=round(sorted(times)[math.ceil(len(times)*0.95)-1], 3), pixel_test=True)
+    return None
+
+
+def _display(egl, software):
+    ptr, i = c.c_void_p, c.c_int
+    getplat = _bind(egl, 'eglGetPlatformDisplay', ptr, i, ptr, ptr)
+    if software:
+        os.environ['LIBGL_ALWAYS_SOFTWARE'] = '1'
+        os.environ.pop('GALLIUM_DRIVER', None)
+        os.environ.pop('MESA_LOADER_DRIVER_OVERRIDE', None)
+        dpy = getplat(0x31DD, None, None)  # SURFACELESS_MESA
+        return dpy, None, None
+    render = _pick_render()
+    if render is None:
+        dpy = _bind(egl, 'eglGetDisplay', ptr, ptr)(None)
+        return dpy, None, None
+    os.environ.setdefault('GALLIUM_DRIVER', 'asahi')
+    os.environ.setdefault('MESA_LOADER_DRIVER_OVERRIDE', 'asahi')
+    gbm = c.CDLL('libgbm.so.1')
+    fd = os.open(render, os.O_RDWR)
+    dev = _bind(gbm, 'gbm_create_device', ptr, i)(fd)
+    if not dev:
+        os.close(fd)
+        raise RuntimeError('gbm')
+    dpy = getplat(0x31D7, dev, None)  # GBM_KHR
+    if not dpy:
+        os.close(fd)
+        raise RuntimeError('display')
+    return dpy, fd, render.name
+
+
+def run(seconds, width, height, software=False):
+    # Keep X11 from claiming the default EGL display when using the GPU path.
+    saved_display = os.environ.pop('DISPLAY', None)
+    gbm_fd = None
+    try:
+        egl = c.CDLL('libEGL.so.1')
+        gl = c.CDLL('libGLESv2.so.2')
+        ptr, i, f, string = c.c_void_p, c.c_int, c.c_float, c.c_char_p
+
+        def check(result, stage):
+            if not result:
+                raise RuntimeError(stage)
+            return result
+
+        display, gbm_fd, render_name = _display(egl, software)
+        check(display, 'display')
+        check(_bind(egl, 'eglInitialize', i, ptr, ptr, ptr)(display, None, None), 'initialize')
+        cfg, count = ptr(), i()
+        choose = _bind(egl, 'eglChooseConfig', i, ptr, ptr, ptr, i, ptr)
+        options = [
+            _attrs(0x3033, 1, 0x3040, 4, 0x3024, 8, 0x3023, 8, 0x3022, 8),
+            _attrs(0x3033, 4, 0x3040, 4, 0x3024, 8, 0x3023, 8, 0x3022, 8),
+            _attrs(0x3040, 4, 0x3024, 8, 0x3023, 8, 0x3022, 8),
+        ]
+        for opt in options:
+            if choose(display, opt, c.byref(cfg), 1, c.byref(count)) and count.value:
+                break
+        else:
+            raise RuntimeError('config')
+        surface = _bind(egl, 'eglCreatePbufferSurface', ptr, ptr, ptr, ptr)(
+            display, cfg, _attrs(0x3057, width, 0x3056, height))
+        context = check(_bind(egl, 'eglCreateContext', ptr, ptr, ptr, ptr, ptr)(
+            display, cfg, None, _attrs(0x3098, 2)), 'context')
+        make = _bind(egl, 'eglMakeCurrent', i, ptr, ptr, ptr, ptr)
+        if surface:
+            check(make(display, surface, surface, context), 'make current')
+        else:
+            check(make(display, None, None, context), 'make current')
+            # Surfaceless: own color attachment.
+            fb, tex = i(), i()
+            _bind(gl, 'glGenFramebuffers', None, i, ptr)(1, c.byref(fb))
+            _bind(gl, 'glGenTextures', None, i, ptr)(1, c.byref(tex))
+            _bind(gl, 'glBindTexture', None, i, i)(0xDE1, tex.value)
+            _bind(gl, 'glTexImage2D', None, i, i, i, i, i, i, i, i, ptr)(
+                0xDE1, 0, 0x1908, width, height, 0, 0x1908, 0x1401, None)
+            _bind(gl, 'glBindFramebuffer', None, i, i)(0x8D40, fb.value)
+            _bind(gl, 'glFramebufferTexture2D', None, i, i, i, i, i)(
+                0x8D40, 0x8CE0, 0xDE1, tex.value, 0)
+        status = _bind(gl, 'glCheckFramebufferStatus', i, i)(0x8D40)
+        check(status == 0x8CD5, 'framebuffer')
+        info = _bind(gl, 'glGetString', string, i)
+        renderer = info(0x1F01).decode()
+        program = _bind(gl, 'glCreateProgram', i)()
+        for kind, src in [
+            (0x8B31, b'attribute vec2 p; varying vec2 uv; void main(){uv=p; gl_Position=vec4(p,0.,1.);}'),
+            (0x8B30, b'''precision mediump float;
+            varying vec2 uv; uniform float t;
+            void main(){
+              vec2 z=uv;
+              for(int j=0;j<12;j++) z=sin(z.yx*1.3+uv+t);
+              gl_FragColor=vec4(t,0.5+0.5*z.x,0.5+0.5*z.y,1.);
+            }''')]:
+            shader = _bind(gl, 'glCreateShader', i, i)(kind)
+            _bind(gl, 'glShaderSource', None, i, i, ptr, ptr)(shader, 1, c.byref(string(src)), None)
+            _bind(gl, 'glCompileShader', None, i)(shader)
+            ok = i()
+            _bind(gl, 'glGetShaderiv', None, i, i, ptr)(shader, 0x8B81, c.byref(ok))
+            check(ok.value, 'compile')
+            _bind(gl, 'glAttachShader', None, i, i)(program, shader)
+        _bind(gl, 'glLinkProgram', None, i)(program)
+        _bind(gl, 'glGetProgramiv', None, i, i, ptr)(program, 0x8B82, c.byref(ok))
+        check(ok.value, 'link')
+        _bind(gl, 'glUseProgram', None, i)(program)
+        pos = _bind(gl, 'glGetAttribLocation', i, i, string)(program, b'p')
+        phase = _bind(gl, 'glGetUniformLocation', i, i, string)(program, b't')
+        check(pos >= 0 and phase >= 0, 'locations')
+        vertices = (f * 8)(-1, -1, 1, -1, -1, 1, 1, 1)
+        _bind(gl, 'glEnableVertexAttribArray', None, i)(pos)
+        _bind(gl, 'glVertexAttribPointer', None, i, i, i, i, i, ptr)(pos, 2, 0x1406, 0, 0, vertices)
+        _bind(gl, 'glViewport', None, i, i, i, i)(0, 0, width, height)
+        uniform = _bind(gl, 'glUniform1f', None, i, f)
+        draw = _bind(gl, 'glDrawArrays', None, i, i, i)
+        finish = _bind(gl, 'glFinish', None)
+        read = _bind(gl, 'glReadPixels', None, i, i, i, i, i, i, ptr)
+        error = _bind(gl, 'glGetError', i)
+        pixel = (c.c_ubyte * 4)()
+
+        def frame(t):
+            uniform(phase, t)
+            draw(5, 0, 4)
+            finish()
+
+        check(error() == 0, 'setup')
+        evidence = dict(renderer=renderer, opened_render=[render_name] if render_name else [],
+                        target='pbuffer' if surface else 'texture_fbo', samples={})
+
+        def sample(stage, expected):
+            read(width // 2, height // 2, 1, 1, 0x1908, 0x1401, pixel)
+            evidence['samples'][stage] = list(pixel)
+            if error() or any(abs(pixel[n] - v) > 3 for n, v in expected.items()):
+                return dict(evidence, pixel_test=False, error=stage + '_readback')
+
+        _bind(gl, 'glClearColor', None, f, f, f, f)(1., 0., 1., 1.)
+        _bind(gl, 'glClear', None, i)(0x4000)
+        failure = sample('clear', {0:255, 1:0, 2:255, 3:255})
+        if failure:
+            return failure
+        for stage, t in [('low', 0.2), ('high', 0.8)]:
+            frame(t)
+            failure = sample(stage, {0:255*t, 3:255})
+            if failure:
+                return failure
+        cpu = time.process_time()
+        start = prev = time.perf_counter()
+        times = []
+        while prev - start < seconds:
+            frame((len(times) % 101) / 100)
+            now = time.perf_counter()
+            times.append((now - prev) * 1000)
+            prev = now
+        check(error() == 0, 'render')
+        elapsed = prev - start
+        opened = set()
+        for fd in Path('/proc/self/fd').glob('*'):
+            try:
+                path = os.readlink(fd)
+            except OSError:
+                continue
+            if re.fullmatch(r'/dev/dri/renderD[0-9]+', path):
+                opened.add(Path(path).name)
+        if render_name:
+            opened.add(render_name)
+        return dict(opened_render=sorted(opened), renderer=renderer, version=info(0x1F02).decode(),
+                    size=[width, height], frames=len(times), seconds=round(elapsed, 3),
+                    fps=round(len(times) / elapsed, 2),
+                    process_cpu_pct=round(100 * (time.process_time() - cpu) / elapsed, 1),
+                    median_ms=round(statistics.median(times), 3),
+                    p95_ms=round(sorted(times)[math.ceil(len(times) * 0.95) - 1], 3),
+                    pixel_test=True, pixel_readback='ok', target=evidence['target'], samples=evidence['samples'])
+    finally:
+        if saved_display is not None:
+            os.environ['DISPLAY'] = saved_display
+        if gbm_fd is not None:
+            try:
+                os.close(gbm_fd)
+            except OSError:
+                pass
 
 
 if __name__ == '__main__':
-    print(json.dumps(run(*map(int, sys.argv[1:]))))
+    args = sys.argv[1:]
+    software = False
+    if args and args[0] == '--software':
+        software = True
+        args = args[1:]
+    print(json.dumps(run(*map(int, args), software=software)))
