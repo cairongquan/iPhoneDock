@@ -6,14 +6,16 @@
 <script>
 'use strict'
 const visible = document.querySelector('canvas')
-const compose = location.hash === '#compose'
-const target = compose ? new OffscreenCanvas(visible.width,visible.height) : visible
+const detached = location.hash === '#detached'
+const compose = detached || location.hash === '#compose'
+const target = detached ? Object.assign(document.createElement('canvas'), {width:visible.width,height:visible.height})
+  : compose ? new OffscreenCanvas(visible.width,visible.height) : visible
 const output = compose ? visible.getContext('2d') : null
 const gl = target.getContext('webgl', {antialias:false})
 let n=0
-function requireGL(ok) {
+function requireGL(ok, detail='') {
   if (!ok) {
-    document.title = 'J210-failed-'+n
+    document.title = 'J210-failed-'+n+'-'+detail
     throw Error('WebGL check')
   }
 }
@@ -43,12 +45,16 @@ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW
 gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0)
 gl.enableVertexAttribArray(position)
 const pixel=new Uint8Array(4)
+const rebind = location.hash === '#rebind'
 function draw() {
+  // Reassert the existing layout after presentation. Do not re-upload geometry.
+  if (rebind) gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0)
   gl.uniform1f(shift,n%256)
   gl.drawArrays(gl.TRIANGLES,0,3)
   gl.readPixels(16,128,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
-  requireGL(!gl.getError() && Math.abs(pixel[0]-((16+n)%256))<=1 &&
-    Math.abs(pixel[1]-64)<=1 && Math.abs(pixel[2]-153)<=1 && pixel[3]===255)
+  const error=gl.getError()
+  requireGL(!error && Math.abs(pixel[0]-((16+n)%256))<=1 &&
+    Math.abs(pixel[1]-64)<=1 && Math.abs(pixel[2]-153)<=1 && pixel[3]===255, 'gl-'+error+'-'+pixel.join('-'))
   if (compose) {
     output.drawImage(target,0,0)
     // WebGL counts y from the bottom, 2D canvas counts from the top.

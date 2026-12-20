@@ -10,10 +10,10 @@ import time
 from workspace import launch,uses_agx
 
 
-def run(backend,compose=False):
-    if not os.getenv('J210_VIRTUAL') or os.environ['DISPLAY']==':0':
+def run(backend,mode='',nested=False):
+    if not os.getenv('J210_NESTED' if nested else 'J210_VIRTUAL') or os.environ['DISPLAY']==':0':
         raise ValueError('requires isolated display')
-    suffix='-compose' if compose else ''
+    suffix='-'+mode if mode else ''
     profile=Path.cwd()/('profile-'+backend+suffix)
     profile.mkdir(mode=0o700)
     (profile/'user.js').write_text('''user_pref("browser.shell.checkDefaultBrowser",false);
@@ -27,8 +27,9 @@ user_pref("browser.sessionstore.resume_from_crash",false);
              XDG_CACHE_HOME=str(profile/'cache'),HOME=str(Path.home()))
     if backend=='cpu':
         env['LIBGL_ALWAYS_SOFTWARE']='1'
-    cmd=(launch if backend=='agx' else [])+['firefox-esr','-no-remote','-new-instance','-offline','-profile',str(profile),
-                '-width','810','-height','630',Path('webgl.html').resolve().as_uri()+('#compose' if compose else '')]
+    width,height=(760,520) if nested else (810,630)
+    cmd=(launch if backend=='agx' and not nested else [])+['firefox-esr','-no-remote','-new-instance','-offline','-profile',str(profile),
+                '-width',str(width),'-height',str(height),Path(__file__).resolve().with_name('webgl.html').as_uri()+('#'+mode if mode else '')]
     p=sp.Popen(cmd,env=env,stderr=sp.DEVNULL,stdout=sp.DEVNULL,start_new_session=True)
     samples=set()
     counts=[]
@@ -40,22 +41,25 @@ user_pref("browser.sessionstore.resume_from_crash",false);
                 break
             tree=sp.check_output(['xwininfo','-root','-tree'],env=env,text=True,timeout=2)
             driver |= uses_agx(p) and 'libvulkan_asahi.so' in Path(f'/proc/{p.pid}/maps').read_text()
-            failed=re.search(r'"J210-failed-(\d+)',tree)
+            failed=re.search(r'"J210-failed-(\d+)([a-z0-9-]*)',tree)
             if failed:
-                return dict(agx_open=driver,verified=int(failed.group(1)),error='webgl_check_failed')
-            match=re.search(r'(0x[0-9a-f]+) "J210-ok-(\d+).*810x630',tree)
+                return dict(agx_open=driver,verified=int(failed.group(1)),error='webgl_check_failed',detail=failed.group(2))
+            match=re.search(r'(0x[0-9a-f]+) "J210-ok-(\d+).*'+f'{width}x{height}',tree)
             if not match:
+                continue
+            # Leave enough time for 120 draws even under heavier compositor load.
+            if int(match.group(2))<120 and len(counts)==5:
                 continue
             counts.append(int(match.group(2)))
             # Exclude chrome and the changing title from the sample.
-            pixels=sp.check_output(['xwd','-id',match.group(1),'-silent'],env=env,timeout=3)[-810*630*4:]
-            if len(pixels)!=810*630*4:
+            pixels=sp.check_output(['xwd','-id',match.group(1),'-silent'],env=env,timeout=3)[-width*height*4:]
+            if len(pixels)!=width*height*4:
                 break
-            samples.add(hashlib.sha256(pixels[4*810*210:4*810*365]).digest())
+            samples.add(hashlib.sha256(pixels[4*width*210:4*width*365]).digest())
             if len(counts)>=6:
                 break
         return dict(agx_open=driver,verified=max(counts,default=0),
-                    changing=len(samples),samples=len(counts),display='Xvfb')
+                    changing=len(samples),samples=len(counts),display='Xephyr' if nested else 'Xvfb')
     finally:
         if p.poll() is None:
             os.killpg(p.pid,signal.SIGTERM)
@@ -68,6 +72,7 @@ user_pref("browser.sessionstore.resume_from_crash",false);
 
 if __name__=='__main__':
     import sys
-    if sys.argv[1:] not in (['cpu'],['agx'],['agx','--compose'],['cpu','--compose']):
+    if (len(sys.argv) not in (2,3) or sys.argv[1] not in ('cpu','agx')
+            or len(sys.argv)==3 and sys.argv[2] not in ('--compose','--detached','--rebind')):
         raise SystemExit(2)
-    print(json.dumps(run(sys.argv[1],len(sys.argv)==3)))
+    print(json.dumps(run(sys.argv[1],sys.argv[2][2:] if len(sys.argv)==3 else '')))

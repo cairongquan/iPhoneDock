@@ -38,15 +38,56 @@ class Integration(unittest.TestCase):
         b=dict(display='Xvfb',agx_open=True,samples=6,changing=6,verified=140)
         self.assertTrue(report.browser_ok(b,True))
         self.assertFalse(report.browser_ok(b,False))
-        for bad in (dict(changing=1),dict(verified=2),dict(error='failure')):
+        for bad in (dict(changing=1),dict(verified=119),dict(error='failure')):
             self.assertFalse(report.browser_ok(dict(b,**bad),True))
 
     def test_canvas_paths_are_separate(self):
         r=dict(browser_agx_compose=dict(display='Xvfb',agx_open=True,samples=6,changing=6,verified=120),
                browser_agx=dict(verified=2,error='webgl_check_failed',agx_open=True))
+        r['browser_agx_detached']=dict(r['browser_agx_compose'])
+        r['browser_agx_rebind']=dict(r['browser_agx_compose'])
         checks=report.summary(r)
+        self.assertTrue(checks['Firefox 未挂载合成 A12']['ok'])
+        self.assertTrue(checks['Firefox 可见画布重绑 A12']['ok'])
         self.assertTrue(checks['Firefox 离屏合成 A12']['ok'])
         self.assertFalse(checks['Firefox 默认画布 A12']['ok'])
+
+    def test_session_inheritance(self):
+        browser=dict(display='Xephyr',agx_open=True,samples=6,changing=5,verified=120)
+        xfce=dict(display='X11',compositor=True,application=True,samples=6,distinct=5,browser=browser)
+        def accepted(**changes):
+            return report.summary(dict(xfce=dict(xfce,**changes)))['嵌套 XFCE 继承 GPU 的 Firefox']['ok']
+        self.assertTrue(accepted())
+        self.assertFalse(accepted(compositor=False))
+        self.assertFalse(accepted(error='lost foreground'))
+        self.assertFalse(accepted(browser=dict(browser,display='Xvfb')))
+        self.assertFalse(accepted(browser=dict(browser,agx_open=False)))
+        self.assertFalse(report.browser_ok(browser,True))
+
+    def test_media_routes(self):
+        from media_status import media_routes
+        with tempfile.TemporaryDirectory() as tmp:
+            dt=Path(tmp)
+            (dt/'__symbols__').mkdir()
+            for label in ('pinctrl_ap','i2c2_pins'):
+                (dt/'__symbols__'/label).write_bytes(('/soc/'+label).encode()+b'\0')
+                (dt/'soc'/label).mkdir(parents=True)
+            bus=dt/'bus'
+            (bus/'child').mkdir(parents=True)
+            (bus/'child/reg').write_bytes((57).to_bytes(4,'big'))
+            (dt/'soc/pinctrl_ap/apple,npins').write_bytes((256).to_bytes(4,'big'))
+            aliases='alias of:N*T*Capple,t8027-avdC* apple_avd2'
+            r=media_routes(dt,bus,aliases)
+            self.assertEqual(r['ap_pins'],256)
+            self.assertEqual(r['amp_addresses'],[57])
+            self.assertEqual(r['avd_targets'],['t8027'])
+            self.assertFalse(r['avd_alias'])
+            self.assertFalse(r['i2c2_pins_mapped'])
+            for p in (bus/'pinctrl-0',dt/'soc/i2c2_pins/phandle'):
+                p.write_bytes((512).to_bytes(4,'big'))
+            r=media_routes(dt,bus,aliases.replace('8027','8020'))
+            self.assertTrue(r['avd_alias'])
+            self.assertTrue(r['i2c2_pins_mapped'])
 
     def test_native_pair(self):
         a=dict(target='texture',renderer='zink Apple A12',verified=120)

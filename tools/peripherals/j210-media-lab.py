@@ -43,6 +43,8 @@ def power():
     parent = entry[4]
     device(parent,'MMX')
     gate, nominal, maximum = cells(avd['power-gates'])
+    require(cells(avd['clock-gates'])==(gate,nominal,maximum),'AVD clock and power gate mapping')
+    require(cells(avd['clock-ids'])==(342,),'AVD clock reference')
     dart, = cells(nodes['dart-avd']['power-gates'])
     for i,name in [(gate,'AVD-SYS-V'),(dart,'AVD-DART')]:
         require(device(i,name)[4]==domain,'parent '+name)
@@ -63,6 +65,13 @@ def speaker():
     left,right = [nodes['i2c2/audio-speaker-cn-'+side] for side in ('left','right')]
     require(left['speaker1']==right['AAPL,phandle'],'pair')
     require([cells(amp['reg'])[0] for amp in (left,right)]==[0x3a,0x39],'address')
+    reset=left['function-reset']
+    require(reset[:4]==nodes['gpio']['AAPL,phandle'] and reset[4:8]==b'OIPG'
+            and cells(reset)[2]==207,'speaker reset reference')
+    sizes={'tdm-config':12,'speaker-calib':29,'speaker-protection':4,
+           'speaker-config':40,'speaker-eq':12,'bde-config':64,'path-config':16}
+    require(all(len(left[k])==v and k not in right for k,v in sizes.items()),'paired speaker metadata')
+    print('Left node contains paired metadata, GPIO reference 207. No calibration decoded.')
     records = list(struct.iter_unpack('<8I',mca['dma-channels']))
     tx, = [r for r in records if r[:2]==(0x2c,0x21)]
     require(tx[2:]==(0,0xc0,0x60,0,0,0),'J210 TX candidate')

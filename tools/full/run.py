@@ -38,6 +38,12 @@ def bundle():
             if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
                 raise SystemExit('hash mismatch '+name)
             tar.add(path,name)
+        for name,digest in [('xephyr.deb','dfe13103dac2985202ee5650bd634db6ec9d2d6e3276d999b6cd4c8dc8c0e02a'),
+                            ('xv.deb','d9e35a0c8ec2065654f5f9d71021808fe310213729b766ea19870574618f8aa7')]:
+            if (cache/name).exists():
+                if hashlib.sha256((cache/name).read_bytes()).hexdigest()!=digest:
+                    raise ValueError(name+' hash mismatch')
+                tar.add(cache/name,name)
         xvfb=cache/'xvfb.deb'
         if xvfb.exists():
             if hashlib.sha256(xvfb.read_bytes()).hexdigest()!=xvfb_pin:
@@ -47,7 +53,7 @@ def bundle():
             clip = Path('build/perf/clips')/(codec+'-1080p30.mkv')
             tar.add(clip,clip.name)
         tar.add('tools/full/webgl.html','webgl.html')
-        for name in ['full/gles_compare','full/browser_probe','full/workspace','full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
+        for name in ['full/xfce_probe','full/gles_compare','full/browser_probe','full/workspace','full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
             path = Path('tools/'+name+'.py')
             tar.add(path,path.name)
     return out.getvalue()
@@ -192,6 +198,16 @@ def main(mode, result_path=None):
                 print('X11 workspace',panel)
             except (subprocess.SubprocessError,ValueError):
                 results['panel_workspace']={'error':'内屏合成测试失败'}
+        if hardware and results.get('foreground') and foreground() and health():
+            try:
+                xfce=json.loads(run(cd+'ulimit -c 0 && DISPLAY=:0 XDG_RUNTIME_DIR=/run/user/$(id -u) '
+                    'timeout -k 4 60 python3 -Bu xfce_probe.py',limit=70))
+                if not foreground() or not health():
+                    xfce['error']='前台或 GPU 检查失败'
+                results['xfce']=xfce
+                print('XFCE',xfce)
+            except (subprocess.SubprocessError,ValueError):
+                results['xfce']={'error':'嵌套 XFCE 失败，请核对 Xephyr 临时包及窗口'}
         if hardware and virtual and health():
             try:
                 check=cd+'python3 -B -c "import device,sys; sys.exit(not device.cool())" && '+xvfb+'workspace.py --probe'
@@ -226,7 +242,7 @@ def main(mode, result_path=None):
                         break
                     if results[name].get('verified')!=120:
                         break
-            for suffix,option in [('', ''),('_compose',' --compose')]:
+            for suffix,option in [('', ''),('_compose',' --compose'),('_detached',' --detached'),('_rebind',' --rebind')]:
                 for backend in ('cpu','agx'):
                     name='browser_'+backend+suffix
                     if not probe(name,xvfb+'browser_probe.py '+backend+option):

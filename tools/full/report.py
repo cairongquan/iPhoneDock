@@ -10,9 +10,9 @@ def workspace_ok(result,display='Xvfb'):
             and 5<=result.get('distinct',0)<=6)
 
 
-def browser_ok(result,agx):
-    return (result.get('display')=='Xvfb' and result.get('agx_open') is agx
-            and not result.get('error') and result.get('verified',0)>=60
+def browser_ok(result,agx,display='Xvfb'):
+    return (display in ('Xvfb','Xephyr') and result.get('display')==display and result.get('agx_open') is agx
+            and not result.get('error') and result.get('verified',0)>=120
             and result.get('samples')==6 and 5<=result.get('changing',0)<=6)
 
 
@@ -51,6 +51,12 @@ def summary(r):
     panel=r.get('panel_workspace',{})
     add('内屏 GPU 工作区',workspace_ok(panel,'X11'),panel.get('error') or
         (f"X11 窗口不同采样 {panel.get('distinct',0)}/{panel.get('samples',0)}" if panel else '未测'))
+    xfce=r.get('xfce',{})
+    add('内屏嵌套 XFCE',workspace_ok(xfce,'X11'),xfce.get('error') or
+        (f"xfwm4 与应用，变化采样 {xfce.get('distinct',0)}/6" if xfce else '未测'))
+    browser=xfce.get('browser',{})
+    add('嵌套 XFCE 继承 GPU 的 Firefox',workspace_ok(xfce,'X11') and browser_ok(browser,True,'Xephyr'),
+        '可见画布重绑，校验帧数 '+str(browser.get('verified',0)) if browser else '未测')
     w=r.get('workspace',{})
     add('GPU 工作区',workspace_ok(w),w.get('error') or
         f"隔离显示，外层窗口变化采样 {w.get('distinct',0)}/{w.get('samples',0)}")
@@ -59,7 +65,7 @@ def summary(r):
         ok=all(v.get('verified')==120 and v.get('target')==target and not v.get('error') for v in pair)
         ok=ok and 'llvmpipe' in pair[0].get('renderer','') and 'Apple A12' in pair[1].get('renderer','')
         add('GLES '+target,ok,'软件 / A12 校验帧数 '+ ' / '.join(str(v.get('verified',0)) for v in pair))
-    for suffix,label in [('', '默认画布'),('_compose','离屏合成')]:
+    for suffix,label in [('', '默认画布'),('_compose','离屏合成'),('_detached','未挂载合成'),('_rebind','可见画布重绑')]:
         for key,name in [('cpu','软件对照'),('agx','A12')]:
             b=r.get('browser_'+key+suffix,{})
             add('Firefox '+label+' '+name,browser_ok(b,key=='agx'),
