@@ -1,5 +1,7 @@
 # J210 当前状态 · v0.3.8
 
+第 214 轮 · `./iphonedock_test.sh online` 立即显示 USB 进度，连接限时 20 秒，连接失败保留旧结果。先见 DFU，后无 USB，实测 20.08 秒退出 1，未进入硬件测试。下一步在已启动 Debian 上验证 SSH 成功与整机测试衔接，再续第 213 轮。复核 `/usr/bin/python3 -B tools/full/test_full.py`、`node tools/check.mjs`。
+
 [第 213 轮实测与交接](docs/results/J210-XFCE-REBIND.md) · 可见画布重绑及嵌套 XFCE 继承通过，默认网页、登录桌面全局加速、硬解和内放仍阻塞。先跑 `./iphonedock_test.sh online`，再对照 GLES 顶点状态与菜单继承，核对 T8020 固件及功放保护。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_integration.py`。
 
 [前台实测与下一位 Agent 任务](docs/results/J210-PANEL-WEBGL.md) · 内屏工作区、原生 GLES 及 Firefox 离屏合成通过，默认 WebGL 第 3 帧失败。下一步在 `./iphonedock_test.sh online` 基线上单独比较未挂载 DOM 的画布，继续核对 AVD 和功放。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_integration.py`。
