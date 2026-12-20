@@ -1,0 +1,23 @@
+tools/perf/lab.sh
+  s_52ff9ef2847183::t_5a2a73b71cb487 28,42-45
+tools/perf/scene.py
+  s_52ff9ef2847183::t_d0eb03cd3f13da 13-25,75,160-166,168,210,219,221-223,288-290,299,301-303,305
+tools/perf/test_perf.py
+  s_52ff9ef2847183::t_80b0aea3b6bff4 11,15-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "17486a55ec7168ab5fea5257a63cd065aaaf6ccd",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
