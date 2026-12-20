@@ -34,7 +34,7 @@ def bundle():
         for codec in ('h264','hevc'):
             clip = Path('build/perf/clips')/(codec+'-1080p30.mkv')
             tar.add(clip,clip.name)
-        for name in ['perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
+        for name in ['full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
             path = Path('tools/'+name+'.py')
             tar.add(path,path.name)
     return out.getvalue()

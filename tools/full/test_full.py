@@ -8,6 +8,26 @@ import unittest
 
 
 class TestFull(unittest.TestCase):
+    def test_media(self):
+        from media_status import avdc,tx1a,resolve
+        header=bytes(0x400)+b'AVDc'+bytes([7])+bytes(251)
+        self.assertEqual(avdc(header),7)
+        self.assertIsNone(avdc(header[:-1]))
+        self.assertIsNone(avdc(bytes(0x500)))
+        with TemporaryDirectory() as root:
+            dt=Path(root)
+            (dt/'__symbols__').mkdir()
+            (dt/'__symbols__/mca').write_bytes(b'/soc/i2s@238400000\0')
+            mca=resolve(dt,'mca')
+            mca.mkdir(parents=True)
+            self.assertFalse(tx1a(mca,dt))
+            (dt/'phandle').write_bytes(bytes([0,0,0,121]))
+            (mca/'dma-names').write_bytes(b'tx1a\0')
+            (mca/'dmas').write_bytes(bytes([0,0,0,121,0,0,0,44]))
+            self.assertTrue(tx1a(mca,dt))
+            (mca/'dmas').write_bytes(bytes([0,0,0,121,0,0,0,45]))
+            self.assertFalse(tx1a(mca,dt))
+
     def test_overlap(self):
         import sys
         sys.path.insert(0,'tools/perf')

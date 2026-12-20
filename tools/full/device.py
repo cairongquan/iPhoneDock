@@ -38,8 +38,12 @@ def inventory():
     print('Bluetooth board', bench.read(bt/'brcm,board-type') or 'missing',
           'BCAL', (bt/'brcm,taurus-cal-blob').exists(),
           'HCI', len(list(Path('/sys/class/bluetooth').glob('hci*'))))
-    print('ALSA cards', len(cards), 'playback',len(list(Path('/dev/snd').glob('pcm*p'))),
-          'MCA DMA', any(bench.DT.glob('soc/mca@*/dmas')))
+    print('ALSA cards', len(cards), 'playback',len(list(Path('/dev/snd').glob('pcm*p'))))
+    import media_status
+    try:
+        print('J210 media', media_status.inventory())
+    except (OSError,ValueError) as error:
+        print('media binding check unavailable',type(error).__name__)
     print('Video',info['video'],'media', info['media_nodes'])
     print('AGX',info['render'],'pstate cap',bench.read(Path('/sys/module/agx/parameters/max_pstate')))
     print('CPU peak', 'PASS' if cpu() else 'unconfirmed')
