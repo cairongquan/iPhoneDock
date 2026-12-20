@@ -1,0 +1,10 @@
+// J210 only. m1n1 uses bluetooth0 to supply device-specific calibration.
+/dts-v1/;
+/plugin/;
+&{/aliases} {
+    bluetooth0 = "/soc/pcie@610000000/pci@2,0/bluetooth@0,1";
+};
+&{/soc/pcie@610000000/pci@2,0/bluetooth@0,1} {
+    compatible = "pci14e4,5fa0";
+    brcm,board-type = "apple,meekoa";
+};
