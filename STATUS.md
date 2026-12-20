@@ -1,5 +1,7 @@
 # J210 当前状态 · v0.3.8
 
+[2026-12-20 · 普通引导复测](docs/results/J210-XORG-1220.md) · glamor 已禁用，软件窗口通过。复核 `grep -Ei "AccelMethod|glamor" /var/log/Xorg.0.log` 和 `node tools/check.mjs`。待机主确认触摸及单独 GFX 对照，旧 gpu 仍暂停。
+
 [2026-12-20 · P0 至 P2](docs/results/J210-P2-1220.md) · Xorg 配置已安装，未重启。下一次允许普通引导时检查 `grep -Ei "AccelMethod|glamor" /var/log/Xorg.0.log` 和 SSH。旧 gpu 仍停用，待验证 AGX 首次派发及 AVD 固件与子窗口。基础复核 `node tools/check.mjs`、`sh tools/launch/test.sh`、`python3 -B tools/perf/test_perf.py`。
 
 [2026-12-20 · 黑屏与硬解](docs/results/J210-AGX-1220.md) · **旧 gpu 入口已暂停**，下方旧启动建议失效。AGX 曾卡死，AVD 缺 T8020 匹配。下一步先验证禁用 Xorg glamor 的普通桌面，再安排 GFX 对照。复核 `sh tools/launch/test.sh`、`python3 tools/perf/test_perf.py` 和 `node tools/check.mjs`。
