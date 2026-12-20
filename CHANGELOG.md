@@ -1,5 +1,7 @@
 # 变更记录
 
+[2026-12-20 · GFX 实测](docs/results/J210-GFX-READBACK.md) · 桌面正常，首次清屏读回时 AGX 超时。本次引导停止提交。下次干净 GFX 引导先查日志，再单测 scene.py --clear-sync。复核 `sh tools/launch/test.sh`、`node tools/check.mjs`。
+
 [2026-12-20 · GFX 对照](docs/results/J210-GFX-TEST.md) · 机主确认普通桌面和触摸正常。下一步手动引导 `./iphonedock_test.sh gpu-test`，先查内核超时。回退 wifi-power，旧 gpu 仍暂停。复核 `sh tools/launch/test.sh` 和 `node tools/check.mjs`。
 
 [2026-12-20 · 普通引导复测](docs/results/J210-XORG-1220.md) · glamor 已禁用，软件窗口通过。复核 `grep -Ei "AccelMethod|glamor" /var/log/Xorg.0.log` 和 `node tools/check.mjs`。待机主确认触摸及单独 GFX 对照，旧 gpu 仍暂停。
