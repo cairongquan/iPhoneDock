@@ -11,7 +11,7 @@ cp tools/launch/dispatch tools/launch/proxy "$d/tools/launch"
 echo 'echo net' > "$d/tools/launch/share-usb"
 mock=$d/diagnostics/orchard-patched/orchard
 if "$d/iphonedock.sh" 2>/dev/null; then exit 1; fi
-printf '%s\n' '#!/bin/sh' 'echo "$*"' > "$mock"
+printf '%s\n' '#!/bin/sh' 'echo "${ORCHARD_DATA-unset}" > mock-data' 'echo "$*"' > "$mock"
 chmod +x "$mock"
 check() {
     entry=$1; log=$2; shift 2
@@ -26,6 +26,14 @@ check j210-wifi-test wifi-test "$b" wifi
 check j210-touch-v2 touch-v2 "$b" touch-v2
 check j210-smc-test smc-test "$b" smc
 check j210-touch-test touch-test "$b" touch
+mkdir -p "$d/diagnostics/orchard-data-gpu/devices/j210"
+: > "$d/diagnostics/orchard-data-gpu/devices/j210/boot.json"
+rm -f "$d/mock-data"
+if "$b" gpu 2>"$d/refusal"; then exit 1; fi
+grep -q '黑屏' "$d/refusal"
+test ! -e "$d/mock-data"
+ORCHARD_DATA=stale check j210-wifi-power wifi-power "$b" wifi-power
+test "$(cat "$d/mock-data")" = unset
 for script in "$a" "$b";do
     test "$("$script" --net)" = net
     "$script" --help >/dev/null

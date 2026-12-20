@@ -4,7 +4,8 @@ set -eu
 umask 077
 usage() {
     echo '正式 ./iphonedock.sh [--net]
-调试 ./iphonedock_test.sh [wifi-power|wifi|touch-v2|smc|touch|--net]
+调试 ./iphonedock_test.sh [wifi-power|wifi|touch-v2|smc|touch|gpu|--net]
+gpu 已暂停（上次 AGX 卡死）。普通对照项为 wifi-power。
 --net 仅共享网络，不启动设备。'
 }
 mode=$1
@@ -14,6 +15,7 @@ case "${1-default}" in
     --help|-h) usage; exit 0 ;;
     --net) exec sh tools/launch/share-usb ;;
 esac
+unset ORCHARD_DATA
 case "$mode:$#:${1-}" in
     stable:0:) name=正式; entry=debian-22a31a18-7.3.0-rc1-orchard-apple-16k; id=relaunch ;;
     debug:0:|debug:1:wifi-power) name=无线供电调试; entry=j210-wifi-power; id=wifi-power ;;
@@ -21,6 +23,9 @@ case "$mode:$#:${1-}" in
     debug:1:touch-v2) name=调试; entry=j210-touch-v2; id=touch-v2 ;;
     debug:1:smc) name=调试; entry=j210-smc-test; id=smc-test ;;
     debug:1:touch) name=调试; entry=j210-touch-test; id=touch-test ;;
+    debug:1:gpu)
+        echo '上次 AGX 卡死并出现黑屏。已停止，未启动设备。' >&2
+        exit 2 ;;
     *) usage >&2; exit 2 ;;
 esac
 launcher=diagnostics/orchard-patched/orchard
