@@ -33,6 +33,48 @@ class TestMeter(unittest.TestCase):
     def test_cpu(self):
         self.assertEqual(usage([(100,80),(5,0)],[(200,100),(5,0)]),[80,None])
 
+    def test_finger_events(self):
+        import ctypes as c
+        from orbit import Contact
+        contact=Contact()
+        event=(c.c_int*16)()
+        def feed(kind,finger,x):
+            event[0]=kind
+            c.cast(event,c.POINTER(c.c_int64))[2]=finger
+            c.cast(event,c.POINTER(c.c_float))[6]=x
+            contact.event(event)
+            return contact.consume()
+        self.assertEqual(feed(0x700,12,0),26)
+        self.assertEqual(feed(0x702,12,.75),600)
+        self.assertEqual(feed(0x700,99,.1),600)
+        self.assertEqual(feed(0x701,99,.1),600)
+        self.assertEqual(feed(0x702,12,1),774)
+        self.assertEqual(feed(0x701,12,0),774)
+        self.assertIsNone(feed(0x702,12,.5))
+        self.assertEqual(feed(0x700,12,.5),400)
+        event[0],event[3]=0x200,13
+        contact.event(event)
+        self.assertIsNone(contact.consume())
+
+    def test_mouse_and_emulation(self):
+        import ctypes as c
+        from orbit import Contact
+        contact=Contact()
+        event=(c.c_int*16)()
+        event[0],event[3],event[4],event[5]=0x401,-1,1,300
+        contact.event(event)
+        self.assertIsNone(contact.consume())
+        event[3]=0
+        contact.event(event)
+        self.assertEqual(contact.consume(),300)
+        event[0],event[5]=0x400,660
+        contact.event(event)
+        self.assertEqual(contact.consume(),660)
+        event[0]=0x402
+        contact.event(event)
+        self.assertEqual(contact.consume(),660)
+        self.assertIsNone(contact.consume())
+
     def test_menu(self):
         self.assertNotIn('gpu-session',desktop(False))
         self.assertIn('gpu-session.py run',desktop(True))

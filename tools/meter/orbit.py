@@ -9,7 +9,57 @@ import sys
 import time
 
 
+class Contact:
+    """Track one SDL contact in window coordinates. Never take over a second finger."""
+    def __init__(self):
+        self.owner=None
+        self.x=None
+
+    def update(self,kind,owner,x):
+        if kind=='cancel':
+            self.owner=self.x=None
+        elif kind=='down' and self.owner is None:
+            self.owner=owner
+        elif owner!=self.owner or self.owner is None:
+            return
+        if self.owner is not None:
+            if kind=='up':
+                self.owner=None
+            elif math.isfinite(x):
+                self.x=max(26,min(774,x))
+
+    def consume(self):
+        value=self.x
+        if self.owner is None:
+            self.x=None
+        return value
+
+    def event(self,event):
+        kind=event[0]
+        if kind in (0x700,0x701,0x702):
+            finger=c.cast(event,c.POINTER(c.c_int64))[2]
+            x=c.cast(event,c.POINTER(c.c_float))[6]
+            self.update(('down','up','move')[kind-0x700],('finger',finger),x*800)
+        elif kind in (0x400,0x401,0x402) and event[3]!=-1:
+            if kind==0x400 or event[4]&255==1:
+                self.update(('move','down','up')[kind-0x400],'mouse',event[5])
+        elif kind==0x200 and event[3]&255 in (2,7,13):
+            self.update('cancel',None,0)
+
+
+def prefer_performance_cores():
+    # Apply only to this game before SDL creates its workers. Never expand the cpuset.
+    try:
+        policy=Path('/sys/devices/system/cpu/cpufreq/policy0/related_cpus')
+        cores=set(map(int,policy.read_text().split()))
+        if cores=={0,5} and cores<=os.sched_getaffinity(0):
+            os.sched_setaffinity(0,cores)
+    except (AttributeError,OSError,ValueError):
+        pass
+
+
 def run(demo):
+    prefer_performance_cores()
     s=c.CDLL('libSDL2-2.0.so.0')
     i,p,b,f=c.c_int,c.c_void_p,c.c_char_p,c.c_float
     def bind(name,result,*args):
@@ -35,7 +85,7 @@ def run(demo):
     title=bind('SetWindowTitle',None,p,b)
     poll=bind('PollEvent',i,p)
     keys=bind('GetKeyboardState',c.POINTER(c.c_ubyte),p)(None)
-    mouse=bind('GetMouseState',i,p,p)
+    contact=Contact()
     clear=bind('RenderClear',i,p)
     bind('SetRenderDrawColor',i,p,i,i,i,i)(renderer,8,13,35,255)
     present=bind('RenderPresent',None,p)
@@ -60,7 +110,7 @@ def run(demo):
     stars=[(rng.randrange(800),rng.randrange(600),rng.choice([1,1,2,3])) for _ in range(100)]
     gates=[[rng.randrange(140,660),-220*j,False] for j in range(4)]
     event=(i*16)()
-    x=i()
+    intervals=[]
     ship=target=400
     score=miss=frames=n=0
     stamp=Path('/run/user')/str(os.getuid())/'j210-game.fps'
@@ -69,17 +119,21 @@ def run(demo):
     costs=[]
     while True:
         now=time.monotonic()
+        if demo and now-start>2:
+            intervals.append((now-last)*1000)
         dt=min(.05,now-last)
         last=now
         while poll(event):
+            contact.event(event)
             if event[0]==256 or (event[0]==512 and event[3]&255==14):
                 return
         if keys[41] or (demo and now-start>=30):
             break
+        direct=contact.consume()
         if demo:
             target=min((g for g in gates if g[1]<525),key=lambda g:525-g[1])[0]
-        elif mouse(c.byref(x),None)&1:
-            target=x.value
+        elif direct is not None:
+            ship=target=direct
         elif keys[79] or keys[80]:
             target+=dt*560*(keys[79]-keys[80])
         target=max(22,min(778,target))
@@ -138,6 +192,11 @@ def run(demo):
             frames=0
             base=now
         time.sleep(max(0,1/60-(time.monotonic()-now)))
+    if len(intervals)>1:
+        q=statistics.quantiles(intervals,n=100,method='inclusive')
+        print('Frame intervals: %.2f FPS, P95 %.2f ms, P99 %.2f ms, >33.33 ms %.2f%%' %
+              (1000/statistics.mean(intervals),q[94],q[98],
+               100*sum(t>1000/30 for t in intervals)/len(intervals)))
     if costs:
         print('mean/min/max',statistics.mean(costs),min(costs),max(costs))
 
