@@ -1,0 +1,28 @@
+tools/full/report.py
+  s_52ff9ef2847183::t_af10f9b71f3dea 69
+  s_52ff9ef2847183::t_9ededa632689f5 68
+tools/full/browser_probe.py
+  s_52ff9ef2847183::t_65566b318bc8f3 76
+tools/full/run.py
+  s_52ff9ef2847183::t_9ebd360a7fd7c4 270-271
+tools/full/test_integration.py
+  s_52ff9ef2847183::t_17309b25f8275b 49-50,52-53
+tools/full/webgl.html
+  s_52ff9ef2847183::t_7a6e3704aef55e 38-39,44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "0ddf75239ea671b0f3685ff1ef10ac4914a4eabb",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
