@@ -1,8 +1,8 @@
 # J210 图形、视频与 CPU 离线验证
 
-2026-12-18 · Codex · iPad mini 5 Wi-Fi 64 GB · A12 T8020 · [工具](../../tools/perf/bench.py) · [先前图形研究](J210-GRAPHICS-FEASIBILITY.md)
+2026-12-18 · Codex · iPad mini 5 Wi-Fi 64 GB · A12 T8020 · [工具](../../tools/perf/bench.py) · [先前图形研究](J210-GRAPHICS-FEASIBILITY.md) · [真机对照](J210-PERF-ONDEVICE-2026-12-18.md)
 
-**没有接机，未改变启动项、内核、频率、供电或验收状态。** 本轮复核启动材料和驱动接口，准备可对照的负载。真机帧率、功耗、温度、AGX 和 AVD 均待测。声音另见[音频报告](J210-AV-OFFLINE.md)。
+**离线部分没有接机。** 同日真机已完成 P0，并准备带 GFX 的本地 Orchard data。AGX render 与 asahi 仍未验收。见[真机对照](J210-PERF-ONDEVICE-2026-12-18.md)与[GPU 适配](J210-GPU.md)。声音另见[音频报告](J210-AV-OFFLINE.md)。
 
 ## 追查过程
 

@@ -34,6 +34,8 @@
 
 [2026-12-20 · 黑屏与硬解](docs/results/J210-AGX-1220.md) · **旧 gpu 入口已暂停**，下方旧启动建议失效。AGX 曾卡死，AVD 缺 T8020 匹配。下一步先验证禁用 Xorg glamor 的普通桌面，再安排 GFX 对照。复核 `sh tools/launch/test.sh`、`python3 tools/perf/test_perf.py` 和 `node tools/check.mjs`。
 
+[2026-12-18 · GPU](docs/results/J210-GPU.md) · 启动：`./iphonedock_test.sh gpu`（GFX）。日常桌面已恢复 **XFCE**。乱会话时：`sh tools/gpu/install-desktop.sh`。
+
 [2026-12-18 · J210 性能与硬解离线验证](docs/results/J210-PERFORMANCE.md) · CPU、双路 EGL 对照、视频解码及浏览器掉帧测试已准备。下次先核实固件交接和设备节点。AGX、AVD 和真机性能未验收。
 
 [无线供电测试](docs/results/J210-WIFI-POWER.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认 j210-wifi-power，回退 `./iphonedock_test.sh touch-v2`。**内置 Wi-Fi 已通过 5 GHz 关联、独立 HTTPS、文件校验及 Firefox 实测**。下次复核冷启动自动连接、断线重连和休眠恢复。以下按版本保留历史结果。
@@ -130,15 +132,14 @@ node tools/check.mjs
 
 ## 下一项工作
 
+- [GPU](docs/results/J210-GPU.md)：用 `./iphonedock_test.sh gpu`。日常 XFCE；横屏易触发 simpledrm 黑屏，恢复脚本会钉竖屏。
 - [SMC 调查](docs/results/J210-SMC.md)已确认基本手指触摸。下一步经授权后用独立启动项验证重启保留，另测多点与唤醒。
-- 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
 
-1. 若当前 SSH 可用，下一步在这台已运行的 XFCE 桌面上比较 CPU 软件渲染与 GPU 路径。先记录 `/dev/dri`、实际渲染器、CPU 占用、帧时间和温度。`/dev/dri/card0` 存在不能单独证明硬件加速。对照 [图形复核](docs/results/J210-GRAPHICS-FEASIBILITY.md) 和总计划的 G1 到 G6。
-2. 触控、外屏、充电、Wi-Fi 和独立启动另验。独立启动仍要先取得 DFU 和引导板操作确认。
-3. USB 网卡 DHCP 自动配址尚未通过。拔插后仍要检查主机地址。
-4. 上游 mini 5 启动日志追溯、模块索引和恢复材料可离线补，但不要压过当前真机图形对照。
-5. 系统重新起来之前，先按上面的完整启动步骤恢复已安装 Debian。GPU 对照排在这之后。
-6. 项目版本保持 v0.3.5，除非机主要求提升版本。普通文档更新提交后按 [推送规则](docs/PUSH.md) 同步，不打新版本标签。
+1. GPU：优先可靠读回与桌面合成；再测 XFCE/Firefox/WebGL。禁止热解绑。
+2. 软件视频：1080p60 软解吞吐已测；Firefox 实播掉帧仍可补。
+3. 触控重启保留、外屏、充电和独立启动另验。
+4. USB 网卡 DHCP 仍未通过；本轮 SSH 曾改走 Wi-Fi `192.168.2.56`。
+5. 项目版本保持 v0.3.8，除非机主要求提升。
 
 ## 不要做
 

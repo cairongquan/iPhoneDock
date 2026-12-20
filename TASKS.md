@@ -34,6 +34,8 @@
 
 [2026-12-20 · 黑屏与硬解](docs/results/J210-AGX-1220.md) · **旧 gpu 入口已暂停**，下方旧启动建议失效。AGX 曾卡死，AVD 缺 T8020 匹配。下一步先验证禁用 Xorg glamor 的普通桌面，再安排 GFX 对照。复核 `sh tools/launch/test.sh`、`python3 tools/perf/test_perf.py` 和 `node tools/check.mjs`。
 
+[2026-12-18 · 真机 P0/P1](docs/results/J210-PERF-ONDEVICE-2026-12-18.md) · P0 通过；GFX data 与 `iphonedock_test.sh gpu` 已备。AGX/asahi 未验收。
+
 [2026-12-18 · J210 性能与硬解离线验证](docs/results/J210-PERFORMANCE.md) · CPU、双路 EGL 对照、视频解码及浏览器掉帧测试已准备。下次先核实固件交接和设备节点。AGX、AVD 和真机性能未验收。
 
 [无线供电测试](docs/results/J210-WIFI-POWER.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认 j210-wifi-power，回退 `./iphonedock_test.sh touch-v2`。**内置 Wi-Fi 已通过 5 GHz 关联、独立 HTTPS、文件校验及 Firefox 实测**。下次复核冷启动自动连接、断线重连和休眠恢复。以下按版本保留历史结果。
@@ -79,10 +81,14 @@
 - [SMC 调查](docs/results/J210-SMC.md)已确认基本手指触摸。下一步经授权后用独立启动项验证重启保留，另测多点与唤醒。
 - 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
 
-- [ ] 系统起来后，若 SSH 不通，先只读核对 USB 产品和网卡地址。主机停在链路本地地址时，先恢复静态地址，再测登录。
-- [ ] T08 在真机 XFCE 重新起来后，对比 CPU 软件渲染与 GPU。记录渲染节点、实际渲染器、CPU 占用、帧时间和温度。按[图形复核](docs/results/J210-GRAPHICS-FEASIBILITY.md)和[总计划](iPhoneDock.md)推进 G1 到 G6。
-- [ ] T08 分别测内屏刷新、桌面合成、应用、内存、持续负载及温控。`/dev/dri` 存在不能单独提升 GPU 状态。
-- [ ] 单独核验 USB 网卡 DHCP 自动配址。拔插后的主机地址恢复仍要复查。
+- [x] T08 P0：六核/2P4E/频率、llvmpipe、软渲 FPS、1080p60 软解吞吐、短测温控。见[真机报告](docs/results/J210-PERF-ONDEVICE-2026-12-18.md)。
+- [x] T08 P1.1–1.6 内核与离屏：GFX 启动后 segment-ranges、`renderD128`、`agx`、20g81；GBM 离屏 `agx_candidate`（G11P）。见[GPU](docs/results/J210-GPU.md)。
+- [x] T08 `./iphonedock_test.sh gpu`（GFX）；日常桌面恢复为 XFCE（非裸 labwc 终端）。
+- [x] T08 Firefox/WebGL（Wayland 试验）：`hw_ok`，映射 `renderD128`。
+- [ ] T08 修复 GLES→simpledrm 黑屏与读回；正式 AGX 整屏合成。
+- [ ] T08 Firefox `playback.html`；AVD 硬解。
+- [ ] T08 持续负载及温控。
+- [ ] 单独核验 USB 网卡 DHCP 自动配址。
 
 ## 后续专项
 

@@ -34,6 +34,8 @@
 
 [2026-12-20 · 黑屏与硬解](docs/results/J210-AGX-1220.md) · **旧 gpu 入口已暂停**，下方旧启动建议失效。AGX 曾卡死，AVD 缺 T8020 匹配。下一步先验证禁用 Xorg glamor 的普通桌面，再安排 GFX 对照。复核 `sh tools/launch/test.sh`、`python3 tools/perf/test_perf.py` 和 `node tools/check.mjs`。
 
+[2026-12-18 · GPU](docs/results/J210-GPU.md) · `./iphonedock_test.sh gpu` + 日常 XFCE 已恢复。GLES 整屏合成/读回仍未过。
+
 [2026-12-18 · J210 性能与硬解离线验证](docs/results/J210-PERFORMANCE.md) · CPU、双路 EGL 对照、视频解码及浏览器掉帧测试已准备。下次先核实固件交接和设备节点。AGX、AVD 和真机性能未验收。
 
 [无线供电测试](docs/results/J210-WIFI-POWER.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认 j210-wifi-power，回退 `./iphonedock_test.sh touch-v2`。**内置 Wi-Fi 已通过 5 GHz 关联、独立 HTTPS、文件校验及 Firefox 实测**。下次复核冷启动自动连接、断线重连和休眠恢复。以下按版本保留历史结果。
@@ -71,9 +73,8 @@
 
 ## 当前阻塞与下一步
 
+- [GPU](docs/results/J210-GPU.md)：GFX 启动与 XFCE 日常桌面可用。阻塞仍是 GLES 整屏呈现/读回。
 - [SMC 调查](docs/results/J210-SMC.md)已确认基本手指触摸。下一步经授权后用独立启动项验证重启保留，另测多点与唤醒。
 - 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
 
-Debian 已整盘写入，并曾再次启动到内屏 XFCE。M1 已通过 USB 网络 SSH 登录和会话重连。M2 已通过内屏 XFCE、终端命令和窗口刷新。当时为软件渲染，输入来源为 SSH，触控不可用。启动仍需 Mac、DFU 和引导板。
-
-2026-12-17 再次启动在 m1n1 代理超时处停下，未见 Debian 启动命令。当时 Mac 识别为 J210 已完成入口的 DFU，引导板也在。进度交接见 [HANDOFF](HANDOFF.md)。后续已恢复桌面。触控、外屏和独立启动另验。
+Debian 已整盘写入，并曾再次启动到内屏 XFCE。M1 已通过 USB 网络 SSH 登录和会话重连。M2 已通过内屏 XFCE、终端命令和窗口刷新。X11/XFCE 仍为 llvmpipe；GBM/Wayland/labwc 路径已见 G11P。启动仍需 Mac、DFU 和引导板。触控基本可用。外屏、读回验收、AVD 和独立启动另验。

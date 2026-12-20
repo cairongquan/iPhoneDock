@@ -197,6 +197,14 @@
 | 186 · 2026-12-18 | 能否发挥 A12 的 CPU 和 GPU 来改善视频体验 | 离线确认 J210 原厂 avd-version 为 2，与 T8027 有共同点，所查 AVD2 无 T8020 匹配。iPad 8 有 GPU 桌面和满载降速记录。未测真机帧率或改系统。 | [同芯片参考](https://github.com/OrchardLinux/orchard/blob/main/docs/devices/j171a.md) · [AVD2](https://github.com/OrchardLinux/linux/blob/189dc4e4c75b911aa3a927b86d360fd8c15bf166/drivers/media/platform/apple/avd2/avd-drv.c) |
 | 187 · 2026-12-18 | A12 与桌面处理器及显卡对比 | 公开基准中单核接近 i3-8100，多核低于 i5-6500。Wild Life Extreme 个别成绩接近 UHD 730，不能外推为 Debian 实测。未改实机。 | [CPU](https://browser.geekbench.com/ios_devices/59) · [A12](https://nanoreview.net/en/soc/apple-a12-bionic) · [UHD 730](https://www.3dmark.com/wl/109919) |
 | 188 · 2026-12-18 | 离线推进 GPU 与硬解，准备性能测试并同步 GitHub | 审计固件交接和 AVD2 资源缺口，新增 CPU、EGL、视频及浏览器对照。虚拟机软件渲染与 Mac 六段软解完成，硬解无设备符合预期。未接机。 | [过程和结果](../results/J210-PERFORMANCE.md) · c98563c |
+| 189 · 2026-12-18 | 已启动 Linux，要求跑 GPU bench 并验证后续清单 | 真机清单：GPU/mbox disabled，无 segment-ranges/asahi/render。`--cpu --gpu` 两次 llvmpipe ≈16 fps。视频项缺工具与节点。未启用 GPU。 | [真机报告](../results/J210-PERF-ONDEVICE-2026-12-18.md) |
+| 190 · 2026-12-18 | 要求按 P0/P1 把 GPU 全部适配好 | P0 测全：2P4E、频率正常、llvmpipe、1080p60 软解 5–6×。P1：确认缺 GFX 交接；落地 tools/gpu 与 `iphonedock_test.sh gpu`。未 DFU。 | [GPU](../results/J210-GPU.md) |
+| 191 · 2026-12-18 | 继续 | 补齐 GPU 工具测试、dispatch gpu 入口、真机/交接文档；data 已生成在忽略目录。等 DFU 确认。 | [GPU](../results/J210-GPU.md) |
+| 192 · 2026-12-18 | 确认 DFU，自行 gpu 启动 | 材料就绪，要求用 `./iphonedock_test.sh gpu`。 | [GPU](../results/J210-GPU.md) |
+| 193 · 2026-12-18 | 已到桌面 | GFX 成功：20g81、`renderD128`、离屏 G11P。装 Mesa 26.1 asahi。读回黑；XFCE 仍 llvmpipe。更新 scene GBM 路径与报告。 | [GPU](../results/J210-GPU.md) |
+| 194 · 2026-12-18 | 全部都做 | Orchard Mesa 因 glibc 2.43 放弃。labwc DRM 内屏 G11P@60；Firefox WebGL `hw_ok`+`renderD128`。读回仍黑；XFCE 仍 llvmpipe；已恢复 lightdm。 | [GPU](../results/J210-GPU.md) |
+| 195 · 2026-12-18 | 黑屏要完全弄好 GPU，给 test 启动命令 | GLES 合成致黑屏；改默认 labwc+pixman 可见，客户端仍 G11P。禁 lightdm，加 `agx-desktop` 与 `install-desktop.sh`。启动：`./iphonedock_test.sh gpu`。 | [GPU](../results/J210-GPU.md) |
+| 196 · 2026-12-18 | 只要终端不像以前桌面，修好并 gpu 启动 | 裸 labwc 只开了终端。已停 `agx-desktop`、恢复 lightdm+XFCE；`install-desktop.sh` 改为恢复 XFCE。 | [GPU](../results/J210-GPU.md) |
 | 197 · 2026-12-20 | GPU 启动黑屏，授权使用已启动的 iPad | USB SSH 复核四次 GFX 启动，三次 AGX 超时。暂停旧入口，新增像素和 AVD 检查。实机两轮软解完整，GPU、硬解未通过。 | [复核](../results/J210-AGX-1220.md) · 3d3aebc、e30fced |
 | 198 · 2026-12-20 | 允许安装 Xorg 配置，保持会话推进到 P2 | 回读通过，未重启。AGX 重建基线代码段一致，软件 X11 离屏验证通过，窗口失败。AVD 禁用拓扑与码流解析通过，硬件未验收。 | [复核](../results/J210-P2-1220.md) · efc4fab、901c6df |
 | 199 · 2026-12-20 | 下一次启动命令 | 核对 wifi-power 普通对照入口，先验 Xorg，gpu 保持停用。仅讨论，未改代码、未操作设备。 | [复核](../results/J210-P2-1220.md) |
