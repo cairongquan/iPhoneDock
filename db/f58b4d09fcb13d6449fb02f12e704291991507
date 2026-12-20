@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_52ff9ef2847183::t_ea7e2d03a55267 3-4
+HANDOFF.md
+  s_52ff9ef2847183::t_ae15b600f8fe33 3-4
+STATUS.md
+  s_52ff9ef2847183::t_7f13ceae9fe647 3-4
+TASKS.md
+  s_52ff9ef2847183::t_28a4ee44163750 3-4
+docs/history/README.md
+  s_52ff9ef2847183::t_931bff42b0a2f5 218
+docs/results/J210-VAO.md
+  s_52ff9ef2847183::t_bfb5dba3411bd2 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "dbf58b4d09fcb13d6449fb02f12e704291991507",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
