@@ -1,5 +1,7 @@
 # J210 接手指南 · v0.3.8
 
+[在线整合](docs/results/J210-ONLINE.md) · 已开机用 `./iphonedock_test.sh online`。Xwayland 工作区隔离显示通过，待实屏。下一步对比 Firefox 第 3 帧与 GLES，继续核对 AVD 固件及功放支持。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_integration.py`。
+
 [2026-12-20 · 应用加速与媒体](docs/results/J210-SESSION-MEDIA.md) · A12 GPU 用户入口已装，GLX 连续测试与横屏通过。下一步查 Wayland EGL 静帧、T8020 AVD 固件与双 MAX98728 保护参数。默认 XFCE 不变。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_full.py`。
 
 [2026-12-20 · J210 实机](docs/results/J210-FULL-NATIVE.md) · full 已引导。A12 Vulkan 与六进程 CPU 并发，1536×2048 连续 24 帧及末帧窗口通过。蓝牙已上电，授权安装两包后 A2DP 双向服务已注册，待配对实播。保留软件桌面，下一步查内置声卡和硬解节点、持续负载。复核 `node tools/check.mjs`、`/usr/bin/python3 -B tools/full/test_full.py`。
