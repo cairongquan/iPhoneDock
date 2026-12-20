@@ -1,0 +1,24 @@
+# Only connect via a single directly attached Debian USB network interface.
+iface=$(ioreg -p IOService -w0 | awk '
+ /Debian GNU\/Linux@/ {left=24}
+ left>0 && /AppleUSBNCMData/ {ncm=1}
+ left>0 && ncm && /<class IOEthernetInterface/ {
+    for(i=1;i<=NF;i++) if ($i ~ /^en[0-9]+$/) print $i
+    left=0
+ }
+ left>0 {left--}')
+if ! printf '%s\n' "$iface" | awk 'NR!=1 || !/^en[0-9]+$/ {exit 1}'; then
+    echo '未找到唯一的 Debian USB 网卡，请确认数据线及设备状态。' >&2
+    exit 1
+fi
+host=172.16.42.1
+if [ "$(route -n get "$host" 2>/dev/null | awk '/interface:/ {print $2}')" != "$iface" ]; then
+    ping6 -c 1 -I "$iface" "ff02::1%$iface" >/dev/null 2>&1 || true
+    host=$(ndp -an | awk -v dev="$iface" '$1 ~ /^fe80:/ && $3==dev && !/permanent|incomplete/ {print $1}')
+    case "$host" in
+        *[!a-zA-Z0-9:%]*|'') echo '无法确认唯一 USB 邻居' >&2; exit 1 ;;
+        fe80:*%"$iface") ;;
+        *) exit 1 ;;
+    esac
+fi
+printf "%s\n" "$host"

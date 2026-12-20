@@ -1,0 +1,49 @@
+"""Repository-only guards. Optional install simulation with local inputs."""
+import run
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from runpy import run_path
+from unittest.mock import patch
+import unittest
+
+
+class TestFull(unittest.TestCase):
+    def test_log(self):
+        good = 'GPU firmware 20g81\nagx 206400000.gpu: firmware up\n'
+        self.assertTrue(run.healthy(good))
+        self.assertFalse(run.healthy(''))
+        for error in ('GPU wedged','render stuck in its TA job','dart fault','agx gpu: panic'):
+            self.assertFalse(run.healthy(good+error))
+
+    @unittest.skipUnless(Path('build/full/j210-full.dtb').exists() and
+                         Path('build/tablet/radio-candidates').exists(),'private cache absent')
+    def test_install(self):
+        prepare = run_path('tools/peripherals/install-full.py')['prepare']
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folders = ['loader/entries','j210-wifi-power','firmware','stage']
+            for folder in folders:
+                (root/folder).mkdir(parents=True)
+            for p in Path('build/tablet/radio-candidates').glob('brcmbt4377b2-apple,meekoa-m.*'):
+                (root/'stage'/p.name).write_bytes(p.read_bytes())
+            (root/'stage/j210-full.dtb').write_bytes(Path('build/full/j210-full.dtb').read_bytes())
+            (root/'j210-wifi-power/t8020-j210.dtb').write_bytes(Path('build/touch/j210-wifi-power.dtb').read_bytes())
+            (root/'loader/loader.conf').write_text('default debian-22a31a18-*\n')
+            source = root/'loader/entries/j210-wifi-power.conf'
+            config = 'title Debian j210-wifi-power\ndevicetree /j210-wifi-power/t8020-j210.dtb\n'
+            source.write_text(config)
+            args = (root,root/'firmware',root/'stage')
+            prepare(*args,False)
+            with patch('os.sync',side_effect=OSError),self.assertRaises(OSError):
+                prepare(*args,True)
+            self.assertFalse(list((root/'firmware').iterdir()))
+            with patch('os.sync'):
+                prepare(*args,True)
+            self.assertEqual(source.read_text(),config)
+            self.assertEqual((root/'loader/entries/j210-full.conf').read_text(),config.replace('wifi-power','full'))
+            with self.assertRaises(ValueError):
+                prepare(*args,True)
+
+
+if __name__=='__main__':
+    unittest.main()

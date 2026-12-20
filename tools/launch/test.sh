@@ -58,6 +58,14 @@ test "$rc" = 3
 grep -q '未核实' "$d/result"
 SEND_GFX=yes "$b" gpu-test > "$d/result"
 grep -q '已记录本次 GFX' "$d/result"
+mkdir -p "$d/tools/full"
+echo 'import sys; print("mode",sys.argv[1])' > "$d/tools/full/run.py"
+sed -e s/j210-wifi-power/j210-full/g -e s/launch-gpu-test/launch-full/g "$mock" > "$mock.new"
+cat "$mock.new" > "$mock"
+SEND_GFX=yes "$b" full > "$d/result"
+grep -q '^mode boot$' "$d/result"
+if "$b" full > "$d/result" 2>&1; then exit 1; fi
+if grep -q '^mode boot$' "$d/result"; then exit 1; fi
 stage_path=$(cat "$d/mock-data")
 case "$stage_path" in */diagnostics/gfx-test.*/data) ;; *) exit 1 ;; esac
 test ! -e "$stage_path"

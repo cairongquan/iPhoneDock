@@ -20,9 +20,6 @@ def matches(copy, data, w, h):
 
 
 def present(agx, window, linear=False):
-    import gi
-    gi.require_version('Gtk', '3.0')
-    from gi.repository import Gtk, Gdk, GdkPixbuf, GLib
     if agx and not scene._pick_render():
         return dict(error='no_agx_render_node')
     w, h = 160, 96
@@ -34,6 +31,13 @@ def present(agx, window, linear=False):
         return dict(result, error='unconfirmed_renderer')
     if len(set(data[1::4])) < 8 or any(abs(r-204)>3 for r in data[::4]):
         return dict(result, error='invalid_full_frame')
+    return display_frame(data, w, h, window, result)
+
+
+def display_frame(data, w, h, window, result):
+    import gi
+    gi.require_version('Gtk', '3.0')
+    from gi.repository import Gtk, Gdk, GdkPixbuf, GLib
     pix = GdkPixbuf.Pixbuf.new_from_bytes(GLib.Bytes.new(data), GdkPixbuf.Colorspace.RGB,
                                           True, 8, w, h, 4*w)
     if not window:
