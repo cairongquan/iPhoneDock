@@ -1,5 +1,7 @@
 # 变更记录
 
+[2026-12-20 · 黑屏与硬解](docs/results/J210-AGX-1220.md) · **旧 gpu 入口已暂停**，下方旧启动建议失效。AGX 曾卡死，AVD 缺 T8020 匹配。下一步先验证禁用 Xorg glamor 的普通桌面，再安排 GFX 对照。复核 `sh tools/launch/test.sh`、`python3 tools/perf/test_perf.py` 和 `node tools/check.mjs`。
+
 [2026-12-18 · J210 性能与硬解离线验证](docs/results/J210-PERFORMANCE.md) · CPU、双路 EGL 对照、视频解码及浏览器掉帧测试已准备。下次先核实固件交接和设备节点。AGX、AVD 和真机性能未验收。
 
 [无线供电测试](docs/results/J210-WIFI-POWER.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认 j210-wifi-power，回退 `./iphonedock_test.sh touch-v2`。**内置 Wi-Fi 已通过 5 GHz 关联、独立 HTTPS、文件校验及 Firefox 实测**。下次复核冷启动自动连接、断线重连和休眠恢复。以下按版本保留历史结果。

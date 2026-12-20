@@ -197,6 +197,7 @@
 | 186 · 2026-12-18 | 能否发挥 A12 的 CPU 和 GPU 来改善视频体验 | 离线确认 J210 原厂 avd-version 为 2，与 T8027 有共同点，所查 AVD2 无 T8020 匹配。iPad 8 有 GPU 桌面和满载降速记录。未测真机帧率或改系统。 | [同芯片参考](https://github.com/OrchardLinux/orchard/blob/main/docs/devices/j171a.md) · [AVD2](https://github.com/OrchardLinux/linux/blob/189dc4e4c75b911aa3a927b86d360fd8c15bf166/drivers/media/platform/apple/avd2/avd-drv.c) |
 | 187 · 2026-12-18 | A12 与桌面处理器及显卡对比 | 公开基准中单核接近 i3-8100，多核低于 i5-6500。Wild Life Extreme 个别成绩接近 UHD 730，不能外推为 Debian 实测。未改实机。 | [CPU](https://browser.geekbench.com/ios_devices/59) · [A12](https://nanoreview.net/en/soc/apple-a12-bionic) · [UHD 730](https://www.3dmark.com/wl/109919) |
 | 188 · 2026-12-18 | 离线推进 GPU 与硬解，准备性能测试并同步 GitHub | 审计固件交接和 AVD2 资源缺口，新增 CPU、EGL、视频及浏览器对照。虚拟机软件渲染与 Mac 六段软解完成，硬解无设备符合预期。未接机。 | [过程和结果](../results/J210-PERFORMANCE.md) · c98563c |
+| 197 · 2026-12-20 | GPU 启动黑屏，授权使用已启动的 iPad | USB SSH 复核四次 GFX 启动，三次 AGX 超时。暂停旧入口，新增像素和 AVD 检查。实机两轮软解完整，GPU、硬解未通过。 | [复核](../results/J210-AGX-1220.md) · 3d3aebc、e30fced |
 
 前 17 轮于 2026-12-14 按可见项目会话回填，编号为主题顺序。早期尚未建仓的文件编辑没有独立 Git 快照。后续按日期、序号、需求、答复、改动和验证追加。当前提交可用标签或 git log -- docs/history/README.md 定位，后续轮次可补前一轮哈希。纯讨论不必提升项目版本。
 
