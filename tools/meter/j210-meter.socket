@@ -1,0 +1,13 @@
+[Unit]
+Description=J210 GPU activity for the local desktop
+
+[Socket]
+ListenStream=/run/j210-meter.sock
+SocketMode=0600
+SocketUser=tablet
+Accept=yes
+MaxConnections=2
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

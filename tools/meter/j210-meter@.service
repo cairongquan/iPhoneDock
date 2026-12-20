@@ -1,0 +1,13 @@
+[Unit]
+Description=J210 AGX active time sampler
+
+[Service]
+ExecStart=/usr/bin/python3 -IB /usr/local/lib/j210-meter/collector.py
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+RestrictAddressFamilies=AF_UNIX
