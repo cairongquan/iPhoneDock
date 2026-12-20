@@ -1,0 +1,28 @@
+tools/perf/scene.py
+  s_52ff9ef2847183::t_56e62765a93c40 42,46,59,64,77,101,107-114,166-170,175-181,192-195,199-200,212-215,248-249
+  s_52ff9ef2847183::t_498805ab987149 62,265-270,273-274
+tools/perf/linear.py
+  s_52ff9ef2847183::t_56e62765a93c40 1-55
+tools/perf/test_perf.py
+  s_52ff9ef2847183::t_3f98eace6bae98 10,14-26
+tools/perf/lab.sh
+  s_52ff9ef2847183::t_200180ced9806a 27,40-42,44
+tools/perf/present.py
+  s_52ff9ef2847183::t_a0b07fb169907d 22,29,81,83-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "796a3e7fca2ef7b019d3afb8db80786c1ac6f217",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
