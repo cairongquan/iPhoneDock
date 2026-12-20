@@ -1,0 +1,23 @@
+tools/peripherals/build-full.sh
+  s_52ff9ef2847183::t_a8d3afa72f7394 1-21
+tools/peripherals/install-full.py
+  s_52ff9ef2847183::t_bc08dd58fc12e6 1-74
+tools/peripherals/j210-full.dtso
+  s_52ff9ef2847183::t_a8d3afa72f7394 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "9f9056f97f0479991dc6cebd4f06377cd0026432",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
