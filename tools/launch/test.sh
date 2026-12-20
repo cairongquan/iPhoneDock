@@ -32,6 +32,17 @@ rm -f "$d/mock-data"
 if "$b" gpu 2>"$d/refusal"; then exit 1; fi
 grep -q '黑屏' "$d/refusal"
 test ! -e "$d/mock-data"
+if "$a" gpu-test 2>/dev/null; then exit 1; fi
+cp tools/launch/gfx-data.mjs "$d/tools/launch/"
+if HOME="$d" "$b" gpu-test >/dev/null 2>&1; then exit 1; fi
+test ! -e "$d/mock-data"
+test -z "$(find "$d/diagnostics" -name 'gfx-test.*')"
+# Simulate a prepared cache without requiring firmware on a clean checkout.
+echo 'import {mkdirSync} from "node:fs"; mkdirSync(process.argv[2])' > "$d/tools/launch/gfx-data.mjs"
+check j210-wifi-power gpu-test "$b" gpu-test
+stage_path=$(cat "$d/mock-data")
+case "$stage_path" in */diagnostics/gfx-test.*/data) ;; *) exit 1 ;; esac
+test ! -e "$stage_path"
 ORCHARD_DATA=stale check j210-wifi-power wifi-power "$b" wifi-power
 test "$(cat "$d/mock-data")" = unset
 for script in "$a" "$b";do

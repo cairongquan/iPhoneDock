@@ -4,7 +4,8 @@ set -eu
 umask 077
 usage() {
     echo '正式 ./iphonedock.sh [--net]
-调试 ./iphonedock_test.sh [wifi-power|wifi|touch-v2|smc|touch|gpu|--net]
+调试 ./iphonedock_test.sh [wifi-power|wifi|touch-v2|smc|touch|gpu-test|gpu|--net]
+gpu-test 仅用于已验证 glamor 禁用后的 J210 固件对照，仍有黑屏风险。
 gpu 已暂停（上次 AGX 卡死）。普通对照项为 wifi-power。
 --net 仅共享网络，不启动设备。'
 }
@@ -23,6 +24,7 @@ case "$mode:$#:${1-}" in
     debug:1:touch-v2) name=调试; entry=j210-touch-v2; id=touch-v2 ;;
     debug:1:smc) name=调试; entry=j210-smc-test; id=smc-test ;;
     debug:1:touch) name=调试; entry=j210-touch-test; id=touch-test ;;
+    debug:1:gpu-test) name=GFX固件对照; entry=j210-wifi-power; id=gpu-test ;;
     debug:1:gpu)
         echo '上次 AGX 卡死并出现黑屏。已停止，未启动设备。' >&2
         exit 2 ;;
@@ -39,4 +41,13 @@ if [ -x /usr/sbin/scutil ]; then
 $(/usr/sbin/scutil --proxy 2>/dev/null || true)
 PROXY
 fi
-exec "$launcher" launch --entry "$entry" --wait 0 --log "$log"
+set -- "$launcher" launch --entry "$entry" --wait 0 --log "$log"
+if [ "$id" = gpu-test ]; then
+    stage=$(mktemp -d "$PWD/diagnostics/gfx-test.XXXXXXXX")
+    trap 'rm -rf "$stage"' EXIT
+    node tools/launch/gfx-data.mjs "$stage/data"
+    echo '实验可能黑屏。若 GPU 卡死，停止测试，下次用 wifi-power 恢复。'
+    ORCHARD_DATA="$stage/data" "$@"
+    exit 0
+fi
+exec "$@"
