@@ -1,0 +1,44 @@
+tools/full/device.py
+  s_52ff9ef2847183::t_5d5c460eafaa10 45
+tools/launch/test.sh
+  s_52ff9ef2847183::t_5d5c460eafaa10 65-66,70
+  s_52ff9ef2847183::t_0d6a0eba136878 67-69
+tools/full/browser_probe.py
+  s_52ff9ef2847183::t_eccc5ab912f21d 1-12,14-15,17-26,30-40,45-68
+  s_52ff9ef2847183::t_482eaec3e76376 13,16,27-29,41-44,69-72
+tools/launch/dispatch
+  s_52ff9ef2847183::t_5d5c460eafaa10 9,31
+  s_52ff9ef2847183::t_0d6a0eba136878 7-8,30
+tools/full/test_integration.py
+  s_52ff9ef2847183::t_2acc399e3e3f12 1-58
+tools/full/workspace.py
+  s_52ff9ef2847183::t_34fe0d57f10492 1-130
+tools/full/report.py
+  s_52ff9ef2847183::t_5d5c460eafaa10 1-12,19-53,58-73
+  s_52ff9ef2847183::t_482eaec3e76376 13-18,54-57
+tools/full/webgl.html
+  s_52ff9ef2847183::t_482eaec3e76376 9,12
+  s_52ff9ef2847183::t_eccc5ab912f21d 1-8,10-11,13-52
+tools/full/run.py
+  s_52ff9ef2847183::t_996463d54531de 197,199,201,203,205
+  s_52ff9ef2847183::t_482eaec3e76376 193-196,198,200,202,204,206
+  s_52ff9ef2847183::t_0d6a0eba136878 76,93-106,213,231-232
+  s_52ff9ef2847183::t_5d5c460eafaa10 1,4-7,30-32,41-45,75,82,114-119,123-124,126,132-133,139-141,143-153,155-157,159,162-164,166-172,174,178-192,207,224-230,233-238
+  s_52ff9ef2847183::t_eccc5ab912f21d 49-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "23617921a60e1d7aec2235b1cc91347b87375dc7",
+  "prompts": {},
+  "sessions": {
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
