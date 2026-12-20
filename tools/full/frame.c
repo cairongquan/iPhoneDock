@@ -6,7 +6,7 @@
 #include <unistd.h>
 #define CHECK(expr) do { if (!(expr)) { fprintf(stderr,"failed line %d: %s\n",__LINE__,#expr); exit(1); } } while(0)
 #define VK(expr) CHECK((expr)==VK_SUCCESS)
-enum { W=1536, H=2048, SIZE=W*H*4 };
+enum { SIZE=1536*2048*4 };
 static VkDevice d;
 static VkPhysicalDeviceMemoryProperties mem;
 
@@ -37,6 +37,9 @@ static VkShaderModule shader(const char *name) {
 
 int main(int argc,char **argv) {
     CHECK(argc==2);
+    const char *orientation=getenv("J210_LANDSCAPE");
+    int landscape=orientation && !strcmp(orientation,"1");
+    const int W=landscape ? 2048 : 1536, H=landscape ? 1536 : 2048;
     VkInstance inst;
     VK(vkCreateInstance(&(VkInstanceCreateInfo){VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,
         .pApplicationInfo=&(VkApplicationInfo){VK_STRUCTURE_TYPE_APPLICATION_INFO,.apiVersion=VK_API_VERSION_1_3}},NULL,&inst));

@@ -13,7 +13,7 @@ install = Path('diagnostics/j210-install')
 key = Path.home()/'Library/Caches/orchard/private/ssh/id_ed25519'
 known = Path('diagnostics/j210-ssh/known_hosts')
 pins = {
-    'frame':'a0511116a87400e8888842fb45ec65251288fe4a7712d70c099bfd152a4b06e7',
+    'frame':'fb98221d06eb098b17bd9c9a12a145d92c652215ae2f20d95cdabbd8e14cc100',
     'frag.spv':'38b7ca5db49fcfd18c7138d94c3e8eccbb425d3e7fcc808f6f276d2d8d82c572',
     'vert.spv':'6c616cd0cb6832037f57c63debbbe42583d4319d0bacbfc70363366157720c4e',
     'libvulkan_asahi.so':'dd76333965ad14f348cdbefc9e91dabea03c05d8c225480e8f604c9c796465c7',

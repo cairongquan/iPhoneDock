@@ -1,6 +1,7 @@
 """Unprivileged checks on J210. Stop the sequence on the first failure."""
 from pathlib import Path
 import json
+import re
 import os
 import subprocess
 import sys
@@ -77,8 +78,16 @@ def joint(env):
             p.wait()
 
 
+def dimensions(xrandr):
+    match = re.search(r'current (\d+) x (\d+),',xrandr)
+    if not match or sorted(map(int,match.groups())) != [1536,2048]:
+        raise ValueError('unsupported X11 size')
+    return tuple(map(int,match.groups()))
+
+
 def draw(mode):
-    env = dict(os.environ, MESA_SHADER_CACHE_DISABLE='true')
+    w,h = dimensions(subprocess.check_output(['xrandr','--current'],text=True))
+    env = dict(os.environ, MESA_SHADER_CACHE_DISABLE='true',J210_LANDSCAPE=str(int(w>h)))
     if mode == 'agx':
         info = bench.inventory()
         if not (cool() and info['j210']
@@ -99,7 +108,7 @@ def draw(mode):
     import present
     data = Path('frame.rgba').read_bytes()
     for window in (False,True):
-        report = present.display_frame(data,1536,2048,window,{},origin=(0,0))
+        report = present.display_frame(data,w,h,window,{},origin=(0,0))
         print(mode, report)
         if 'error' in report:
             raise SystemExit(1)

@@ -28,6 +28,15 @@ class TestFull(unittest.TestCase):
             (mca/'dmas').write_bytes(bytes([0,0,0,121,0,0,0,45]))
             self.assertFalse(tx1a(mca,dt))
 
+    def test_dimensions(self):
+        import sys
+        sys.path.insert(0,'tools/perf')
+        from device import dimensions
+        for w,h in [(1536,2048),(2048,1536)]:
+            self.assertEqual(dimensions(f'Screen 0: current {w} x {h}, maximum 4096 x 4096'),(w,h))
+        with self.assertRaises(ValueError):
+            dimensions('current 1024 x 768,')
+
     def test_overlap(self):
         import sys
         sys.path.insert(0,'tools/perf')
