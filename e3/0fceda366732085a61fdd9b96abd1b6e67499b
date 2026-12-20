@@ -1,0 +1,37 @@
+tools/perf/test_perf.py
+  s_52ff9ef2847183::t_754a822cb18cd7 19,24-49
+  s_52ff9ef2847183::t_230d2b2c5e341d 50
+tools/perf/bench.py
+  s_22255ef00a41eb::t_3fbd70f22bfc45 113-115
+  s_52ff9ef2847183::t_b502907300ee6e 138-142,148-157,169-170,225-227,250
+  s_22255ef00a41eb::t_0f16676b684d29 123-126
+  s_52ff9ef2847183::t_754a822cb18cd7 121-122
+tools/perf/scene.py
+  s_22255ef00a41eb::t_c076afba7b4dc2 1,13-25,27-28,31-64,66-105,107-109,112-153,159,174-199,201-208,212-217
+  s_52ff9ef2847183::t_78a763c0420b8d 106,110-111,154-158,160-173,200
+  s_22255ef00a41eb::t_7d4cfc04c1aa18 65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "e30fceda366732085a61fdd9b96abd1b6e67499b",
+  "prompts": {},
+  "sessions": {
+    "s_22255ef00a41eb": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d959f5f1-1dce-45cb-8120-e008a8a3e0bb",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_52ff9ef2847183": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2913d-b670-77d0-84f4-277cfad505c0",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
