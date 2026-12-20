@@ -1,5 +1,7 @@
 # J210 当前状态 · v0.3.8
 
+[2026-12-20 · GFX 对照](docs/results/J210-GFX-TEST.md) · 机主确认普通桌面和触摸正常。下一步手动引导 `./iphonedock_test.sh gpu-test`，先查内核超时。回退 wifi-power，旧 gpu 仍暂停。复核 `sh tools/launch/test.sh` 和 `node tools/check.mjs`。
+
 [2026-12-20 · 普通引导复测](docs/results/J210-XORG-1220.md) · glamor 已禁用，软件窗口通过。复核 `grep -Ei "AccelMethod|glamor" /var/log/Xorg.0.log` 和 `node tools/check.mjs`。待机主确认触摸及单独 GFX 对照，旧 gpu 仍暂停。
 
 [2026-12-20 · P0 至 P2](docs/results/J210-P2-1220.md) · Xorg 配置已安装，未重启。下一次允许普通引导时检查 `grep -Ei "AccelMethod|glamor" /var/log/Xorg.0.log` 和 SSH。旧 gpu 仍停用，待验证 AGX 首次派发及 AVD 固件与子窗口。基础复核 `node tools/check.mjs`、`sh tools/launch/test.sh`、`python3 -B tools/perf/test_perf.py`。
