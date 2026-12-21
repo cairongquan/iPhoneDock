@@ -8,6 +8,19 @@ import unittest
 
 
 class TestFull(unittest.TestCase):
+    @patch('login_probe.time.sleep')
+    @patch('login_probe.panel_env')
+    def test_panel_startup(self,env,sleep):
+        import login_probe
+        env.side_effect=[{}, {}, {'DISPLAY':':0'}]
+        self.assertEqual(login_probe.wait_panel(),{'DISPLAY':':0'})
+        self.assertEqual(sleep.call_count,2)
+        env.side_effect=None
+        env.return_value={}
+        sleep.reset_mock()
+        self.assertEqual(login_probe.wait_panel(),{})
+        self.assertEqual(sleep.call_count,30)
+
     def test_dma_entry(self):
         config=run_path('tools/peripherals/install-mca-tx.py')['config']
         base=('title Debian j210-full\nlinux /linux\ninitrd /initrd\n'

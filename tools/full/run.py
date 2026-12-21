@@ -180,10 +180,14 @@ def main(mode, result_path=None, ssh=None):
             results['surface']='内屏 X11'
             if ready:
                 try:
-                    results['login_gl']=run('python3 -B -',Path('tools/full/login_probe.py').read_bytes(),limit=12).strip()
+                    results['login_gl']=run('python3 -B -',Path('tools/full/login_probe.py').read_bytes(),limit=28).strip()
                 except subprocess.SubprocessError:
                     results['login_gl']='probe-failed'
                 print('XFCE panel GL',results['login_gl'])
+                if not foreground():
+                    results['foreground']=False
+                    print('面板探测期间前台会话改变，停止内屏测试。')
+                    return report.save(result_path,results)
                 ready=health()
         elif virtual:
             print('桌面不在前台，使用私有 Xvfb，跳过内屏验收')
