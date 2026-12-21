@@ -68,9 +68,14 @@ def speaker_route(dt,mca,sio,bus,aliases,devices=Path('/sys/bus/i2c/devices')):
         if reg in (0x39,0x3a):
             endpoints[reg]=child
     bound=set()
+    named=set()
     for dev in devices.glob('*-003[9a]'):
         if (dev/'driver').is_dir():
-            bound.add((dev/'of_node').resolve())
+            node=(dev/'of_node').resolve()
+            bound.add(node)
+            # Driver name is evidence of binding only, never proof of protection.
+            if re.fullmatch(r'(?:snd[-_]soc[-_])?max98728b?',(dev/'driver').resolve().name.lower()):
+                named.add(node)
     attached=sum(child.resolve() in bound for child in endpoints.values())
     cards=[f.parent for f in dt.glob('*/compatible')
            if b'apple,t8020-speakers' in read(f).split(b'\0')]
@@ -85,7 +90,8 @@ def speaker_route(dt,mca,sio,bus,aliases,devices=Path('/sys/bus/i2c/devices')):
                and read_raw(card/'codec/sound-dai')==b''.join(amps))
     return dict(nco1=nco1,shim44=len(shim)%32==0 and first==tx,
                 speaker_alias='apple,t8020-speakers' in aliases,speaker_nodes=len(cards),
-                route_matches_candidate=route,protection_requested=protected,amp_bound=attached)
+                route_matches_candidate=route,protection_requested=protected,amp_bound=attached,
+                max98728_bound=sum(child.resolve() in named for child in endpoints.values()))
 
 
 def audio_runtime(sys=Path('/sys'), cmdline=Path('/proc/cmdline')):

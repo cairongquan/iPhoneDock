@@ -48,9 +48,13 @@ def summary(r):
     if m.get('shim44') is False: blockers.append('缺 J210 SIO 44 配置')
     if m.get('speaker_nodes')==0: blockers.append('无 T8020 声卡节点')
     if 'amp_bound' in m: blockers.append(f"功放绑定 {m['amp_bound']}/2")
+    if 'max98728_bound' in m:
+        blockers.append(f"MAX98728 驱动名匹配 {m['max98728_bound']}/2")
+    if m.get('speaker_nodes') and not m.get('protection_requested'):
+        blockers.append('未确认声卡请求保护')
     if m.get('i2c2')=='disabled': blockers.append('I²C 2 关闭')
     if not m.get('max98728_alias'): blockers.append('未检出 MAX98728 别名')
-    add('内置扬声器',False,'，'.join(blockers+['未验证实播']))
+    add('内置扬声器',False,'，'.join(blockers+['未验证反馈限幅与实播']))
     add('MCA 发送路径配置',bool(m.get('mca')=='apple-mca' and m.get('sio')=='apple-sio-rtkit'
         and m.get('tx1a_44') and m.get('shim44') and m.get('sio44') in ('idle','busy')),
         '仅核对 tx1a → SIO 44 和配置记录，不代表播放')

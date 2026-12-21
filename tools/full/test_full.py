@@ -159,6 +159,18 @@ class TestFull(unittest.TestCase):
             self.assertTrue(r['nco1'] and r['shim44'] and r['route_matches_candidate'])
             self.assertEqual(r['amp_bound'],2)
             self.assertTrue(r['protection_requested'])
+            self.assertEqual(r['max98728_bound'],0)
+            driver=dt/'devices/12-003a/driver'
+            driver.rmdir()
+            (dt/'max98728').mkdir()
+            driver.symlink_to(dt/'max98728')
+            self.assertEqual(check()['max98728_bound'],1)
+            node=driver.parent/'of_node'
+            node.unlink()
+            node.symlink_to(dt/'other-bus')
+            self.assertEqual(check()['max98728_bound'],0)
+            node.unlink()
+            node.symlink_to(dt/'bus/left')
             (dt/'devices/12-0039/driver').rmdir()
             (dt/'sio/apple,dma-configs').write_bytes(pack(44,33,0,384,204,0,0,0))
             self.assertFalse(check()['shim44'])
