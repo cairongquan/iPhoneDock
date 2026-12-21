@@ -52,11 +52,13 @@ const rebind = location.hash === '#rebind'
 function draw() {
   // Reassert the existing layout after presentation. Do not re-upload geometry.
   if (rebind) gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0)
-  gl.uniform1f(shift,n%256)
+  // A one-step change fits the pixel tolerance and can hide a stale frame.
+  const offset=(17*n)%256
+  gl.uniform1f(shift,offset)
   gl.drawArrays(gl.TRIANGLES,0,3)
   gl.readPixels(16,128,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
   const error=gl.getError()
-  requireGL(!error && Math.abs(pixel[0]-((16+n)%256))<=1 &&
+  requireGL(!error && Math.abs(pixel[0]-((16+offset)%256))<=1 &&
     Math.abs(pixel[1]-64)<=1 && Math.abs(pixel[2]-153)<=1 && pixel[3]===255, 'gl-'+error+'-'+pixel.join('-'))
   if (compose) {
     output.drawImage(target,0,0)
