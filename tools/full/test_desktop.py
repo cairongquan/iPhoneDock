@@ -31,9 +31,11 @@ class Desktop(unittest.TestCase):
     @patch('desktop.subprocess.run')
     def test_cold_login(self,command,sleep):
         command.side_effect=[CompletedProcess([],0,x.encode()) for x in
-                [json.dumps(MEDIA),'',ACTIVE,'null','A12',ACTIVE,json.dumps(LINKS),'xpresent',ACTIVE]]
+                [json.dumps(MEDIA),'',ACTIVE,'null','A12',ACTIVE,json.dumps(LINKS),'xpresent',ACTIVE,'glx-upload',ACTIVE]]
         info=desktop.inspect(['ssh'],True)
         self.assertTrue(info['foreground'])
+        self.assertEqual(info['xfwm'],'glx-upload')
+        self.assertEqual(command.call_args_list[-2].args[0][-1],'sh -s -- boot')
         self.assertEqual(info['gl'],'A12')
         sleep.assert_called_once_with(2)
 

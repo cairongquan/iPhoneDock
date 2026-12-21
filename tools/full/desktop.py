@@ -13,6 +13,8 @@ import report
 def preflight():
     if not (run.key.is_file() and run.known.is_file()):
         raise SystemExit('缺少本机 J210 SSH 密钥或主机记录，未启动。')
+    if not Path('tools/full/xfwm-session.sh').is_file():
+        raise SystemExit('缺少 XFWM4 会话检查脚本，未启动。')
     for name in ('login_probe','launcher_probe','media_status'):
         if not Path('tools/full',name+'.py').is_file():
             raise SystemExit('缺少桌面检查文件，未启动。')
@@ -31,7 +33,11 @@ def describe(data):
         return 3
     links=data['links']
     valid=(links.get('launchers',0)>0 and all(links.get(k)==0 for k in ('empty','missing','unresolved')))
-    print('桌面应用 GL ·',data['gl'],' · 桌面设置',data['compositor'])
+    print('桌面应用 GL ·',data['gl'])
+    if data.get('xfwm')=='glx-upload':
+        print('XFWM4 · A12 GLX 输出，XRender 合成，XPresent 为回退设置')
+    else:
+        print('XFWM4 · 未确认 A12 输出')
     print('面板启动器 ·',links.get('launchers',0),'项关联正常' if valid else '项，关联待检查')
     if data['gl']!='A12' or not valid or data['compositor']!='xpresent':
         print('桌面状态未完全确认，保留当前会话。')
@@ -70,6 +76,10 @@ def inspect(ssh,cold):
                 'test "$(xfconf-query -c xfwm4 -p /general/use_compositing)" = true && '
                 'xfconf-query -c xfwm4 -p /general/vblank_mode || echo unknown')
     data['compositor']='xpresent' if mode=='xpresent' else 'unconfirmed'
+    if data['gl']=='A12' and mode=='xpresent' and active():
+        script=Path('tools/full/xfwm-session.sh').read_bytes()
+        output=remote('sh -s -- '+('boot' if cold else 'online'),script,28)
+        data['xfwm']='glx-upload' if output=='glx-upload' else 'unconfirmed'
     data['foreground']=active()
     return data
 

@@ -1,0 +1,58 @@
+#!/bin/sh
+# User service, started once per active graphical session. No changes to xfconf.
+set -eu
+umask 077
+cd "$(dirname "$0")"
+export DISPLAY=:0 XAUTHORITY="$HOME/.Xauthority"
+state="$XDG_RUNTIME_DIR/j210-xfwm"
+mkdir -p "$state"
+active() {
+    sid=$(loginctl show-seat seat0 -p ActiveSession --value) || return 1
+    [ -n "$sid" ] && [ "$(loginctl show-session "$sid" -p Display --value)" = :0 ] &&
+    [ "$(loginctl show-session "$sid" -p Class --value)" = user ] &&
+    [ "$(loginctl show-session "$sid" -p LockedHint --value)" = no ]
+}
+owned() {
+    owner=$(xprop -root _NET_SUPPORTING_WM_CHECK | awk '{print $NF}')
+    case "$owner" in 0x*) ;; *) return 1;; esac
+    xprop -id "$owner" _NET_WM_PID | grep -q " = $pid$"
+}
+fallback() {
+    echo fallback > "$state/status"
+    if xset q >/dev/null 2>&1; then
+        exec /usr/bin/xfwm4 --sm-client-disable --replace --compositor=on --vblank=xpresent
+    fi
+    exit 1
+}
+ulimit -c 0
+[ ! -e disable-xfwm ] && [ ! -e disable-login ] || exit 0
+active || exit 1
+grep -aq apple,j210 /proc/device-tree/compatible
+grep -qw 'j210.gpu_apps=1' /proc/cmdline
+sha256sum -c --status xfwm.sha256
+[ "$(xfconf-query -c xfwm4 -p /general/vblank_mode)" = xpresent ]
+[ "$(xfconf-query -c xfwm4 -p /general/use_compositing)" = true ]
+xdpyinfo | grep -q 'depth of root window: *24 planes'
+# The user manager may have imported a previous desktop's values. Require
+# this invocation to pass the login probe and thermal checks on its own.
+unset GALLIUM_DRIVER VK_DRIVER_FILES MESA_LOADER_DRIVER_OVERRIDE LIBGL_KOPPER_DRI2
+. ./j210-login.sh
+[ "${GALLIUM_DRIVER:-}" = zink ]
+active || exit 1
+echo starting > "$state/status"
+LD_PRELOAD="$PWD/xfwm-upload.so" /usr/bin/xfwm4 --replace --sm-client-disable \
+    --compositor=on --vblank=glx > "$state/initial.log" 2>&1 &
+pid=$!
+for i in $(seq 1 40); do
+    sleep .2
+    kill -0 "$pid" 2>/dev/null || break
+    if grep -q 'J210 GL upload' "$state/initial.log" &&
+       grep -q libvulkan_asahi "/proc/$pid/maps" &&
+       ls -l "/proc/$pid/fd" | grep -q '/dev/dri/renderD128$' && owned; then
+        echo "$pid" > "$state/status"
+        wait "$pid" && exit 0
+        fallback
+    fi
+done
+kill "$pid" 2>/dev/null || :
+fallback
