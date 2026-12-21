@@ -1,5 +1,7 @@
 # iPhoneDock
 
+日常桌面用 `./iphonedock.sh desktop`，沿用原引导准备，运行中直接连接，不跑整机压力测试。应用 GL 已验证 A12，内放未通。[使用说明和限制](docs/results/J210-DESKTOP-232.md)
+
 [2026-12-18 · J210 性能与硬解离线验证](docs/results/J210-PERFORMANCE.md) · CPU、双路 EGL 对照、视频解码及浏览器掉帧测试已准备。下次先核实固件交接和设备节点。AGX、AVD 和真机性能未验收。
 
 [无线供电测试](docs/results/J210-WIFI-POWER.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认 j210-wifi-power，回退 `./iphonedock_test.sh touch-v2`。**内置 Wi-Fi 已通过 5 GHz 关联、独立 HTTPS、文件校验及 Firefox 实测**。下次复核冷启动自动连接、断线重连和休眠恢复。以下按版本保留历史结果。
