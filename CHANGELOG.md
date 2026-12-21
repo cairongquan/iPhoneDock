@@ -1,5 +1,7 @@
 # 变更记录
 
+第 224 轮 · DisplayLink 外屏仅作候选，未接机。扬声器 P0 优先级不变。外屏先离线核对 A12 Host 控制器、PHY 和附件供电，第 220 轮仅见 peripheral。获准后先验键盘反复插拔，再核对 Debian ARM64 用户态和 EVDI，验证独立 1080p、热插拔及键鼠共存。持续供电另验。复核 `node tools/check.mjs`、`git diff --check`。
+
 [第 217 轮内放与帧时间](docs/results/J210-SPEAKER-FRAMES.md) · 实机无声卡，先查 MAX98728 驱动、TDM 和保护。游戏已备份更新，54.54 FPS，真人触摸待验。复核 `/usr/bin/python3 -B tools/peripherals/j210-media-lab.py`、`node tools/check.mjs`。
 
 [第 216 轮面板、小游戏与恢复](docs/results/J210-METER.md) · 已安装，双轮约 40 FPS。下一步对照面板和截图开关查掉帧及触摸，再核对功放、外设与显示。全局加速、默认 WebGL 和硬解未通过。复核 `/usr/bin/python3 -B tools/meter/test_meter.py`、`node tools/check.mjs`。
