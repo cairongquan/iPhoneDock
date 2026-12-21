@@ -1,4 +1,4 @@
-"""One-process GBM linear ABGR8888 target. Only map our own exported buffer."""
+"""One-process GBM linear ABGR8888 or XRGB8888 target. Only map our own exported buffer."""
 import ctypes as c
 import fcntl
 import mmap
@@ -9,13 +9,19 @@ from scene import _attrs, _bind
 
 
 class Target:
-    def __init__(self, egl, display, device, width, height):
+    def __init__(self, egl, display, device, width, height, *, scanout=False):
         self.w, self.h = width, height
         ptr, i = c.c_void_p, c.c_int
         gbm = c.CDLL('libgbm.so.1')
-        fmt = int.from_bytes(b'AB24', 'little')
-        bo = _bind(gbm, 'gbm_bo_create', ptr, ptr, i, i, i, i)(
-            device, width, height, fmt, 4 | 16)  # RENDERING | LINEAR
+        fmt = int.from_bytes(b'XR24' if scanout else b'AB24', 'little')
+        self.format = fmt
+        if scanout:
+            # GBM_BO_USE_LINEAR may report INVALID here. Require explicit LINEAR.
+            bo = _bind(gbm, 'gbm_bo_create_with_modifiers2', ptr, ptr, i, i, i, ptr, i, i)(
+                device, width, height, fmt, c.byref(c.c_uint64(0)), 1, 4)
+        else:
+            bo = _bind(gbm, 'gbm_bo_create', ptr, ptr, i, i, i, i)(
+                device, width, height, fmt, 4 | 16)
         if not bo:
             raise RuntimeError('linear allocation')
         modifier = _bind(gbm, 'gbm_bo_get_modifier', c.c_uint64, ptr)(bo)
