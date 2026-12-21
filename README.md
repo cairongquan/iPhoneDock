@@ -1,5 +1,7 @@
 # iPhoneDock
 
+[内屏 GLX 与 Firefox 兼容说明](docs/results/J210-GLX-233.md) · 已部署的 J210 日常入口使用 XRender 合成与 A12 GLX 输出，项目浏览器使用 WebGL 1，内放仍未通。
+
 日常桌面用 `./iphonedock.sh desktop`，沿用原引导准备，运行中直接连接，不跑整机压力测试。应用 GL 已验证 A12，内放未通。[使用说明和限制](docs/results/J210-DESKTOP-232.md)
 
 [2026-12-18 · J210 性能与硬解离线验证](docs/results/J210-PERFORMANCE.md) · CPU、双路 EGL 对照、视频解码及浏览器掉帧测试已准备。下次先核实固件交接和设备节点。AGX、AVD 和真机性能未验收。

@@ -1,5 +1,7 @@
 # J210 任务清单
 
+[第 233 轮 · GLX 与 IIS 时钟](docs/results/J210-GLX-233.md) · 实屏 XRender + A12 GLX 16/16，Firefox WebGL 1 六组通过。内放未通，先核实 128 位帧候选和反馈保护。下次自然启动检查 `./iphonedock.sh desktop` 的 GLX 接管。复核 `sh tools/full/test-xfwm.sh`、`node tools/check.mjs`、`git diff --check`。
+
 [第 232 轮 · 日常桌面](docs/results/J210-DESKTOP-232.md) · `./iphonedock.sh desktop` 跳过整机测试。原入口冷启动面板 A12、XPresent 4/4、11 项保留。新入口在线实测，冷启动仅模拟。优先离线核对 MAX98728 保护与校准，再查默认 WebGL 和全局合成。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/launch/test.sh`。
 
 [第 231 轮 · Dock 与 GPU 实测](docs/results/J210-DOCK-231.md) · 恢复 11 项，在线 25/30。下次 `./iphonedock_test.sh gpu-dma` 首登核对 saved_launchers 11 项无缺、面板 A12、XPresent 与 login_overlay 4/4。隔离拷贝未接入全局合成，默认 WebGL 与功放保护仍阻塞。复核 `node tools/check.mjs`、`git diff --check`。
