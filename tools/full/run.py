@@ -53,7 +53,7 @@ def bundle():
             clip = Path('build/perf/clips')/(codec+'-1080p30.mkv')
             tar.add(clip,clip.name)
         tar.add('tools/full/webgl.html','webgl.html')
-        for name in ['full/compositor_probe','full/xfce_probe','full/gles_compare','full/browser_probe','full/workspace','full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
+        for name in ['full/pixmap_probe','full/compositor_probe','full/xfce_probe','full/gles_compare','full/browser_probe','full/workspace','full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
             path = Path('tools/'+name+'.py')
             tar.add(path,path.name)
     return out.getvalue()
@@ -283,6 +283,11 @@ def main(mode, result_path=None, ssh=None):
                 print(name,results[name])
                 return results[name].get('error')!='probe_failed'
 
+            # Isolated X11 copy and blend only. Leave the login compositor alone.
+            for backend in ('cpu','agx'):
+                prefix='~/.local/share/j210-gpu/gpu-session.py run python3 -B ' if backend=='agx' else ''
+                if not probe('pixmap_'+backend,xvfb+prefix+'pixmap_probe.py '+backend):
+                    break
             for target in ('texture','pbuffer','vao','vao_rebind'):
                 for backend in ('cpu','agx'):
                     name='gles_'+target+'_'+backend
