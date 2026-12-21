@@ -25,7 +25,13 @@ user_pref("browser.sessionstore.resume_from_crash",false);
 ''')
     env=dict(os.environ,LC_ALL='C.UTF-8',MOZ_CRASHREPORTER_DISABLE='1',
              XDG_CACHE_HOME=str(profile/'cache'),HOME=str(Path.home()))
+    # Match the scoped J210 launcher. Never apply the override to the CPU control.
+    if backend=='agx':
+        env['MESA_GLES_VERSION_OVERRIDE']='3.0'
+        with (profile/'user.js').open('a') as f:
+            f.write('user_pref("webgl.enable-webgl2",false);\n')
     if backend=='cpu':
+        env.pop('MESA_GLES_VERSION_OVERRIDE',None)
         env['LIBGL_ALWAYS_SOFTWARE']='1'
     width,height=(760,520) if nested else (810,630)
     cmd=(launch if backend=='agx' and not nested else [])+['firefox-esr','-no-remote','-new-instance','-offline','-profile',str(profile),
@@ -59,7 +65,7 @@ user_pref("browser.sessionstore.resume_from_crash",false);
             if len(counts)>=6:
                 break
         return dict(agx_open=driver,verified=max(counts,default=0),
-                    changing=len(samples),samples=len(counts),display='Xephyr' if nested else 'Xvfb')
+                    changing=len(samples),samples=len(counts),gles_override=env.get('MESA_GLES_VERSION_OVERRIDE'),display='Xephyr' if nested else 'Xvfb')
     finally:
         if p.poll() is None:
             os.killpg(p.pid,signal.SIGTERM)

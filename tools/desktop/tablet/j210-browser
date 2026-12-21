@@ -22,6 +22,16 @@ user_pref("browser.tabs.inTitlebar", 1);
 user_pref("browser.uidensity", 2);
 user_pref("browser.startup.homepage", "about:home");
 PREFS
+# Only this J210 Firefox process needs the GLES3 VAO path. The driver
+# advertises ES2, so do not also advertise WebGL 2 to sites in this profile.
+if [ "${GALLIUM_DRIVER:-}" = zink ] && [ "${MESA_LOADER_DRIVER_OVERRIDE:-}" = zink ] &&
+   [ -z "${LIBGL_ALWAYS_SOFTWARE:-}${MESA_GLES_VERSION_OVERRIDE:-}" ] &&
+   [ ! -e "$dir/disable-gles-workaround" ] &&
+   grep -aq 'apple,j210' /proc/device-tree/compatible &&
+   grep -qw 'j210.gpu_apps=1' /proc/cmdline; then
+    export MESA_GLES_VERSION_OVERRIDE=3.0
+    echo 'user_pref("webgl.enable-webgl2", false);' >> "$dir/user.js.tmp"
+fi
 mv "$dir/user.js.tmp" "$dir/user.js"
 export MOZ_USE_XINPUT2=1
 exec firefox-esr --profile "$dir" "$@"
