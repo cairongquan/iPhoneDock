@@ -1,0 +1,27 @@
+tools/meter/panel.py
+  s_bf9ddfec63b689::t_6bceb0fcc180ba 71-81,150-151,191
+tools/full/run.py
+  s_bf9ddfec63b689::t_74055a686e9848 181-186
+tools/full/test_full.py
+  s_bf9ddfec63b689::t_74055a686e9848 108-127
+tools/meter/test_meter.py
+  s_bf9ddfec63b689::t_6bceb0fcc180ba 3,8-14
+tools/full/launcher_probe.py
+  s_bf9ddfec63b689::t_a77d353d7640af 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "f5c486cbc29f4b977a1f8151e8af11094823e51b",
+  "prompts": {},
+  "sessions": {
+    "s_bf9ddfec63b689": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2974a-0925-7db0-8513-bf9de266bbe5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
