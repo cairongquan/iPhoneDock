@@ -1,0 +1,19 @@
+# J210 通过 DisplayLink 外接显示器
+
+**结论：保留为单屏候选，暂缓采购。** 目标是让 iPad mini 5 Wi-Fi（J210，A12）上的 Debian ARM64 XFCE 输出独立 1080p 桌面，内屏继续承担输入。照片可见 StarTech 和 DisplayLink 4K 标识，无法确认型号、芯片或 USB 2.0 回退能力。双 4K 不作为验收目标。
+
+## 为什么先查 USB 主机
+
+DisplayLink 通过 USB 数据传送桌面更新，由扩展坞输出 HDMI 或 DP。纯 USB 显示路径无需依赖 DP Alt Mode。混合扩展坞要逐个确认端口走哪条路径。图形渲染仍由 J210 承担。
+
+[第 220 轮只读实测](../docs/results/J210-USB-HID-220.md)中，运行树仅启用 peripheral，USB 主机总线为空，键盘未枚举。Wi-Fi SSH 可用，可作为后续调试通道。转接头型号和键盘供电未确认。没有测试扩展坞。
+
+## 选型和验证顺序
+
+1. 离线对照 [A12 Host 研究](https://github.com/OrchardLinux/orchard/blob/main/docs/bring-up/usb-host-a12.md)和本机设备树，列出 EHCI/OHCI、PHY、时钟、复位、Lightning 附件识别和供电缺口。实机切换前说明风险及恢复路径，取得确认。
+2. 先接键盘，验证反复插拔后能枚举并输入，记录实际协商速率。再单独验证自供电 Hub。扩展坞有电不代表 iPad 在充电。
+3. 按铭牌、VID/PID 和芯片选型。先查 DL-165、DL-195 与目标内核 DRM udl 的匹配及输出模式，参考 [Linux 早期 USB 显示驱动说明](https://www.kernel.org/doc/html/latest/fb/udlfb.html)。现代 DL-6950 类设备另查 [EVDI](https://github.com/DisplayLink/evdi) 和 [Synaptics 用户态驱动](https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu) 对 Debian ARM64、Orchard 16 KB 页内核的支持。模块编译成功仍需实测用户态和出图。未引入驱动或第三方二进制。
+4. 单屏从 720p 静态画面开始，确认 DRM 输出、持续刷新，再测独立 1080p XFCE、热插拔恢复、内屏输入与键鼠共存。软件渲染结果单列。
+5. 若链路为 USB 2.0 High-Speed，理论上限 480 Mb/s。1080p、24 位、每秒 30 帧全屏原始数据约 1.49 Gb/s。分别测终端、滚动和视频，记录有效更新帧率、输入延迟、CPU 和温度。另验插电工作 8 小时无持续掉电。
+
+按[总计划](../iPhoneDock.md)第 9、12、13、15 项分别留证。当前不提升驱动状态，不改变扬声器 P0 优先级。
