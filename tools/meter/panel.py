@@ -68,6 +68,17 @@ def fmt(n,suffix='',digits=0):
     return '—' if n is None else f'{n:.{digits}f}'+suffix
 
 
+def gpu_label(sample):
+    busy,jobs,active=sample
+    if busy is None:
+        return '等待采集'
+    if busy==jobs==active==0:
+        return '空闲'
+    if busy<.05:
+        return '短任务'
+    return '有任务'
+
+
 def main():
     import gi
     gi.require_version('Gtk','3.0')
@@ -136,6 +147,8 @@ def main():
             x=20+idx*310
             rect(x,62,298,197,'172437')
             text(x+16,75,title,16,accent,True)
+            if idx==1:
+                text(x+282,75,gpu_label(gpu),15,blue,True,True)
             text(x+15,99,fmt(history[idx][-1],'%',1),37,white,True)
             for y in (157,189,221):
                 rect(x+16,y,266,1,'2b394e',0)
@@ -175,7 +188,7 @@ def main():
         except (OSError,ValueError):
             current=None
         text(625,407,'星轨试飞   '+fmt(current,' FPS',1),16,blue,True,True)
-        text(22,445,'GPU 活跃 = 采样时间内有未完成 AGX 任务的比例，含等待时间。',14,muted)
+        text(22,445,'GPU 活跃含排队时间。普通终端可能为 0%，可用「星轨试飞」观察变化。',14,muted)
         return False
 
     area.connect('draw',draw)

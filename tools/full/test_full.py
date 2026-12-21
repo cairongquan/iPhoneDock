@@ -105,6 +105,26 @@ class TestFull(unittest.TestCase):
             run.connect('online')
         self.assertIn('已等待 6 秒',output.call_args_list[1].args[0])
 
+    def test_launcher_links(self):
+        from launcher_probe import inventory
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            cfg=root/'xfconf/xfce-perchannel-xml/xfce4-panel.xml'
+            cfg.parent.mkdir(parents=True)
+            cfg.write_text("""<channel><property name="panels"><value value="2"/>
+              <property name="panel-2"><property name="plugin-ids">
+              <value value="4"/><value value="5"/><value value="6"/></property></property>
+              </property><property name="plugins">
+              <property name="plugin-4" value="launcher"><property name="items">
+              <value value="test.desktop"/></property></property>
+              <property name="plugin-5" value="launcher"/>
+              <property name="plugin-7" value="launcher"/></property></channel>""")
+            self.assertEqual(inventory(root),dict(launchers=2,empty=1,missing=1,unresolved=1))
+            link=root/'panel/launcher-4/test.desktop'
+            link.parent.mkdir(parents=True)
+            link.touch()
+            self.assertEqual(inventory(root)['missing'],0)
+
     def test_speaker_path(self):
         from media_status import speaker_route
         import struct

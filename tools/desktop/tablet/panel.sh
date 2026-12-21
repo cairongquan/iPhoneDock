@@ -28,7 +28,6 @@ ids(){
 setprop xsettings /Net/ThemeName string Yaru-dark
 setprop xsettings /Net/IconThemeName string Yaru
 setprop xfwm4 /general/theme string Yaru-dark-xhdpi
-setprop xfce4-desktop /desktop-icons/style int 0
 # Xfce 4.20 uses snap position 7 for the middle of the left screen edge.
 config /panels/panel-2/mode uint 1
 config /panels/panel-2/position string 'p=7;x=0;y=768'

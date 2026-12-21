@@ -1,10 +1,17 @@
 import unittest
 from collector import Activity,EVENT
-from panel import usage
+from panel import usage,gpu_label
 from install import desktop
 
 
 class TestMeter(unittest.TestCase):
+    def test_gpu_label(self):
+        self.assertEqual(gpu_label((None,None,None)),'等待采集')
+        self.assertEqual(gpu_label((0,0,0)),'空闲')
+        self.assertEqual(gpu_label((0,2,0)),'短任务')
+        self.assertEqual(gpu_label((0.04,1,1)),'短任务')
+        self.assertEqual(gpu_label((24,320,0)),'有任务')
+
     def test_overlap(self):
         m=Activity(0)
         m.event(.1,b'run',b'a')

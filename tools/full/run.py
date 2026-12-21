@@ -178,6 +178,12 @@ def main(mode, result_path=None, ssh=None):
               'J210_VIRTUAL=1 && ./usr/bin/xvfb-run -a -s "-screen 0 1536x2048x24 -nolisten tcp" python3 -Bu ')
         if results.get('foreground'):
             results['surface']='内屏 X11'
+            try:
+                output=run('python3 -B -',Path('tools/full/launcher_probe.py').read_bytes(),limit=5)
+                results['saved_launchers']=json.loads(output)
+            except (subprocess.SubprocessError,ValueError):
+                results['saved_launchers']={'error':'probe-failed'}
+            print('XFCE 已保存的启动器关联',results['saved_launchers'])
             if ready:
                 try:
                     results['login_gl']=run('python3 -B -',Path('tools/full/login_probe.py').read_bytes(),limit=28).strip()
