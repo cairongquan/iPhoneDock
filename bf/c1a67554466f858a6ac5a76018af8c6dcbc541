@@ -1,0 +1,37 @@
+tools/full/install-xfwm.sh
+  s_bf9ddfec63b689::t_66c6cb042ccfc0 1-11,13-19
+  s_bf9ddfec63b689::t_2a7e81f440a65b 12
+tools/full/test_desktop.py
+  s_bf9ddfec63b689::t_c7f14a4340bd6c 34,37-38
+tools/full/xfwm-upload.c
+  s_bf9ddfec63b689::t_bfcfc19872b87c 22,24-28,33,46-58,61-62,65
+  s_bf9ddfec63b689::t_c099ca3a7faf98 2-5,7,11-21,29-31,34-44,59-60,63-64,66-69
+  s_bf9ddfec63b689::t_f87d60ffba88ec 1,6,8-10,23,32,45
+tools/full/xfwm-session.sh
+  s_bf9ddfec63b689::t_c7f14a4340bd6c 1-31
+tools/full/desktop.py
+  s_bf9ddfec63b689::t_c7f14a4340bd6c 37-40,79-82
+  s_bf9ddfec63b689::t_2a7e81f440a65b 16-17,36
+tools/full/j210-xfwm
+  s_bf9ddfec63b689::t_58d2bd68d03159 1-35,39-42,44-58
+  s_bf9ddfec63b689::t_66c6cb042ccfc0 43
+  s_bf9ddfec63b689::t_2a7e81f440a65b 36-38
+tools/full/test-xfwm.sh
+  s_bf9ddfec63b689::t_fee0f1516f5977 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "bfc1a67554466f858a6ac5a76018af8c6dcbc541",
+  "prompts": {},
+  "sessions": {
+    "s_bf9ddfec63b689": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2974a-0925-7db0-8513-bf9de266bbe5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
