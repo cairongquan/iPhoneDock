@@ -1,5 +1,7 @@
 # J210 当前状态 · v0.3.8
 
+[第 228 轮 · GPU 与 MCA DMA](docs/results/J210-GPU-DMA-228.md) · 已撤销保护绕过并恢复原默认配置。下一步按辅助板与 DFU 流程运行 `./iphonedock_test.sh gpu-dma`，核对面板 GL、运行树 tx1a、SIO 44 和保护状态。合成、WebGL 和 MAX98728 保护未通过，勿试音。复核 `node tools/check.mjs`、`git diff --check`。
+
 [第 226–227 轮 · GPU 与内放](docs/results/J210-GPU-AUDIO-227.md) · 暂停实机操作。音频默认项和保护绕过尚未处理，勿直接重启试音。下次先离线核对 full 引导路径，再分项验证默认桌面 GPU 与受保护内放，最终单命令启动。复核 `node tools/check.mjs`、`git diff --check`。
 
 第 224–225 轮 · [DisplayLink 外屏方案](research/J210-DISPLAYLINK.md)仅作候选，未接机。扬声器 P0 优先级不变。外屏先离线核对 A12 Host 控制器、PHY 和附件供电，第 220 轮仅见 peripheral。获准后先验键盘反复插拔，再核对 Debian ARM64 用户态和 EVDI，验证独立 1080p、热插拔及键鼠共存。持续供电另验。复核 `node tools/check.mjs`、`git diff --check`。
