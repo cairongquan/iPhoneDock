@@ -1,5 +1,7 @@
 # J210 当前状态 · v0.3.8
 
+[第 230 轮 · 冷启动与实屏合成](docs/results/J210-XPRESENT-230.md) · 首次面板 GL A12 通过，XPresent 已启用。下次 `./iphonedock_test.sh gpu-dma` 验证合成设置与 login_overlay 4/4。全局 GPU 合成、默认 WebGL、MAX98728 保护仍阻塞。复核 `node tools/check.mjs`、`git diff --check`。
+
 [第 229 轮 · 实机复测](docs/results/J210-GPU-DMA-229.md) · tx1a 配置和修复后的面板 GL 通过。下一次冷启动用 `./iphonedock_test.sh gpu-dma` 验证首次登录自动继承；合成、默认 WebGL 和 MAX98728 保护未通过。勿直接启用合成或试音。复核 `node tools/check.mjs`、`git diff --check`。
 
 [第 228 轮 · GPU 与 MCA DMA](docs/results/J210-GPU-DMA-228.md) · 已撤销保护绕过并恢复原默认配置。下一步按辅助板与 DFU 流程运行 `./iphonedock_test.sh gpu-dma`，核对面板 GL、运行树 tx1a、SIO 44 和保护状态。合成、WebGL 和 MAX98728 保护未通过，勿试音。复核 `node tools/check.mjs`、`git diff --check`。
