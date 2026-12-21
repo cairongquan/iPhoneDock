@@ -1,0 +1,43 @@
+tools/full/media_status.py
+  s_bf9ddfec63b689::t_f60ce799b0b486 91-106,120
+tools/full/test_full.py
+  s_bf9ddfec63b689::t_f60ce799b0b486 34-63
+  s_bf9ddfec63b689::t_725dea2161de56 11-33
+tools/launch/dispatch
+  s_bf9ddfec63b689::t_8c48ad9eb9569b 7-8,35-36,55,70
+tools/launch/test.sh
+  s_bf9ddfec63b689::t_8c48ad9eb9569b 75-81
+tools/peripherals/j210-mca-tx.dtso
+  s_bf9ddfec63b689::t_a549d6f50d9e8c 1-11
+tools/peripherals/install-mca-tx.py
+  s_bf9ddfec63b689::t_6e44c944cca4a9 1-64
+tools/peripherals/build-mca-tx.sh
+  s_bf9ddfec63b689::t_a549d6f50d9e8c 1-21,39-40
+  s_bf9ddfec63b689::t_3f2f0177cac05c 22-38
+tools/full/j210-login.sh
+  s_bf9ddfec63b689::t_9eae5b348d634a 1-8,10-26
+  s_bf9ddfec63b689::t_dd4224246cc61b 9
+tools/full/login_probe.py
+  s_bf9ddfec63b689::t_9085181ff7ea39 1-49
+tools/full/run.py
+  s_bf9ddfec63b689::t_56ec655214d979 181-187
+tools/full/report.py
+  s_bf9ddfec63b689::t_56ec655214d979 54-58
+  s_bf9ddfec63b689::t_f60ce799b0b486 42-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "e6bdd0dcdd6928dec3bb3735e5e81d5b41c90f0d",
+  "prompts": {},
+  "sessions": {
+    "s_bf9ddfec63b689": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2974a-0925-7db0-8513-bf9de266bbe5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
