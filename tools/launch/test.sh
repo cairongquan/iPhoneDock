@@ -72,6 +72,13 @@ SEND_GFX=yes "$b" full > "$d/result"
 grep -q '^mode boot$' "$d/result"
 if "$b" full > "$d/result" 2>&1; then exit 1; fi
 if grep -q '^mode boot$' "$d/result"; then exit 1; fi
+if "$a" gpu-dma 2>/dev/null; then exit 1; fi
+sed -e s/j210-full/j210-gpu-dma/g -e s/launch-full/launch-gpu-dma/g "$mock" > "$mock.new"
+cat "$mock.new" > "$mock"
+SEND_GFX=yes "$b" gpu-dma > "$d/result"
+grep -qx 'mode boot' "$d/result"
+if "$b" gpu-dma > "$d/result" 2>&1; then exit 1; fi
+if grep -q '^mode boot$' "$d/result"; then exit 1; fi
 stage_path=$(cat "$d/mock-data")
 case "$stage_path" in */diagnostics/gfx-test.*/data) ;; *) exit 1 ;; esac
 test ! -e "$stage_path"

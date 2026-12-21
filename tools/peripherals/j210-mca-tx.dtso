@@ -1,0 +1,11 @@
+// J210 full only. Supply MCA1 playback transport without creating a PCM,
+// enabling I2C2, touching reset lines, or registering an amplifier/card.
+/dts-v1/;
+/plugin/;
+&sio {
+    apple,dma-configs = <44 33 0 192 96 0 0 0>;
+};
+&mca {
+    dmas = <&sio 44>;
+    dma-names = "tx1a";
+};

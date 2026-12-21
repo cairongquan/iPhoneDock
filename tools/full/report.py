@@ -39,6 +39,11 @@ def summary(r):
         add(codec.upper()+' 硬解',decoder_ok(result),result.get('error') or result.get('path','未测'))
     m=r.get('media',{})
     blockers=[]
+    if m.get('unsafe_module')=='on' or m.get('unsafe_cmdline'):
+        blockers.append('检测到扬声器保护绕过，禁止试音')
+    elif m.get('unsafe_module')!='off':
+        blockers.append('未确认功放模块保护开关')
+    if 'sio44' in m: blockers.append('SIO 44 状态 '+m['sio44'])
     if not m.get('tx1a_44'): blockers.append('缺 tx1a DMA')
     if m.get('shim44') is False: blockers.append('缺 J210 SIO 44 配置')
     if m.get('speaker_nodes')==0: blockers.append('无 T8020 声卡节点')
@@ -46,6 +51,11 @@ def summary(r):
     if m.get('i2c2')=='disabled': blockers.append('I²C 2 关闭')
     if not m.get('max98728_alias'): blockers.append('未检出 MAX98728 别名')
     add('内置扬声器',False,'，'.join(blockers+['未验证实播']))
+    add('MCA 发送路径配置',bool(m.get('mca')=='apple-mca' and m.get('sio')=='apple-sio-rtkit'
+        and m.get('tx1a_44') and m.get('shim44') and m.get('sio44') in ('idle','busy')),
+        '仅核对 tx1a → SIO 44 和配置记录，不代表播放')
+    add('XFCE 面板环境 GL',r.get('foreground') is True and r.get('login_gl')=='A12',
+        str(r.get('login_gl','未测'))+'，只验证面板环境下的 GLX')
     agx=r.get('agx',False)
     add('Vulkan 硬件绘制',agx,r.get('surface','未测'))
     add('CPU 与 GPU 并发',agx and r.get('joint',False),'六进程覆盖绘制区间')

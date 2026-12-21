@@ -8,6 +8,59 @@ import unittest
 
 
 class TestFull(unittest.TestCase):
+    def test_dma_entry(self):
+        config=run_path('tools/peripherals/install-mca-tx.py')['config']
+        base=('title Debian j210-full\nlinux /linux\ninitrd /initrd\n'
+              'devicetree /j210-full/t8020-j210.dtb\noptions quiet\n')
+        self.assertEqual(config(base),base.replace('j210-full','j210-gpu-dma')
+                         .replace('options quiet','options quiet j210.gpu_apps=1'))
+        for bad in (base+base,base.replace('quiet','unsafe_speakers=1'),
+                    base.replace('quiet','j210.gpu_apps=1'),base.replace('j210-full','j210-audio')):
+            with self.assertRaises(ValueError):
+                config(bad)
+
+    def test_login_and_transport_are_separate(self):
+        from report import summary
+        results=dict(foreground=True,login_gl='A12',media=dict(
+            mca='apple-mca',sio='apple-sio-rtkit',tx1a_44=True,shim44=True,sio44='idle'))
+        self.assertTrue(summary(results)['XFCE 面板环境 GL']['ok'])
+        self.assertTrue(summary(results)['MCA 发送路径配置']['ok'])
+        self.assertFalse(summary(results)['内置扬声器']['ok'])
+        results['foreground']=False
+        results['media']['shim44']=False
+        self.assertFalse(summary(results)['XFCE 面板环境 GL']['ok'])
+        self.assertFalse(summary(results)['MCA 发送路径配置']['ok'])
+
+    def test_audio_runtime(self):
+        from media_status import audio_runtime
+        from report import summary
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            cmd=root/'cmdline'
+            cmd.write_text('quiet')
+            def check():
+                return audio_runtime(root,cmd)
+            self.assertEqual(check()['unsafe_module'],'unloaded')
+            param=root/'module/snd_soc_apple_t8020_speakers/parameters/unsafe_speakers'
+            param.parent.mkdir(parents=True)
+            param.write_text('Y\n')
+            self.assertFalse(check()['unsafe_cmdline'])
+            self.assertIn('禁止试音',summary({'media':check()})['内置扬声器']['detail'])
+            param.write_text('N\n')
+            cmd.write_text('snd-soc-apple-t8020-speakers.unsafe_speakers=1')
+            self.assertTrue(check()['unsafe_cmdline'])
+            cmd.write_text('snd_soc_apple_t8020_speakers.unsafe_speakers=0')
+            self.assertFalse(check()['unsafe_cmdline'])
+            chan=root/'class/dma/dma0chan44'
+            chan.mkdir(parents=True)
+            (chan/'in_use').write_text('0\n')
+            self.assertEqual(check()['sio44'],'unknown')
+            sio=root/'bus/platform/devices/236400000.dma-controller'
+            sio.mkdir(parents=True)
+            (chan/'device').symlink_to(sio)
+            self.assertEqual(check()['sio44'],'idle')
+            self.assertFalse(summary({'media':check()})['内置扬声器']['ok'])
+
     @patch('builtins.print')
     @patch('run.subprocess.run')
     def test_online_dfu(self,call,output):

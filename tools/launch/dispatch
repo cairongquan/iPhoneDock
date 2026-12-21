@@ -4,7 +4,8 @@ set -eu
 umask 077
 usage() {
     echo '正式 ./iphonedock.sh [--net]
-调试 ./iphonedock_test.sh [online|workspace|full|wifi-power|wifi|touch-v2|smc|touch|gpu-test|gpu|--net]
+调试 ./iphonedock_test.sh [online|workspace|full|gpu-dma|wifi-power|wifi|touch-v2|smc|touch|gpu-test|gpu|--net]
+gpu-dma 独立实验项，登录 GL 应用与 MCA DMA 检查，功放保持禁用。可能黑屏。
 workspace 在已登录的桌面打开临时 GPU 工作区。
 online 直接测试正在运行的 iPad，不启动、不重启。
 full 使用 j210-full 与 GFX，等 USB SSH 后自动测试。可能黑屏。
@@ -31,6 +32,8 @@ case "$mode:$#:${1-}" in
     debug:1:online) exec /usr/bin/python3 -Bu tools/full/run.py online ;;
     debug:1:full) name=整机实验; entry=j210-full; id=full
         /usr/bin/python3 -B tools/full/run.py check ;;
+    debug:1:gpu-dma) name=GPU与音频传输实验; entry=j210-gpu-dma; id=gpu-dma
+        /usr/bin/python3 -B tools/full/run.py check ;;
     debug:1:gpu-test) name=GFX固件对照; entry=j210-wifi-power; id=gpu-test ;;
     debug:1:gpu)
         echo '上次 AGX 卡死并出现黑屏。已停止，未启动设备。' >&2
@@ -49,7 +52,7 @@ $(/usr/sbin/scutil --proxy 2>/dev/null || true)
 PROXY
 fi
 set -- "$launcher" launch --entry "$entry" --wait 0 --log "$log"
-if [ "$id" = gpu-test ] || [ "$id" = full ]; then
+if [ "$id" = gpu-test ] || [ "$id" = full ] || [ "$id" = gpu-dma ]; then
     stage=$(mktemp -d "$PWD/diagnostics/gfx-test.XXXXXXXX")
     trap 'rm -rf "$stage"' EXIT
     node tools/launch/gfx-data.mjs "$stage/data"
@@ -64,7 +67,7 @@ if [ "$id" = gpu-test ] || [ "$id" = full ]; then
         $0 ~ ("launcher: start command sent for " entry "([[:space:]]|$)") { sent=gfx }
         END { exit !sent }'; then
         echo '已记录本次 GFX 发送和启动命令。仍需核对 Linux AGX 状态。'
-        if [ "$id" = full ]; then
+        if [ "$id" = full ] || [ "$id" = gpu-dma ]; then
             echo '等待 USB SSH，结果保存在 diagnostics/j210-install/full-result.log'
             /usr/bin/python3 -Bu tools/full/run.py boot
         fi

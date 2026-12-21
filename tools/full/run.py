@@ -178,6 +178,13 @@ def main(mode, result_path=None, ssh=None):
               'J210_VIRTUAL=1 && ./usr/bin/xvfb-run -a -s "-screen 0 1536x2048x24 -nolisten tcp" python3 -Bu ')
         if results.get('foreground'):
             results['surface']='内屏 X11'
+            if ready:
+                try:
+                    results['login_gl']=run('python3 -B -',Path('tools/full/login_probe.py').read_bytes(),limit=12).strip()
+                except subprocess.SubprocessError:
+                    results['login_gl']='probe-failed'
+                print('XFCE panel GL',results['login_gl'])
+                ready=health()
         elif virtual:
             print('桌面不在前台，使用私有 Xvfb，跳过内屏验收')
             results['surface']='Xvfb 离屏'

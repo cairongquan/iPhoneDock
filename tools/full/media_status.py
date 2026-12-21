@@ -88,6 +88,22 @@ def speaker_route(dt,mca,sio,bus,aliases,devices=Path('/sys/bus/i2c/devices')):
                 route_matches_candidate=route,protection_requested=protected,amp_bound=attached)
 
 
+def audio_runtime(sys=Path('/sys'), cmdline=Path('/proc/cmdline')):
+    # Module options may originate in modprobe.d even on a clean command line.
+    param=sys/'module/snd_soc_apple_t8020_speakers/parameters/unsafe_speakers'
+    value=read(param).strip().upper()
+    state={b'Y':'on', b'N':'off'}.get(value,'unknown' if param.parent.parent.exists() else 'unloaded')
+    flags=read(cmdline).lower().replace(b'-',b'_').split()
+    bypass=any(x.split(b'=')[0].split(b'.')[-1]==b'unsafe_speakers' and
+               x.partition(b'=')[2] not in (b'0',b'n',b'false',b'off') for x in flags)
+    sio=sys/'bus/platform/devices/236400000.dma-controller'
+    channels=[c for c in (sys/'class/dma').glob('dma*chan44')
+              if sio.is_dir() and (c/'device').resolve()==sio.resolve()]
+    busy=read(channels[0]/'in_use').strip() if len(channels)==1 else b''
+    return dict(unsafe_module=state,unsafe_cmdline=bypass,
+                sio44={b'0':'idle',b'1':'busy'}.get(busy,'unknown'))
+
+
 def inventory():
     dt=Path('/sys/firmware/devicetree/base')
     if b'apple,j210' not in read(dt/'compatible').split(b'\0'):
@@ -101,7 +117,7 @@ def inventory():
     for path in Path('/lib/firmware/apple').glob('avd-fw-*.bin'):
         with path.open('rb') as f:
             firmware.append(avdc(f.read(0x500)))
-    return dict(mca=bound('238400000.i2s'),sio=bound('236400000.dma-controller'),
+    return dict(**audio_runtime(),mca=bound('238400000.i2s'),sio=bound('236400000.dma-controller'),
                 dma_property=(mca/'dmas').is_file(),tx1a_44=tx1a(mca,sio),
                 shim=(sio/'apple,dma-configs').is_file(),
                 i2c2=read(bus/'status').decode() or 'implicit',
