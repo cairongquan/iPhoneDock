@@ -1,0 +1,30 @@
+tools/full/prepare-login-icd.sh
+  s_bf9ddfec63b689::t_2f9124d0a51f5b 1-23
+tools/full/test_full.py
+  s_bf9ddfec63b689::t_9c4a0f9eafbec2 11-23
+tools/full/login_probe.py
+  s_bf9ddfec63b689::t_9c4a0f9eafbec2 5,29-39,45,57-58
+tools/full/run.py
+  s_bf9ddfec63b689::t_9c4a0f9eafbec2 183
+  s_bf9ddfec63b689::t_7dfed015e2b5af 187-190
+tools/full/j210-login.sh
+  s_bf9ddfec63b689::t_2f9124d0a51f5b 9-10,17
+tools/peripherals/j210-audio-lines.c
+  s_bf9ddfec63b689::t_0d96d99d404215 1-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "2a30085677e7ce411563f289452e7600e0e4c5e7",
+  "prompts": {},
+  "sessions": {
+    "s_bf9ddfec63b689": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2974a-0925-7db0-8513-bf9de266bbe5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
