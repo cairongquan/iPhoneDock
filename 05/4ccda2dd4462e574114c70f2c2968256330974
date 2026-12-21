@@ -1,0 +1,39 @@
+docs/results/J210-USB-HID-220.md
+  s_058e4d594ec1e3::t_36cb5b1b2f389b 1-35
+research/J210-DISPLAYLINK.md
+  s_bf9ddfec63b689::t_5ec446af9c8372 1-19
+HANDOFF.md
+  s_bf9ddfec63b689::t_5ec446af9c8372 3
+TASKS.md
+  s_bf9ddfec63b689::t_5ec446af9c8372 3
+CHANGELOG.md
+  s_bf9ddfec63b689::t_5ec446af9c8372 3
+docs/history/README.md
+  s_bf9ddfec63b689::t_5ec446af9c8372 230
+STATUS.md
+  s_bf9ddfec63b689::t_5ec446af9c8372 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "054ccda2dd4462e574114c70f2c2968256330974",
+  "prompts": {},
+  "sessions": {
+    "s_058e4d594ec1e3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c0924130-2c32-4a59-bc28-724bca58ee11",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_bf9ddfec63b689": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2974a-0925-7db0-8513-bf9de266bbe5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
