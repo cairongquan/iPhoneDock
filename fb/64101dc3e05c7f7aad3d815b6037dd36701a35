@@ -1,0 +1,40 @@
+README.md
+  s_058e4d594ec1e3::t_92c1a40cc1055e 4
+  s_058e4d594ec1e3::t_64d5d8d525745e 3
+CHANGELOG.md
+  s_bf9ddfec63b689::t_9abb41ad67ab1a 3-4
+HANDOFF.md
+  s_bf9ddfec63b689::t_27d985206a8b60 3-4
+STATUS.md
+  s_bf9ddfec63b689::t_76bba3e01cec79 3-4
+TASKS.md
+  s_bf9ddfec63b689::t_12a7b12d6c996f 3-4
+docs/history/README.md
+  s_bf9ddfec63b689::t_04f370a49ea590 237
+docs/results/J210-DESKTOP-232.md
+  s_bf9ddfec63b689::t_ff915ce8b0f2f9 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "fb64101dc3e05c7f7aad3d815b6037dd36701a35",
+  "prompts": {},
+  "sessions": {
+    "s_058e4d594ec1e3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c0924130-2c32-4a59-bc28-724bca58ee11",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_bf9ddfec63b689": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2974a-0925-7db0-8513-bf9de266bbe5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
