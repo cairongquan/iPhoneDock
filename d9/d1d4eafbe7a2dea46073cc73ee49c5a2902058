@@ -1,0 +1,29 @@
+CHANGELOG.md
+  s_bf9ddfec63b689::t_d4f0fe185ac026 3-4
+HANDOFF.md
+  s_bf9ddfec63b689::t_43ff23ba3e45ca 3-4
+STATUS.md
+  s_bf9ddfec63b689::t_5727be45830e96 3-4
+TASKS.md
+  s_bf9ddfec63b689::t_8fe2e134d2f7c2 3-4
+docs/history/README.md
+  s_bf9ddfec63b689::t_7f7e8d6ada70b5 234
+docs/results/J210-GPU-DMA-229.md
+  s_bf9ddfec63b689::t_6fe01583538dd1 1-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "d9d1d4eafbe7a2dea46073cc73ee49c5a2902058",
+  "prompts": {},
+  "sessions": {
+    "s_bf9ddfec63b689": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2974a-0925-7db0-8513-bf9de266bbe5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
