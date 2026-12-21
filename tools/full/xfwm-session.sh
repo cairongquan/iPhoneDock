@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run over a pinned J210 SSH session. Only cold desktop startup replaces a WM.
+# Run over a pinned J210 SSH session. Experimental full-frame readback requires explicit opt-in.
 set -eu
 export DISPLAY=:0 XDG_RUNTIME_DIR="/run/user/$(id -u)"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
@@ -17,7 +17,8 @@ check_owner() {
         ls -l "/proc/$pid/fd" | grep -q '/dev/dri/renderD128$' &&
         grep -q 'J210 GL upload' "$state/initial.log"
 }
-if [ "$1" = boot ] && [ -x "$base/j210-xfwm" ] && [ ! -e "$base/disable-xfwm" ] &&
+if [ "$1" = boot ] && [ -f "$base/enable-experimental-xfwm" ] &&
+    [ -x "$base/j210-xfwm" ] && [ ! -e "$base/disable-xfwm" ] &&
     [ ! -e "$base/disable-login" ] && ! systemctl --user is-active --quiet j210-xfwm; then
     if (cd "$base" && sha256sum -c --status xfwm.sha256) &&
         systemd-run --user --quiet --collect --unit=j210-xfwm "$base/j210-xfwm"; then

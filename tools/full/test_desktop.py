@@ -14,6 +14,7 @@ class Desktop(unittest.TestCase):
     def test_desktop_only(self,output):
         data=dict(media=MEDIA,links=LINKS,foreground=True,gl='A12',compositor='xpresent')
         self.assertEqual(desktop.describe(data),0)
+        self.assertIn('桌面配置为 XPresent',str(output.call_args_list))
         self.assertIn('内放未就绪',str(output.call_args_list))
         for change in [dict(foreground=False),dict(gl='fallback'),dict(compositor='unconfirmed'),
                        dict(links=dict(LINKS,empty=1)),dict(links=dict(LINKS,launchers=0)),

@@ -16,6 +16,10 @@ chmod +x "$d/sha256sum"
 check() {
     test "$(sh tools/full/xfwm-session.sh "$1")" = unconfirmed
 }
+# Default boot must never switch the WM even if the shim is installed.
+check boot
+test ! -f "$d/requested"
+touch "$base/enable-experimental-xfwm"
 check online
 test ! -f "$d/requested"
 touch "$base/disable-xfwm"
@@ -30,4 +34,4 @@ check boot
 test -f "$d/requested"
 digest=$(openssl dgst -sha256 tools/full/xfwm-upload.c | awk '{print $NF}')
 grep -Fqx "$digest  xfwm-upload.c" tools/full/install-xfwm.sh
-echo 'PASS XFWM4 cold-only launch, opt-out, source pin and fallback'
+echo 'PASS XFWM4 default XPresent, opt-in cold launch, opt-out, source pin and fallback'

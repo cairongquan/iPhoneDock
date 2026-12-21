@@ -36,8 +36,10 @@ def describe(data):
     print('桌面应用 GL ·',data['gl'])
     if data.get('xfwm')=='glx-upload':
         print('XFWM4 · A12 GLX 输出，XRender 合成，XPresent 为回退设置')
+    elif data['compositor']=='xpresent':
+        print('XFWM4 · 桌面配置为 XPresent，未检测到实验性 GLX 上传')
     else:
-        print('XFWM4 · 未确认 A12 输出')
+        print('XFWM4 · 桌面合成设置未确认')
     print('面板启动器 ·',links.get('launchers',0),'项关联正常' if valid else '项，关联待检查')
     if data['gl']!='A12' or not valid or data['compositor']!='xpresent':
         print('桌面状态未完全确认，保留当前会话。')
