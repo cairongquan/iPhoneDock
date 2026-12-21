@@ -1,0 +1,26 @@
+tools/full/pixmap_probe.py
+  s_bf9ddfec63b689::t_b213a603236f34 8,104-109,111,115-118
+  s_bf9ddfec63b689::t_3ee1e94c333b8d 26-27,83
+  s_bf9ddfec63b689::t_bc98b5e10b8810 72,87-88,94-99,110,112-114
+  s_bf9ddfec63b689::t_75ac9bce351d8b 82
+  s_bf9ddfec63b689::t_073c53694cb473 1-7,9-25,28-71,73-81,84-86,89-93,100-103,119-124
+tools/full/run.py
+  s_bf9ddfec63b689::t_334c58ec7aae6a 56,286-287,290
+  s_bf9ddfec63b689::t_d6cf7606bc0a1b 288-289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "30715c9cd76522e2c96390f7f191ce64cb065a81",
+  "prompts": {},
+  "sessions": {
+    "s_bf9ddfec63b689": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2974a-0925-7db0-8513-bf9de266bbe5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
