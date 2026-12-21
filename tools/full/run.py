@@ -53,7 +53,7 @@ def bundle():
             clip = Path('build/perf/clips')/(codec+'-1080p30.mkv')
             tar.add(clip,clip.name)
         tar.add('tools/full/webgl.html','webgl.html')
-        for name in ['full/xfce_probe','full/gles_compare','full/browser_probe','full/workspace','full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
+        for name in ['full/compositor_probe','full/xfce_probe','full/gles_compare','full/browser_probe','full/workspace','full/media_status','perf/hwdecode','full/device','perf/bench','perf/scene','perf/present']:
             path = Path('tools/'+name+'.py')
             tar.add(path,path.name)
     return out.getvalue()
@@ -189,6 +189,13 @@ def main(mode, result_path=None, ssh=None):
                     print('面板探测期间前台会话改变，停止内屏测试。')
                     return report.save(result_path,results)
                 ready=health()
+                if ready and results['login_gl']=='A12':
+                    try:
+                        output=run(cd+'ulimit -c 0 && DISPLAY=:0 python3 -B compositor_probe.py',limit=9)
+                        results['login_overlay']=json.loads(output)
+                    except (subprocess.SubprocessError,ValueError):
+                        results['login_overlay']={'error':'probe-failed'}
+                    print('XFCE 合成输出对照（不判定 GPU 后端）',results['login_overlay'])
         elif virtual:
             print('桌面不在前台，使用私有 Xvfb，跳过内屏验收')
             results['surface']='Xvfb 离屏'

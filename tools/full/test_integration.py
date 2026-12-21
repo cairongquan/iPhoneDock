@@ -1,12 +1,24 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import report
 import workspace
 
 
 class Integration(unittest.TestCase):
+    @patch('compositor_probe.subprocess.check_output')
+    def test_overlay_foreground(self,call):
+        import compositor_probe
+        props='Display=:0\nClass=user\nType=x11\nActive=yes\nLockedHint=no\n'
+        for session in [props,props.replace('user','greeter'),props.replace(':0',':1'),
+                        props.replace('LockedHint=no','LockedHint=yes'),props.replace('yes','no')]:
+            call.side_effect=['2',session]
+            self.assertEqual(compositor_probe.foreground(),session==props)
+        call.side_effect=['']
+        self.assertFalse(compositor_probe.foreground())
+
     def test_session(self):
         props='Display=:0\nClass=user\nType=x11\nActive=yes\nLockedHint=no\n'
         self.assertTrue(report.active(props))
