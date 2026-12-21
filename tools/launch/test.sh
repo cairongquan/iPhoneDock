@@ -111,3 +111,37 @@ echo 'PASS two entry points, defaults, fallbacks and isolated network action'
     test "$HTTPS_PROXY" = override
 )
 echo 'PASS proxy scope and override'
+# Desktop reconnect must never fall through to a second launch.
+mkdir -p "$d/bin"
+cat > "$d/bin/ioreg" <<'MOCK'
+#!/bin/sh
+echo "${USB_DEVICE:-DFU Mode}"
+MOCK
+chmod +x "$d/bin/ioreg"
+cat > "$d/tools/full/desktop.py" <<'PY'
+import sys,os
+print('desktop',sys.argv[1])
+if sys.argv[1]=='online':
+    sys.exit(int(os.getenv('ONLINE_RC','0')))
+PY
+rm -f "$d/mock-data"
+USB_DEVICE='Debian GNU/Linux@1' PATH="$d/bin:$PATH" "$a" desktop > "$d/result"
+grep -qx 'desktop online' "$d/result"
+if ONLINE_RC=3 USB_DEVICE='Debian GNU/Linux@1' PATH="$d/bin:$PATH" "$a" desktop > "$d/result"; then exit 1; fi
+test ! -e "$d/mock-data"
+if "$b" desktop >/dev/null 2>&1; then exit 1; fi
+cat > "$mock" <<'MOCK'
+#!/bin/sh
+set -eu
+test "$*" = 'launch --entry j210-gpu-dma --wait 0 --log diagnostics/j210-install/launch-desktop.log'
+test -d "$ORCHARD_DATA"
+echo 'Run log, test' >> "$7"
+if [ "${SEND_GFX:-}" = yes ]; then echo 'ibss: Sending the GFX firmware' >> "$7"; fi
+echo 'launcher: start command sent for j210-gpu-dma' >> "$7"
+MOCK
+SEND_GFX=yes PATH="$d/bin:$PATH" "$a" desktop > "$d/result"
+grep -qx 'desktop boot' "$d/result"
+if grep -q '^mode ' "$d/result"; then exit 1; fi
+if PATH="$d/bin:$PATH" "$a" desktop > "$d/result" 2>&1; then exit 1; fi
+if grep -q '^desktop boot' "$d/result"; then exit 1; fi
+echo 'PASS desktop reconnect, no relaunch, GFX evidence and no full suite'

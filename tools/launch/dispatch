@@ -3,7 +3,8 @@
 set -eu
 umask 077
 usage() {
-    echo '正式 ./iphonedock.sh [--net]
+    echo '正式 ./iphonedock.sh [desktop|--net]
+desktop 已启动时直接连接，否则按原流程引导 GPU 桌面。跳过整机测试，内放未通。
 调试 ./iphonedock_test.sh [online|workspace|full|gpu-dma|wifi-power|wifi|touch-v2|smc|touch|gpu-test|gpu|--net]
 gpu-dma 独立实验项，登录 GL 应用与 MCA DMA 检查，功放保持禁用。可能黑屏。
 workspace 在已登录的桌面打开临时 GPU 工作区。
@@ -22,6 +23,14 @@ case "${1-default}" in
 esac
 unset ORCHARD_DATA
 case "$mode:$#:${1-}" in
+    stable:1:desktop)
+        mkdir -p diagnostics/j210-install
+        /usr/bin/python3 -B tools/full/desktop.py check
+        usb=$(ioreg -p IOUSB -w0)
+        case "$usb" in
+            *"Debian GNU/Linux"*) exec /usr/bin/python3 -Bu tools/full/desktop.py online ;;
+        esac
+        name=日常桌面; entry=j210-gpu-dma; id=desktop ;;
     stable:0:) name=正式; entry=debian-22a31a18-7.3.0-rc1-orchard-apple-16k; id=relaunch ;;
     debug:0:|debug:1:wifi-power) name=无线供电调试; entry=j210-wifi-power; id=wifi-power ;;
     debug:1:wifi) name=无线总线调试; entry=j210-wifi-test; id=wifi-test ;;
@@ -52,7 +61,7 @@ $(/usr/sbin/scutil --proxy 2>/dev/null || true)
 PROXY
 fi
 set -- "$launcher" launch --entry "$entry" --wait 0 --log "$log"
-if [ "$id" = gpu-test ] || [ "$id" = full ] || [ "$id" = gpu-dma ]; then
+if [ "$id" = desktop ] || [ "$id" = gpu-test ] || [ "$id" = full ] || [ "$id" = gpu-dma ]; then
     stage=$(mktemp -d "$PWD/diagnostics/gfx-test.XXXXXXXX")
     trap 'rm -rf "$stage"' EXIT
     node tools/launch/gfx-data.mjs "$stage/data"
@@ -67,7 +76,9 @@ if [ "$id" = gpu-test ] || [ "$id" = full ] || [ "$id" = gpu-dma ]; then
         $0 ~ ("launcher: start command sent for " entry "([[:space:]]|$)") { sent=gfx }
         END { exit !sent }'; then
         echo '已记录本次 GFX 发送和启动命令。仍需核对 Linux AGX 状态。'
-        if [ "$id" = full ] || [ "$id" = gpu-dma ]; then
+        if [ "$id" = desktop ]; then
+            /usr/bin/python3 -Bu tools/full/desktop.py boot
+        elif [ "$id" = full ] || [ "$id" = gpu-dma ]; then
             echo '等待 USB SSH，结果保存在 diagnostics/j210-install/full-result.log'
             /usr/bin/python3 -Bu tools/full/run.py boot
         fi

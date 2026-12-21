@@ -135,4 +135,5 @@ def inventory():
 
 
 if __name__=='__main__':
-    print(inventory())
+    import json
+    print(json.dumps(inventory()))
