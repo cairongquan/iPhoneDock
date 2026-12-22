@@ -1,0 +1,30 @@
+tools/peripherals/test-host-phy.py
+  s_88414014547c29::t_4cf33e2b84abde 34-35
+  s_88414014547c29::t_aaccae47ec26aa 1-33,36-112
+tools/peripherals/patches/t8020-host-sig.patch
+  s_88414014547c29::t_17ba89ce757743 1-2,4-11
+  s_88414014547c29::t_4cf33e2b84abde 3
+tools/peripherals/j210-usb-host-draft.dtso
+  s_88414014547c29::t_17ba89ce757743 14-15,25-26
+tools/peripherals/j210-max98728-audit.py
+  s_88414014547c29::t_711130c703339f 83
+  s_88414014547c29::t_4cf33e2b84abde 65,85
+tools/peripherals/build-host-draft.sh
+  s_88414014547c29::t_4cf33e2b84abde 25-27,30-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "47eb1115906231686f6529fe6fb6f898b59b2e3a",
+  "prompts": {},
+  "sessions": {
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
