@@ -1,0 +1,31 @@
+tools/motion/isolated.sh
+  s_bf9ddfec63b689::t_0f0dbeb4d5dfd1 1-10,12-15
+  s_bf9ddfec63b689::t_df5b179bf67d78 11
+tools/motion/test_motion.py
+  s_bf9ddfec63b689::t_071618cf52deec 1-5,7-13,21-41
+  s_bf9ddfec63b689::t_cb3136f265726b 6,14-20
+tools/motion/measure.py
+  s_bf9ddfec63b689::t_071618cf52deec 1-80
+tools/motion/slide.c
+  s_bf9ddfec63b689::t_b8dc3dd05a350b 1-133
+tools/motion/build.sh
+  s_bf9ddfec63b689::t_b8dc3dd05a350b 1-11
+tools/full/workspace.py
+  s_bf9ddfec63b689::t_cb3136f265726b 111-112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "d592f2a4e59e4d30a74c5c3f204f128c99386036",
+  "prompts": {},
+  "sessions": {
+    "s_bf9ddfec63b689": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2974a-0925-7db0-8513-bf9de266bbe5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
