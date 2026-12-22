@@ -1,5 +1,7 @@
 # iPhoneDock
 
+[第 240 轮 · 三项实测与复核](docs/results/J210-THREE-240.md) · 内屏区域 GLX 约 66.7 ms，已恢复约 33.3 ms 的 XPresent。先拆分首绘等待与读回，内放待 SpCl 实值和保护，Host 待 DART、附件供电与内核验证。无需重启。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/full/test-xfwm.sh`。
+
 日常桌面使用 `./iphonedock.sh desktop`。[第 236 轮 · 窗口动画与离线验证](docs/results/J210-MOTION-236.md)记录隔离实验依赖、复核命令和实屏验收边界。
 
 [窗口移动实测](docs/results/J210-DRAG-234.md) · `./iphonedock.sh desktop` 默认 XPresent，保留应用 A12 与 Firefox 兼容设置。上一轮 GLX 整屏读取影响拖动，已改为实验项。
