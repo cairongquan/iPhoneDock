@@ -108,7 +108,8 @@ def session(probe=False,panel=False):
         folder=Path(tmp)
         log=folder/'weston.log'
         config=folder/'weston.ini'
-        config.write_text('[launcher]\nicon=/usr/share/icons/hicolor/48x48/apps/org.xfce.appfinder.png\n'
+        config.write_text('[core]\nrepaint-window=16\n[shell]\nanimation=zoom\nclose-animation=fade\n'
+                          '[launcher]\nicon=/usr/share/icons/hicolor/48x48/apps/org.xfce.appfinder.png\n'
                           'path=/usr/bin/python3 -B '+str(gpu)+' apps\n')
         sock=folder.name+'-wl'
         width,height=(840,644) if probe else (1120,860)
