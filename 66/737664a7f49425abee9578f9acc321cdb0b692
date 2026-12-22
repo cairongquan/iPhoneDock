@@ -1,0 +1,19 @@
+tools/motion/measure.py
+  s_88414014547c29::t_ed64cca3502679 38-40,48-50,55,67-73,78-84,90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "66737664a7f49425abee9578f9acc321cdb0b692",
+  "prompts": {},
+  "sessions": {
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
