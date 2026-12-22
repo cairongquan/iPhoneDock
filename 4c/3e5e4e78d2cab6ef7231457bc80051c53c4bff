@@ -1,0 +1,29 @@
+TASKS.md
+  s_88414014547c29::t_db248e6a1e77d5 3-4
+docs/results/J210-THREE-239.md
+  s_88414014547c29::t_db248e6a1e77d5 1-43
+docs/history/README.md
+  s_88414014547c29::t_db248e6a1e77d5 250
+CHANGELOG.md
+  s_88414014547c29::t_db248e6a1e77d5 3-4
+STATUS.md
+  s_88414014547c29::t_db248e6a1e77d5 3-4
+HANDOFF.md
+  s_88414014547c29::t_db248e6a1e77d5 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "4c3e5e4e78d2cab6ef7231457bc80051c53c4bff",
+  "prompts": {},
+  "sessions": {
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
