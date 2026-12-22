@@ -16,6 +16,8 @@ class Desktop(unittest.TestCase):
         self.assertEqual(desktop.describe(data),0)
         self.assertIn('桌面配置为 XPresent',str(output.call_args_list))
         self.assertIn('内放未就绪',str(output.call_args_list))
+        self.assertEqual(desktop.describe(dict(data,xfwm='low-latency')),0)
+        self.assertIn('可能撕裂',str(output.call_args_list))
         for change in [dict(foreground=False),dict(gl='fallback'),dict(compositor='unconfirmed'),
                        dict(links=dict(LINKS,empty=1)),dict(links=dict(LINKS,launchers=0)),
                        dict(media=dict(MEDIA,unsafe_cmdline=True)),dict(media=dict(MEDIA,unsafe_module='on'))]:

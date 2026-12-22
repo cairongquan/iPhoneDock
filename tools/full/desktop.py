@@ -36,6 +36,8 @@ def describe(data):
     print('桌面应用 GL ·',data['gl'])
     if data.get('xfwm')=='glx-upload':
         print('XFWM4 · A12 GLX 输出，XRender 合成，XPresent 为回退设置')
+    elif data.get('xfwm')=='low-latency':
+        print('XFWM4 · 当前会话低延迟合成，可能撕裂，保存设置仍为 XPresent')
     elif data['compositor']=='xpresent':
         print('XFWM4 · 桌面配置为 XPresent，未检测到实验性 GLX 上传')
     else:
@@ -81,7 +83,7 @@ def inspect(ssh,cold):
     if data['gl']=='A12' and mode=='xpresent' and active():
         script=Path('tools/full/xfwm-session.sh').read_bytes()
         output=remote('sh -s -- '+('boot' if cold else 'online'),script,28)
-        data['xfwm']='glx-upload' if output=='glx-upload' else 'unconfirmed'
+        data['xfwm']=output if output in ('glx-upload','low-latency') else 'unconfirmed'
     data['foreground']=active()
     return data
 
@@ -91,6 +93,14 @@ def main(mode):
     if mode=='check':
         return 0
     os.umask(0o077)
+    if mode in ('off','xpresent'):
+        ssh=run.connect('online')
+        current=inspect(ssh,False)
+        if not current['foreground'] or current.get('compositor')!='xpresent':
+            raise SystemExit('桌面未就绪，未切换。')
+        script=Path('tools/full/xfwm-latency.sh').read_bytes()
+        subprocess.run(ssh+['sh -s -- '+mode],input=script,timeout=18,check=True)
+        return describe(inspect(ssh,False))
     cold=mode=='boot'
     data=inspect(run.connect('boot' if cold else 'online'),cold)
     path=run.install/'desktop.json'
@@ -101,7 +111,7 @@ def main(mode):
 
 
 if __name__=='__main__':
-    if sys.argv[1:] not in (['boot'],['online'],['check']):
+    if sys.argv[1:] not in (['boot'],['online'],['check'],['off'],['xpresent']):
         raise SystemExit(2)
     try:
         sys.exit(main(sys.argv[1]))

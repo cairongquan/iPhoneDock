@@ -29,4 +29,16 @@ if [ "$1" = boot ] && [ -f "$base/enable-experimental-xfwm" ] &&
         done
     fi
 fi
-if check_owner; then echo glx-upload; else echo unconfirmed; fi
+if check_owner; then
+    echo glx-upload
+else
+    owner=$(xprop -root _NET_SUPPORTING_WM_CHECK 2>/dev/null | awk '{print $NF}')
+    pid=$(xprop -id "$owner" _NET_WM_PID 2>/dev/null | awk '{print $NF}')
+    case "$pid" in ''|*[!0-9]*) echo unconfirmed; exit 0;; esac
+    if [ "$(readlink "/proc/$pid/exe")" = /usr/bin/xfwm4 ] &&
+        tr '\000' '\n' <"/proc/$pid/cmdline" | grep -qx -- '--vblank=off'; then
+        echo low-latency
+    else
+        echo unconfirmed
+    fi
+fi
