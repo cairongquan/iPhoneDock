@@ -1,0 +1,33 @@
+CHANGELOG.md
+  s_88414014547c29::t_19160a3549d628 3-4
+HANDOFF.md
+  s_88414014547c29::t_d00f7bb437ecdb 3-4
+README.md
+  s_88414014547c29::t_0f500c17601336 3-4
+STATUS.md
+  s_88414014547c29::t_8f89e05fdbad7b 3-4
+TASKS.md
+  s_88414014547c29::t_1e448870af7d9d 3-4
+docs/history/README.md
+  s_88414014547c29::t_8a1b101c33efa2 253
+docs/results/J210-USB-DESKTOP-242.md
+  s_88414014547c29::t_b76d17a5f95843 1-56
+iPhoneDock.md
+  s_88414014547c29::t_1f21d40bb8a993 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "866e3ec9e9afd97e4573f1b0d5ca3f2d17f155ae",
+  "prompts": {},
+  "sessions": {
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
