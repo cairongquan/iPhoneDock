@@ -43,6 +43,16 @@ def resources(nodes):
             or tristar['compatible'].rstrip(b'\0')!=b'tristar,cbtl1612' or words(tristar['reg'])[0]!=0x1a):
         raise ValueError('unexpected J210 Tristar route')
     result['tristar']={'bus':'i2c3','controller':0x3501c000,'clock_gate':0x44,'address':0x1a}
+    # Dock accessory power belongs to SMC, independent of Tristar identification.
+    dock=nodes['@dock']
+    smc=nodes['smc/iop-smc-nub/smc-pmu']['AAPL,phandle']
+    if len(smc)!=4 or smc==bytes(4) or tristar['dock']!=dock['AAPL,phandle']:
+        raise ValueError('unexpected Tristar dock link')
+    for prop,selector in [('acc_pwr',0),('acc_sw_en',0x05000000),
+                          ('acc_sleep_pwr',0x05020000),('acc_sw_ldobm3_en',0x05010000)]:
+        if dock['function-'+prop]!=smc+b'4WKp6DLr'+struct.pack('<I',selector):
+            raise ValueError('unexpected dock SMC function')
+    result['accessory_power']={'provider':'smc-pmu','key':'rLD6','validated_for_writes':False}
     result['ready_for_host_boot']=False
     result['unverified']=['Linux DMA ownership and runtime translation for host streams 1/2',
                           'AUSB role transition and device return',

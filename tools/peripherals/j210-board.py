@@ -39,6 +39,7 @@ def load(path):
         for _ in range(children):
             node(name)
     node('')
+    nodes['/device-tree/arm-io/@dock'] = nodes['/device-tree/dock']
     nodes['/device-tree/arm-io/@amfm'] = nodes['/device-tree/amfm']
     return {k[len('/device-tree/arm-io/'):]:v for k,v in nodes.items()
             if k.startswith('/device-tree/arm-io/')}

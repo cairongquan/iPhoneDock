@@ -20,6 +20,12 @@ def fixture():
         'i2c3':{'reg':cells(0x3501c000,0,0x1000,0),'clock-gates':cells(0x44)},
         'i2c3/tristar':{'reg':cells(0x1a,0x9c4,0,0),'compatible':b'tristar,cbtl1612\0'},
     }
+    nodes['i2c3/tristar']['dock']=cells(90)
+    nodes['smc/iop-smc-nub/smc-pmu']={'AAPL,phandle':cells(82)}
+    nodes['@dock']={'AAPL,phandle':cells(90)}
+    for field,index in [('acc_pwr',0),('acc_sw_en',0x05000000),
+                        ('acc_sleep_pwr',0x05020000),('acc_sw_ldobm3_en',0x05010000)]:
+        nodes['@dock']['function-'+field]=cells(82)+b'4WKp6DLr'+cells(index)
     for i,(controller,mapper) in enumerate((('device','dev'),('ehci0','ehci'),('ohci0','ohci'))):
         nodes.setdefault('usb-complex/usb-'+controller,{})['iommu-parent']=cells(10+i)
         nodes['dart-usb/mapper-usb'+mapper]={'AAPL,phandle':cells(10+i),'reg':cells(i)}
@@ -31,6 +37,15 @@ class HostAudit(unittest.TestCase):
         r=m.resources(fixture())
         self.assertEqual(r['tristar']['controller'],0x3501c000)
         self.assertFalse(r['ready_for_host_boot'])
+
+    def test_dock_ownership(self):
+        nodes=fixture()
+        self.assertFalse(m.resources(nodes)['accessory_power']['validated_for_writes'])
+        nodes['@dock']['function-acc_pwr']=nodes['@dock']['function-acc_sw_en']
+        with self.assertRaises(ValueError):m.resources(nodes)
+        nodes=fixture()
+        nodes['i2c3/tristar']['dock']=cells(1)
+        with self.assertRaises(ValueError):m.resources(nodes)
 
     def test_reject_wrong_dart(self):
         for name,key,value in [('dart-usb/mapper-usbehci','reg',2),
