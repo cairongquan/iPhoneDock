@@ -1,5 +1,7 @@
 # 变更记录
 
+[第 241 轮 · P0 实测](docs/results/J210-P0-241.md) · 当前会话低延迟读回 16.65 ms，可能撕裂，重登沿用 XPresent。先追踪 SpCl 全零来源，再核对 D2652 与附件策略，主机流编号已确认。复核 `node tools/check.mjs`、`git diff --check`、`/usr/bin/python3 -B tools/full/desktop.py online`（需在线）。无需重启。
+
 [第 240 轮 · 三项实测与复核](docs/results/J210-THREE-240.md) · 内屏区域 GLX 约 66.7 ms，已恢复约 33.3 ms 的 XPresent。先拆分首绘等待与读回，内放待 SpCl 实值和保护，Host 待 DART、附件供电与内核验证。无需重启。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/full/test-xfwm.sh`。
 
 [第 239 轮 · 三项联合推进](docs/results/J210-THREE-239.md) · GPU timeline 触发隔离断言，分段计时仍阻塞；MAX98728 保护实现缺失；J210 Host 审计和禁用节点合并通过，PHY/附件/DMA 链未完成。未安装启动项，无新重启命令。复核 `node tools/check.mjs`、`git diff --check`、`/usr/bin/python3 -B tools/peripherals/test_host_audit.py`。
