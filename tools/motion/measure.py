@@ -35,6 +35,11 @@ def measure(folder,backend,engine,window):
     socket='j210-motion-'+str(os.getpid())
     env=dict(os.environ,XDG_RUNTIME_DIR=str(folder))
     env.pop('WAYLAND_DISPLAY',None)
+    timing=os.getenv('J210_EGL_TIMING')
+    if timing and engine=='gl':
+        if not Path(timing).is_absolute() or not Path(timing).is_file():
+            raise ValueError('timing library must exist and be absolute')
+        env['LD_PRELOAD']=timing
     trace=os.getenv('J210_TIMELINE_DIR')
     if trace and (not Path(trace).is_absolute() or not Path(trace).is_dir()):
         raise ValueError('timeline directory must exist and be absolute')
