@@ -1,5 +1,7 @@
 # J210 路线图 · v0.3.8
 
+[第 236 轮 · 窗口动画与离线验证](docs/results/J210-MOTION-236.md) · M2 先验证窗口移动与动画长帧，再决定是否接入 XFCE。内放仍待反馈保护。以下为历史节点。
+
 [无线供电测试](docs/results/J210-WIFI-POWER.md) · 正式 `./iphonedock.sh`，调试 `./iphonedock_test.sh` 默认 j210-wifi-power，回退 `./iphonedock_test.sh touch-v2`。**内置 Wi-Fi 已通过 5 GHz 关联、独立 HTTPS、文件校验及 Firefox 实测**。下次复核冷启动自动连接、断线重连和休眠恢复。以下按版本保留历史结果。
 
 [v0.3.8 · 扬声器核查与方向适配](docs/results/J210-AV.md) · 已安装方向判断与手动回退。扬声器、自动旋转、Wi-Fi 尚未在实机打通，GPU 暂缓。

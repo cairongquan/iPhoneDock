@@ -1,5 +1,7 @@
 # J210 当前状态 · v0.3.8
 
+[第 236 轮 · 窗口动画与离线验证](docs/results/J210-MOTION-236.md) · 先在隔离 Linux 目录准备 Wayland 开发依赖并运行 `sh build.sh`，再对照缓存与裁剪。实屏延迟和漏采待验，日常保留 XPresent。MAX98728 保护未齐，保持禁用。复核 `/usr/bin/python3 -B tools/motion/test_motion.py`、`node tools/check.mjs`、`git diff --check`。
+
 [第 234 轮 · 拖动回归](docs/results/J210-DRAG-234.md) · 已回到 XPresent，应用 A12 保留。先在隔离环境消除整屏读取，再对比移动延迟和漏采。内放仍缺保护。复核 `sh tools/full/test-xfwm.sh`、`node tools/check.mjs`、`git diff --check`。
 
 [第 233 轮 · GLX 与 IIS 时钟](docs/results/J210-GLX-233.md) · 实屏 XRender + A12 GLX 16/16，Firefox WebGL 1 六组通过。内放未通，先核实 128 位帧候选和反馈保护。下次自然启动检查 `./iphonedock.sh desktop` 的 GLX 接管。复核 `sh tools/full/test-xfwm.sh`、`node tools/check.mjs`、`git diff --check`。
@@ -17,6 +19,16 @@
 [第 226–227 轮 · GPU 与内放](docs/results/J210-GPU-AUDIO-227.md) · 暂停实机操作。音频默认项和保护绕过尚未处理，勿直接重启试音。下次先离线核对 full 引导路径，再分项验证默认桌面 GPU 与受保护内放，最终单命令启动。复核 `node tools/check.mjs`、`git diff --check`。
 
 第 224–225 轮 · [DisplayLink 外屏方案](research/J210-DISPLAYLINK.md)仅作候选，未接机。扬声器 P0 优先级不变。外屏先离线核对 A12 Host 控制器、PHY 和附件供电，第 220 轮仅见 peripheral。获准后先验键盘反复插拔，再核对 Debian ARM64 用户态和 EVDI，验证独立 1080p、热插拔及键鼠共存。持续供电另验。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 223 轮 OpenCode 命令入口](docs/results/J210-OPENCODE-PATH-223.md) · 桌面终端原先找不到 `opencode`。已补 PATH 和系统链接，命令可启动。登录未测。扬声器 P0 仍优先。
+
+[第 221 轮软键盘拼音与 OpenCode](docs/results/J210-IME-OPENCODE-221.md) · 已安装 Fcitx5 拼音，自动测试打出汉字。OpenCode 2.6.6 已安装。手指点按待确认。扬声器 P0 仍优先。
+
+[第 220 轮 USB 键盘只读核对](docs/results/J210-USB-HID-220.md) · 机主已拔出本机并用 Lightning 转 USB 接键盘。运行树只有外设 USB，键盘未枚举。未切换角色、未进 DFU。扬声器 P0 仍优先。
+
+[第 219 轮 USB 只读核对](docs/results/J210-USB-219.md) · 当时 Mac 看不到 USB 设备。第 220 轮机主更正为接键盘，该轮连线结论保留备查。
+
+[第 218 轮内置扬声器 P0](docs/results/J210-SPEAKER-P0.md) · 已确认 AppleMAX98728Amp、16 位寄存器和左右槽候选 0/1。保护未就绪，声卡保持禁用。下一步先补 BCLK、复位实测和 Linux 保护，再考虑绑定。复核 `sh tools/peripherals/test-max98728.sh`、`node tools/check.mjs`。
 
 [第 217 轮内放与帧时间](docs/results/J210-SPEAKER-FRAMES.md) · 实机无声卡，先查 MAX98728 驱动、TDM 和保护。游戏已备份更新，54.54 FPS，真人触摸待验。复核 `/usr/bin/python3 -B tools/peripherals/j210-media-lab.py`、`node tools/check.mjs`。
 
@@ -91,8 +103,11 @@
 
 ## 当前阻塞与下一步
 
-- [GPU](docs/results/J210-GPU.md)：GFX 启动与 XFCE 日常桌面可用。阻塞仍是 GLES 整屏呈现/读回。
-- [SMC 调查](docs/results/J210-SMC.md)已确认基本手指触摸。下一步经授权后用独立启动项验证重启保留，另测多点与唤醒。
+- [第 218 轮扬声器 P0](docs/results/J210-SPEAKER-P0.md)：实机仍无声卡。阻塞是 MAX98728 Linux 驱动、BCLK、复位实测和扬声器保护。未完成前不播放。
+- [第 220 轮 USB 键盘](docs/results/J210-USB-HID-220.md)：Lightning 转 USB 键盘未被识别。阻塞是当前系统只有外设 USB，没有主机控制器和角色切换。Wi-Fi SSH 仍可用。
+- [第 221 轮拼音与 OpenCode](docs/results/J210-IME-OPENCODE-221.md)：Fcitx5 拼音自动测试通过。手指点按软键盘未测。
+- [第 223 轮 OpenCode 命令入口](docs/results/J210-OPENCODE-PATH-223.md)：桌面终端已能启动 OpenCode。登录未测。
+- GPU 读回、触摸保留和硬解后置，不改变扬声器第一优先级。
 - 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
 
 Debian 已整盘写入，并曾再次启动到内屏 XFCE。M1 已通过 USB 网络 SSH 登录和会话重连。M2 已通过内屏 XFCE、终端命令和窗口刷新。X11/XFCE 仍为 llvmpipe；GBM/Wayland/labwc 路径已见 G11P。启动仍需 Mac、DFU 和引导板。触控基本可用。外屏、读回验收、AVD 和独立启动另验。

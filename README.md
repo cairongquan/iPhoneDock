@@ -1,10 +1,16 @@
 # iPhoneDock
 
+日常桌面使用 `./iphonedock.sh desktop`。[第 236 轮 · 窗口动画与离线验证](docs/results/J210-MOTION-236.md)记录隔离实验依赖、复核命令和实屏验收边界。
+
 [窗口移动实测](docs/results/J210-DRAG-234.md) · `./iphonedock.sh desktop` 默认 XPresent，保留应用 A12 与 Firefox 兼容设置。上一轮 GLX 整屏读取影响拖动，已改为实验项。
 
 [内屏 GLX 与 Firefox 兼容说明](docs/results/J210-GLX-233.md) · 第 233 轮实验使用 XRender 合成与 A12 GLX 输出，项目浏览器使用 WebGL 1，内放仍未通。
 
 日常桌面用 `./iphonedock.sh desktop`，沿用原引导准备，运行中直接连接，不跑整机压力测试。应用 GL 已验证 A12，内放未通。[使用说明和限制](docs/results/J210-DESKTOP-232.md)
+
+[第 223 轮 OpenCode 命令入口](docs/results/J210-OPENCODE-PATH-223.md) · 桌面终端已能找到 `opencode`。登录未测。
+
+[第 218 轮内置扬声器 P0](docs/results/J210-SPEAKER-P0.md) · 已确认 AppleMAX98728Amp 和左右槽候选。保护未就绪，内放未通过。复核 `sh tools/peripherals/test-max98728.sh`。
 
 [2026-12-18 · J210 性能与硬解离线验证](docs/results/J210-PERFORMANCE.md) · CPU、双路 EGL 对照、视频解码及浏览器掉帧测试已准备。下次先核实固件交接和设备节点。AGX、AVD 和真机性能未验收。
 

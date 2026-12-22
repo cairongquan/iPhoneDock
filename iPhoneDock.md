@@ -1,5 +1,7 @@
 # iPhoneDock · J210 原生 Linux 桌面计划
 
+[第 236 轮 · 窗口动画与离线验证](docs/results/J210-MOTION-236.md) · 当前桌面使用 XPresent，应用可使用 A12。隔离合成实验不改变 M2 与驱动矩阵的验收要求。
+
 唯一目标为机主的 **iPad mini 5 Wi-Fi 64 GB**，实机识别为 iPad11,1 / J210AP，芯片 A12（T8020）。[设备档案](docs/J210.md)记录实机系统、来源及证据边界。[旧版方案](docs/history/D79-PLAN.md)仅用于追溯早期设计。
 
 ## 先验证什么

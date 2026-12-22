@@ -1,5 +1,7 @@
 # J210 接手指南 · v0.3.8
 
+[第 236 轮 · 窗口动画与离线验证](docs/results/J210-MOTION-236.md) · 先在隔离 Linux 目录准备 Wayland 开发依赖并运行 `sh build.sh`，再对照缓存与裁剪。实屏延迟和漏采待验，日常保留 XPresent。MAX98728 保护未齐，保持禁用。复核 `/usr/bin/python3 -B tools/motion/test_motion.py`、`node tools/check.mjs`、`git diff --check`。
+
 [第 234 轮 · 拖动回归](docs/results/J210-DRAG-234.md) · 已回到 XPresent，应用 A12 保留。先在隔离环境消除整屏读取，再对比移动延迟和漏采。内放仍缺保护。复核 `sh tools/full/test-xfwm.sh`、`node tools/check.mjs`、`git diff --check`。
 
 [第 233 轮 · GLX 与 IIS 时钟](docs/results/J210-GLX-233.md) · 实屏 XRender + A12 GLX 16/16，Firefox WebGL 1 六组通过。内放未通，先核实 128 位帧候选和反馈保护。下次自然启动检查 `./iphonedock.sh desktop` 的 GLX 接管。复核 `sh tools/full/test-xfwm.sh`、`node tools/check.mjs`、`git diff --check`。
@@ -17,6 +19,16 @@
 [第 226–227 轮 · GPU 与内放](docs/results/J210-GPU-AUDIO-227.md) · 暂停实机操作。音频默认项和保护绕过尚未处理，勿直接重启试音。下次先离线核对 full 引导路径，再分项验证默认桌面 GPU 与受保护内放，最终单命令启动。复核 `node tools/check.mjs`、`git diff --check`。
 
 第 224–225 轮 · [DisplayLink 外屏方案](research/J210-DISPLAYLINK.md)仅作候选，未接机。扬声器 P0 优先级不变。外屏先离线核对 A12 Host 控制器、PHY 和附件供电，第 220 轮仅见 peripheral。获准后先验键盘反复插拔，再核对 Debian ARM64 用户态和 EVDI，验证独立 1080p、热插拔及键鼠共存。持续供电另验。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 223 轮 OpenCode 命令入口](docs/results/J210-OPENCODE-PATH-223.md) · 桌面终端原先找不到 `opencode`。已补 PATH 和系统链接，命令可启动。登录未测。扬声器 P0 仍优先。
+
+[第 221 轮软键盘拼音与 OpenCode](docs/results/J210-IME-OPENCODE-221.md) · 已安装 Fcitx5 拼音，自动测试打出汉字。OpenCode 2.6.6 已安装。手指点按待确认。扬声器 P0 仍优先。
+
+[第 220 轮 USB 键盘只读核对](docs/results/J210-USB-HID-220.md) · 机主已拔出本机并用 Lightning 转 USB 接键盘。运行树只有外设 USB，键盘未枚举。未切换角色、未进 DFU。扬声器 P0 仍优先。
+
+[第 219 轮 USB 只读核对](docs/results/J210-USB-219.md) · 当时 Mac 看不到 USB 设备。第 220 轮机主更正为接键盘，该轮连线结论保留备查。
+
+[第 218 轮内置扬声器 P0](docs/results/J210-SPEAKER-P0.md) · 已确认 AppleMAX98728Amp、16 位寄存器和左右槽候选 0/1。保护未就绪，声卡保持禁用。下一步先补 BCLK、复位实测和 Linux 保护，再考虑绑定。复核 `sh tools/peripherals/test-max98728.sh`、`node tools/check.mjs`。
 
 [第 217 轮内放与帧时间](docs/results/J210-SPEAKER-FRAMES.md) · 实机无声卡，先查 MAX98728 驱动、TDM 和保护。游戏已备份更新，54.54 FPS，真人触摸待验。复核 `/usr/bin/python3 -B tools/peripherals/j210-media-lab.py`、`node tools/check.mjs`。
 
@@ -150,14 +162,16 @@ node tools/check.mjs
 
 ## 下一项工作
 
-- [GPU](docs/results/J210-GPU.md)：用 `./iphonedock_test.sh gpu`。日常 XFCE；横屏易触发 simpledrm 黑屏，恢复脚本会钉竖屏。
-- [SMC 调查](docs/results/J210-SMC.md)已确认基本手指触摸。下一步经授权后用独立启动项验证重启保留，另测多点与唤醒。
+- [第 218 轮扬声器 P0](docs/results/J210-SPEAKER-P0.md)：内置扬声器仍是第一优先级。保护、BCLK 和复位实测未完成前，保持 I²C2、功放和声卡禁用，不设置 `unsafe_speakers`。
+- [第 220 轮 USB 键盘](docs/results/J210-USB-HID-220.md)：当前 Linux 没有 USB 主机模式。未确认前不切换角色、不改设备树、不进 DFU。
+- [第 221 轮拼音与 OpenCode](docs/results/J210-IME-OPENCODE-221.md)：拼音自动测试已通过。下一步请机主用软键盘手指点按确认。
+- [第 223 轮 OpenCode 命令入口](docs/results/J210-OPENCODE-PATH-223.md)：桌面终端已能找到 `opencode`。登录和实际编程会话未测。
+- GPU、触摸和硬解不得压过扬声器保护与出声验收。
 
-1. GPU：优先可靠读回与桌面合成；再测 XFCE/Firefox/WebGL。禁止热解绑。
-2. 软件视频：1080p60 软解吞吐已测；Firefox 实播掉帧仍可补。
-3. 触控重启保留、外屏、充电和独立启动另验。
-4. USB 网卡 DHCP 仍未通过；本轮 SSH 曾改走 Wi-Fi `192.168.2.56`。
-5. 项目版本保持 v0.3.8，除非机主要求提升。
+1. 把 AppleMAX98728Amp 的 16 位寄存器语义、BCLK 和 GPIO 207 实测极性补成可复核条件。
+2. 在 Linux 侧具备限幅与电压电流反馈前，不绑定功放、不注册可播放声卡。
+3. 保护满足后再验证双功放绑定、ALSA、左右声道、音量和静音，并检查发热与失真。
+4. 项目版本保持 v0.3.8，除非机主要求提升。
 
 ## 不要做
 
