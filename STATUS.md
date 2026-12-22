@@ -1,5 +1,7 @@
 # J210 当前状态 · v0.3.8
 
+[第 238 轮 · 启动、动画和桌面文档](docs/results/J210-MOTION-238.md) · desktop 在线 A12/XPresent 通过，区域裁剪两轮约 4.1 ms，嵌套 GL 仍有长帧。先拆分复制耗时，实屏延迟待验。J210 Tristar 在 i2c3，不能照搬 XS Max 总线。内放保持禁用。复核 `node tools/check.mjs`、`git diff --check`、`/usr/bin/python3 -B tools/motion/test_motion.py`。
+
 [第 237 轮 · 完成度与前后摄](docs/results/J210-PROGRESS-CAMERA-237.md) · M1/M2 已通过，整机探针通过率不能代表总体完成度。摄像头有 ISP 移植参考，J210 前后摄仍未出图。保持现有优先级，摄像头先离线核对传感器、ISP 代际和驱动差异。复核 `node tools/check.mjs`、`git diff --check`。
 
 [第 236 轮 · 窗口动画与离线验证](docs/results/J210-MOTION-236.md) · 先在隔离 Linux 目录准备 Wayland 开发依赖并运行 `sh build.sh`，再对照缓存与裁剪。实屏延迟和漏采待验，日常保留 XPresent。MAX98728 保护未齐，保持禁用。复核 `/usr/bin/python3 -B tools/motion/test_motion.py`、`node tools/check.mjs`、`git diff --check`。

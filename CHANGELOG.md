@@ -1,5 +1,7 @@
 # 变更记录
 
+[第 238 轮 · 启动、动画和桌面文档](docs/results/J210-MOTION-238.md) · desktop 在线 A12/XPresent 通过，区域裁剪两轮约 4.1 ms，嵌套 GL 仍有长帧。先拆分复制耗时，实屏延迟待验。J210 Tristar 在 i2c3，不能照搬 XS Max 总线。内放保持禁用。复核 `node tools/check.mjs`、`git diff --check`、`/usr/bin/python3 -B tools/motion/test_motion.py`。
+
 [第 236 轮 · 窗口动画与离线验证](docs/results/J210-MOTION-236.md) · 补齐第 218–223 轮报告和 MAX98728 审计，收录第 235 轮图层缓存、动画采样与嵌套 Weston 配置。42 项 Python 测试通过，未复测实机。版本保持 v0.3.8。
 
 [第 234 轮 · 拖动回归](docs/results/J210-DRAG-234.md) · 已回到 XPresent，应用 A12 保留。先在隔离环境消除整屏读取，再对比移动延迟和漏采。内放仍缺保护。复核 `sh tools/full/test-xfwm.sh`、`node tools/check.mjs`、`git diff --check`。
