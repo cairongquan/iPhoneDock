@@ -1,0 +1,25 @@
+tools/full/desktop.py
+  s_88414014547c29::t_088f131878267f 39-40,86,96-103,114
+tools/full/test_desktop.py
+  s_88414014547c29::t_bfa5a84653b24e 19-20
+tools/full/xfwm-latency.sh
+  s_88414014547c29::t_ce94acf5a965db 1-44
+tools/full/xfwm-session.sh
+  s_88414014547c29::t_589100b67b8968 32-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "6843d427b672773ff43e8340b15f5b0bd52dd2fe",
+  "prompts": {},
+  "sessions": {
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
