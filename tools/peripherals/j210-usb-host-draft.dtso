@@ -1,0 +1,26 @@
+// J210 resource draft. Disabled until PHY, DMA and accessory policy are validated.
+/dts-v1/;
+/plugin/;
+
+&{/soc/bus@239000000} {
+    #address-cells = <2>;
+    #size-cells = <2>;
+    ehci@239200000 {
+        compatible = "generic-ehci";
+        reg = <0x2 0x39200000 0x0 0x10000>;
+        interrupt-parent = <&aic>;
+        interrupts = <0 446 4>;
+        power-domains = <&ps_usb2host0>;
+        iommus = <&dart_usb 1>;
+        status = "disabled";
+    };
+    ohci@239300000 {
+        compatible = "generic-ohci";
+        reg = <0x2 0x39300000 0x0 0x10000>;
+        interrupt-parent = <&aic>;
+        interrupts = <0 447 4>;
+        power-domains = <&ps_usb2host0>;
+        iommus = <&dart_usb 2>;
+        status = "disabled";
+    };
+};
