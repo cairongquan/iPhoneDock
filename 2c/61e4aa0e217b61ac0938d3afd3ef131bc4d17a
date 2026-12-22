@@ -1,0 +1,35 @@
+tools/peripherals/test-max98728.sh
+  s_058e4d594ec1e3::t_942c0d511fae66 1-7
+docs/results/J210-IME-OPENCODE-221.md
+  s_058e4d594ec1e3::t_0f7e91778b1c67 1-37
+docs/results/J210-OPENCODE-PATH-223.md
+  s_058e4d594ec1e3::t_4fd74281c426d7 1-26
+research/UPSTREAM.md
+  s_058e4d594ec1e3::t_1c981791206e82 5-6
+  s_058e4d594ec1e3::t_2b7e00675fdd3f 8
+  s_058e4d594ec1e3::t_041147d7f3dfff 7
+docs/results/J210-SPEAKER-P0.md
+  s_058e4d594ec1e3::t_4c2012acfd89ef 1-25
+tools/peripherals/j210-max98728-audit.py
+  s_058e4d594ec1e3::t_05fb6ef4ee363c 76
+  s_058e4d594ec1e3::t_3b3b005874893d 1-75,77-116
+docs/results/J210-USB-219.md
+  s_058e4d594ec1e3::t_fb6afe7fbf8d3c 1-2,12-14,16,18,21-28
+  s_058e4d594ec1e3::t_d8cb06319d5109 3-11,15,17,19-20,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "2c61e4aa0e217b61ac0938d3afd3ef131bc4d17a",
+  "prompts": {},
+  "sessions": {
+    "s_058e4d594ec1e3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c0924130-2c32-4a59-bc28-724bca58ee11",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
