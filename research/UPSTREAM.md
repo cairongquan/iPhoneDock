@@ -2,6 +2,10 @@
 
 唯一目标为 iPad mini 5 Wi-Fi（J210）。以下上游资料用于复查，不改变本机验收状态。
 
+内置扬声器对照：J210 使用双 MAX98728，原厂驱动是 `AppleMAX98728Amp`。Orchard 现有 MAX98721、MAX98723 和 t8020-speakers 不能直接绑定该机。公开 MAX98728 数据手册仍缺。详见[第 218 轮](../docs/results/J210-SPEAKER-P0.md)。
+
+USB 对照：本机 Linux 把 DWC2 配成外设 gadget，供 Mac 看到网卡和串口。第 220 轮只读核对时，Lightning 转 USB 键盘未被识别，运行树没有主机控制器。详见[键盘核对](../docs/results/J210-USB-HID-220.md)。上游 [A12 USB Host 研究](https://github.com/OrchardLinux/orchard/blob/main/docs/bring-up/usb-host-a12.md)仍是未上 J210 实测的计划，不能代替本机证据。
+
 | 证据 | 能确认的范围 | 下一项核对 |
 |---|---|---|
 | [Orchard v0.3.20](https://github.com/OrchardLinux/orchard/releases/tag/v0.3.20) | 发布记录提到 mini 5 可以启动。本机已用 Orchard 工具完成整盘安装和再次启动 | 上游公开日志仍可追溯，不改变本机已记录的启动依赖 |
