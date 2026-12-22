@@ -35,6 +35,9 @@ def measure(folder,backend,engine,window):
     socket='j210-motion-'+str(os.getpid())
     env=dict(os.environ,XDG_RUNTIME_DIR=str(folder))
     env.pop('WAYLAND_DISPLAY',None)
+    trace=os.getenv('J210_TIMELINE_DIR')
+    if trace and (not Path(trace).is_absolute() or not Path(trace).is_dir()):
+        raise ValueError('timeline directory must exist and be absolute')
     ini=folder/'motion.ini'
     ini.write_text(f'[core]\nrepaint-window={window}\n[shell]\nanimation=zoom\nclose-animation=fade\n')
     log=folder/'weston.log'
@@ -42,11 +45,14 @@ def measure(folder,backend,engine,window):
     cmd=['python3','-B',str(gpu),'run'] if engine=='gl' else []
     cmd+=['weston','--socket='+socket,'--config='+str(ini),'--log='+str(log),
           '--backend='+backend,'--renderer='+engine,'--width=2048','--height=1536','--idle-time=0']
+    if trace:
+        cmd+=['--debug']
+    reader=None
     with sp.Popen(cmd,env=env,stdout=sp.DEVNULL) as server:
         try:
             for _ in range(50):
                 if server.poll() is not None:
-                    raise RuntimeError('Weston stopped')
+                    raise RuntimeError('Weston stopped: '+(log.read_text()[-3000:] if log.exists() else 'no log'))
                 if (folder/socket).is_socket() and log.exists() and 'desktop-shell.so' in log.read_text():
                     break
                 time.sleep(.1)
@@ -58,15 +64,30 @@ def measure(folder,backend,engine,window):
             if engine=='gl' and ('GL renderer: zink Vulkan 1.3(Apple A12' not in data or
                     not any(f.resolve()==Path('/dev/dri/renderD128') for f in Path(f'/proc/{server.pid}/fd').glob('*'))):
                 raise RuntimeError('renderer')
+            if trace:
+                destination=Path(trace)/f'{backend}-{engine}-{window}.json'
+                reader=sp.Popen(['weston-debug','-o',str(destination),'timeline'],
+                                env=dict(env,WAYLAND_DISPLAY=socket),stdout=sp.DEVNULL)
+                time.sleep(.2)
+                if reader.poll() is not None:
+                    raise RuntimeError('timeline reader stopped')
             time.sleep(.75)
             output=sp.check_output(['./slide'],env=dict(env,WAYLAND_DISPLAY=socket),timeout=15,text=True)
             return dict(backend=backend,renderer=engine,repaint_ms=window,**analyze(output))
         finally:
+            if reader is not None:
+                reader.terminate()
+                try:
+                    reader.wait(3)
+                except sp.TimeoutExpired:
+                    reader.kill()
+                    reader.wait()
             server.terminate()
             try:
                 server.wait(3)
             except sp.TimeoutExpired:
                 server.kill()
+                server.wait()
 
 
 if __name__=='__main__':
