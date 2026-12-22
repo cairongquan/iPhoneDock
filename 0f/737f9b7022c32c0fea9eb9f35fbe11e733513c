@@ -1,0 +1,33 @@
+CHANGELOG.md
+  s_88414014547c29::t_4121c3d9c7a9e2 3-4
+HANDOFF.md
+  s_88414014547c29::t_140fc1eeee653d 3-4
+README.md
+  s_88414014547c29::t_d15f84c8d0d0be 3-4
+STATUS.md
+  s_88414014547c29::t_f33e2c1cb5ddb4 3-4
+TASKS.md
+  s_88414014547c29::t_af28e1407c7ee5 3-4
+docs/history/README.md
+  s_88414014547c29::t_7c49aa4dcb685e 252
+docs/results/J210-P0-241.md
+  s_88414014547c29::t_d1f855efc8bfcd 1-52
+iPhoneDock.md
+  s_88414014547c29::t_95fdd7f77f0908 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "0f737f9b7022c32c0fea9eb9f35fbe11e733513c",
+  "prompts": {},
+  "sessions": {
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
