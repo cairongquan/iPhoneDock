@@ -1,0 +1,81 @@
+HANDOFF.md
+  s_058e4d594ec1e3::t_d69fd396d22211 31-32
+  s_058e4d594ec1e3::t_e175199d4a41c0 27-29
+  s_058e4d594ec1e3::t_e12892d8b9a39b 23-24
+  s_058e4d594ec1e3::t_f71d6512019dbb 166
+  s_058e4d594ec1e3::t_2c6a5443c0276d 25-26
+  s_058e4d594ec1e3::t_d42dd072106011 30
+  s_058e4d594ec1e3::t_e925de7d20a9dd 165,169,171-174
+  s_058e4d594ec1e3::t_29bf76bb1da702 167-168
+  s_88414014547c29::t_970a441d473e03 3-4
+docs/history/README.md
+  s_058e4d594ec1e3::t_2abffd7e18a88b 232
+  s_058e4d594ec1e3::t_d3e62f301bb45f 229
+  s_058e4d594ec1e3::t_deb6e5fa8009ed 233
+  s_058e4d594ec1e3::t_3cacb76198afb7 234
+  s_058e4d594ec1e3::t_087dca814a9c48 230-231
+  s_88414014547c29::t_d6823df6418b97 246-247
+docs/results/J210-MOTION-236.md
+  s_88414014547c29::t_c1769a48d7c6f0 1-33
+  s_88414014547c29::t_5b6efd242723a3 34-35
+CHANGELOG.md
+  s_058e4d594ec1e3::t_a9d48c0ecbeb75 23-24
+  s_058e4d594ec1e3::t_447ac5f60c3abd 30
+  s_058e4d594ec1e3::t_cd9a3eaa1a12d1 25-26
+  s_058e4d594ec1e3::t_c44c09ad0adeed 31-32
+  s_058e4d594ec1e3::t_64623a8237bcf0 27-29
+  s_88414014547c29::t_c9debdfb361c16 3-4
+TASKS.md
+  s_058e4d594ec1e3::t_7c6ee1ee498665 114
+  s_058e4d594ec1e3::t_748542c40316d1 23-24
+  s_058e4d594ec1e3::t_e933cc1ce871ae 112
+  s_058e4d594ec1e3::t_c2a79c2214eeec 30
+  s_058e4d594ec1e3::t_0d540bd3454664 31-32
+  s_058e4d594ec1e3::t_2f3cc20a8407f2 122
+  s_058e4d594ec1e3::t_19095b5ad52d88 111,115
+  s_058e4d594ec1e3::t_e9a3f60c251d6f 25-26
+  s_058e4d594ec1e3::t_ab78d672c3e091 113
+  s_058e4d594ec1e3::t_d7fb406ef0e1c5 27-29
+  s_88414014547c29::t_5aa5a9641a9478 3-4
+STATUS.md
+  s_058e4d594ec1e3::t_66db987b5de6cc 27-29
+  s_058e4d594ec1e3::t_80685ade3dfa24 108-109
+  s_058e4d594ec1e3::t_03452b5aee5971 25-26
+  s_058e4d594ec1e3::t_1c0afdff04e80b 106,110
+  s_058e4d594ec1e3::t_cf42a92fa9b932 31-32
+  s_058e4d594ec1e3::t_385b62974cf43a 107
+  s_058e4d594ec1e3::t_4653583173501d 23-24
+  s_058e4d594ec1e3::t_6ad88e51fe262e 30
+  s_88414014547c29::t_3d283b5afc186a 3-4
+README.md
+  s_058e4d594ec1e3::t_4c38abbfea106a 13
+  s_88414014547c29::t_0a9dfdca1e91cc 3-4,11-12,14
+ROADMAP.md
+  s_88414014547c29::t_888673c17b36c1 3-4
+iPhoneDock.md
+  s_88414014547c29::t_9f4dc05f9c260b 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "a89805b5fa0a6cb01991683f05609bcfd68f5ad9",
+  "prompts": {},
+  "sessions": {
+    "s_058e4d594ec1e3": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "c0924130-2c32-4a59-bc28-724bca58ee11",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
