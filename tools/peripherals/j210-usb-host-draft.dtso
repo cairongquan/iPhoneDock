@@ -11,6 +11,8 @@
         interrupt-parent = <&aic>;
         interrupts = <0 446 4>;
         power-domains = <&ps_usb2host0>;
+        phys = <&ausbphy0 3>;
+        phy-names = "usb2-phy";
         iommus = <&dart_usb 1>;
         status = "disabled";
     };
@@ -20,6 +22,8 @@
         interrupt-parent = <&aic>;
         interrupts = <0 447 4>;
         power-domains = <&ps_usb2host0>;
+        phys = <&ausbphy0 3>;
+        phy-names = "usb2-phy";
         iommus = <&dart_usb 2>;
         status = "disabled";
     };

@@ -1,0 +1,11 @@
+--- a/drivers/phy/apple/ausb.c
++++ b/drivers/phy/apple/ausb.c
+@@ -256 +256,5 @@
+-	set32(aphy->base + AUSB_SIG, AUSB_SIG_VBUSDET_FORCE_EN);
++	if (aphy->host && aphy->hw && aphy->hw->sig_device_bits)
++		clear32(aphy->base + AUSB_SIG,
++			AUSB_SIG_DEVICE_T8011 | AUSB_SIG_VBUSDET_FORCE_EN);
++	else
++		set32(aphy->base + AUSB_SIG, AUSB_SIG_VBUSDET_FORCE_EN);
+@@ -717,0 +722 @@
++	.sig_device_bits = true,

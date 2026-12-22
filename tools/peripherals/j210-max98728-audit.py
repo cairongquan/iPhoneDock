@@ -62,6 +62,7 @@ def audit_adt(nodes):
     require(all(len(left[k]) == v and k not in right for k, v in sizes.items()), 'paired metadata')
     require(cells(left['speaker-protection']) == (1,), 'speaker-protection')
     require(left['speaker-eq'].rstrip(b'\0') == b'syscfg/SpEQ', 'SpEQ')
+    require(left['speaker-calib'] == b'syscfg/SpCl/0x24,zeroes/0x24\0', 'calibration source reference')
     require(left['enable-glitch-filter'] == b'', 'empty glitch filter')
     tdm = list(left['tdm-config'])
     require(tdm[0] == 4 and tdm[8] == 4, 'tdm-config slot candidate')
@@ -79,8 +80,9 @@ def audit_adt(nodes):
     require(cells(left['interrupts']) == (209, 1), 'IRQ 209')
     require(cells(data['reg'])[5:7] == (3, 15), 'audio-data slot/width candidates')
     require(cells(nodes['mca1/mca1a']['mclk-config']) == (1, 0xffffffff), 'mclk-config')
+    print('Calibration property is a syscfg source reference, not decoded calibration coefficients.')
     print('ADT: MAX98728 0x3a/0x39, tdm-config[0]=4, speaker-config slot bytes 0/1.')
-    print('ADT: speaker-protection=1, calib 29 bytes withheld, reset GPIO 207 flags 0x10001.')
+    print('ADT: speaker-protection=1, SpCl reference 29 bytes, requested payload 36 bytes, reset GPIO 207 flags 0x10001.')
     print('ADT: audio-data fields 3 and 15 are candidates only. BCLK is not recorded.')
 
 
