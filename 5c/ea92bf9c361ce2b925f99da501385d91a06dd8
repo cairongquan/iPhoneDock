@@ -1,0 +1,38 @@
+tools/motion/measure.py
+  s_88414014547c29::t_c1df5c3a211454 38-42
+tools/motion/xfwm-damage-upload.c
+  s_88414014547c29::t_ebbdb2625a004b 1,3-39,44-90
+  s_88414014547c29::t_639932a575725f 2,40-43
+tools/motion/build.sh
+  s_88414014547c29::t_c1df5c3a211454 12-13
+tools/motion/test-timing.c
+  s_88414014547c29::t_c1df5c3a211454 1-53
+tools/motion/egl-timing.c
+  s_88414014547c29::t_85fda01de86961 1-12,14-16,37-45,47-49,51-54,56-59,61-63,79,84,89-90,92-93,108-111,119-125,127-137
+  s_88414014547c29::t_e190eca7174008 24-36,50,55,60,91,94-97,104-107,118
+  s_88414014547c29::t_9b8fe76c93f245 17-23,46,64-74,98,102-103,112,116-117
+  s_88414014547c29::t_04530729bc69fa 13,75-78,80-83,85-88,99-101,113-115,126
+tools/motion/xfwm-compare.py
+  s_88414014547c29::t_7fb049bdd70823 1-32,36-55,60-110
+  s_88414014547c29::t_067b4706d3efc1 33-35
+  s_88414014547c29::t_c1df5c3a211454 58-59
+  s_88414014547c29::t_8e4e7e915c8b04 56-57
+tools/motion/test-timing.sh
+  s_88414014547c29::t_f22667d027b76c 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "5cea92bf9c361ce2b925f99da501385d91a06dd8",
+  "prompts": {},
+  "sessions": {
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
