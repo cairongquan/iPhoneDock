@@ -23,14 +23,28 @@ def resources(nodes):
         if reg[:4]!=(offset,0,0x10000,0) or words(node['interrupts'])!=(irq,):
             raise ValueError('unexpected J210 host resources')
         result[name.rsplit('/',1)[1]]={'offset':offset,'size':0x10000,'irq':irq}
+    streams={}
+    seen=set()
+    for index,(controller,mapper) in enumerate((('device','dev'),('ehci0','ehci'),('ohci0','ohci'))):
+        parent=words(nodes['usb-complex/usb-'+controller]['iommu-parent'])
+        target=nodes['dart-usb/mapper-usb'+mapper]
+        if (len(parent)!=1 or not parent[0] or parent in seen or
+                parent!=words(target['AAPL,phandle']) or words(target['reg'])!=(index,)):
+            raise ValueError('unexpected USB DART mapping')
+        seen.add(parent)
+        streams[controller]=index
+    result['adt_streams']=streams
     bus=nodes['i2c3']
-    amp=nodes['i2c3/tristar']
+    tristar=nodes['i2c3/tristar']
+    if b'pmu,d2652' not in nodes['spmi/spmi-pmu']['compatible'].split(b'\0'):
+        raise ValueError('unexpected J210 PMU')
+    result['pmu']='d2652'
     if (words(bus['reg'])!=(0x3501c000,0,0x1000,0) or words(bus['clock-gates'])!=(0x44,)
-            or amp['compatible'].rstrip(b'\0')!=b'tristar,cbtl1612' or words(amp['reg'])[0]!=0x1a):
+            or tristar['compatible'].rstrip(b'\0')!=b'tristar,cbtl1612' or words(tristar['reg'])[0]!=0x1a):
         raise ValueError('unexpected J210 Tristar route')
     result['tristar']={'bus':'i2c3','controller':0x3501c000,'clock_gate':0x44,'address':0x1a}
     result['ready_for_host_boot']=False
-    result['unverified']=['DART streams 1/2 and bootloader mapping',
+    result['unverified']=['Linux DMA ownership and runtime translation for host streams 1/2',
                           'AUSB role transition and device return',
                           'CBTL1612 accessory policy on J210',
                           'adapter power and charge-through']

@@ -13,12 +13,17 @@ def cells(*values):
 
 
 def fixture():
-    return {
+    nodes={
+        'spmi/spmi-pmu':{'compatible':b'pmu,spmi\0pmu,d2652\0'},
         'usb-complex/usb-ehci0':{'reg':cells(0x200000,0,0x10000,0,0x20,0,4,0),'interrupts':cells(446)},
         'usb-complex/usb-ohci0':{'reg':cells(0x300000,0,0x10000,0,0x20,0,4,0),'interrupts':cells(447)},
         'i2c3':{'reg':cells(0x3501c000,0,0x1000,0),'clock-gates':cells(0x44)},
         'i2c3/tristar':{'reg':cells(0x1a,0x9c4,0,0),'compatible':b'tristar,cbtl1612\0'},
     }
+    for i,(controller,mapper) in enumerate((('device','dev'),('ehci0','ehci'),('ohci0','ohci'))):
+        nodes.setdefault('usb-complex/usb-'+controller,{})['iommu-parent']=cells(10+i)
+        nodes['dart-usb/mapper-usb'+mapper]={'AAPL,phandle':cells(10+i),'reg':cells(i)}
+    return nodes
 
 
 class HostAudit(unittest.TestCase):
@@ -26,6 +31,18 @@ class HostAudit(unittest.TestCase):
         r=m.resources(fixture())
         self.assertEqual(r['tristar']['controller'],0x3501c000)
         self.assertFalse(r['ready_for_host_boot'])
+
+    def test_reject_wrong_dart(self):
+        for name,key,value in [('dart-usb/mapper-usbehci','reg',2),
+                               ('usb-complex/usb-ohci0','iommu-parent',10)]:
+            nodes=fixture()
+            nodes[name][key]=cells(value)
+            with self.assertRaises(ValueError):m.resources(nodes)
+
+    def test_other_pmu_rejected(self):
+        nodes=fixture()
+        nodes['spmi/spmi-pmu']['compatible']=b'pmu,d2365'
+        with self.assertRaises(ValueError):m.resources(nodes)
 
     def test_other_board_bus_rejected(self):
         nodes=fixture()

@@ -25,10 +25,15 @@ root=/soc/bus@239000000
 phy=$(fdtget "$base" /__symbols__ ausbphy0)
 handle=$(fdtget "$base" "$phy" phandle)
 test "$(fdtget "$base" "$root/usbdev@239100000" phys)" = "$handle 3"
+dart=$(fdtget "$base" /__symbols__ dart_usb)
+dart_handle=$(fdtget "$base" "$dart" phandle)
+stream=1
 for node in ehci@239200000 ohci@239300000; do
     test "$(fdtget "$work/merged.dtb" "$root/$node" status)" = disabled
     test "$(fdtget "$work/merged.dtb" "$root/$node" phys)" = "$handle 3"
     test "$(fdtget "$work/merged.dtb" "$root/$node" phy-names)" = usb2-phy
+    test "$(fdtget "$work/merged.dtb" "$root/$node" iommus)" = "$dart_handle $stream"
+    stream=$((stream+1))
 done
 test "$(fdtget "$work/merged.dtb" "$root/usbdev@239100000" dr_mode)" = peripheral
 test "$(fdtget "$work/merged.dtb" /soc/i2c@235018000 status)" = disabled
