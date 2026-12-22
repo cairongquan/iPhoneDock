@@ -1,0 +1,31 @@
+docs/history/README.md
+  s_88414014547c29::t_4facefa58f649a 249
+STATUS.md
+  s_88414014547c29::t_4facefa58f649a 3-4
+docs/results/J210-MOTION-238.md
+  s_88414014547c29::t_4facefa58f649a 1-44,57-72
+  s_88414014547c29::t_d2e9d144fedb62 45-56
+TASKS.md
+  s_88414014547c29::t_4facefa58f649a 3-4
+HANDOFF.md
+  s_88414014547c29::t_4facefa58f649a 3
+  s_88414014547c29::t_31c7a6f5993627 2
+CHANGELOG.md
+  s_88414014547c29::t_4facefa58f649a 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "aeb77698a35916af9bb1780276c3449cbd66993f",
+  "prompts": {},
+  "sessions": {
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
