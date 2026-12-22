@@ -1,5 +1,7 @@
 # J210 任务清单
 
+[第 237 轮 · 完成度与前后摄](docs/results/J210-PROGRESS-CAMERA-237.md) · M1/M2 已通过，整机探针通过率不能代表总体完成度。摄像头有 ISP 移植参考，J210 前后摄仍未出图。保持现有优先级，摄像头先离线核对传感器、ISP 代际和驱动差异。复核 `node tools/check.mjs`、`git diff --check`。
+
 [第 236 轮 · 窗口动画与离线验证](docs/results/J210-MOTION-236.md) · 先在隔离 Linux 目录准备 Wayland 开发依赖并运行 `sh build.sh`，再对照缓存与裁剪。实屏延迟和漏采待验，日常保留 XPresent。MAX98728 保护未齐，保持禁用。复核 `/usr/bin/python3 -B tools/motion/test_motion.py`、`node tools/check.mjs`、`git diff --check`。
 
 [第 234 轮 · 拖动回归](docs/results/J210-DRAG-234.md) · 已回到 XPresent，应用 A12 保留。先在隔离环境消除整屏读取，再对比移动延迟和漏采。内放仍缺保护。复核 `sh tools/full/test-xfwm.sh`、`node tools/check.mjs`、`git diff --check`。
