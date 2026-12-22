@@ -1,0 +1,30 @@
+tools/peripherals/host-observe.py
+  s_88414014547c29::t_a1ba8d7a690cc6 1-40
+tools/peripherals/j210-board.py
+  s_88414014547c29::t_04dbfa4dd91f6d 42
+tools/peripherals/test_host_observe.py
+  s_88414014547c29::t_83ebdbdae9c094 1-30
+tools/full/wifi-recovery.py
+  s_88414014547c29::t_411dacbda016a8 1-28
+tools/peripherals/test_host_audit.py
+  s_88414014547c29::t_04dbfa4dd91f6d 23-28,41-48
+  s_88414014547c29::t_d6aea3785c1837 49
+tools/peripherals/j210-host-audit.py
+  s_88414014547c29::t_04dbfa4dd91f6d 46-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "893a205dd9aa8d5f20e63c3d7c621eafdb0dea2d",
+  "prompts": {},
+  "sessions": {
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
