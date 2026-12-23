@@ -1,5 +1,7 @@
 # J210 当前状态 · v0.3.8
 
+第 270 轮 · [USB Host 移植计划](docs/J210-USB-HOST-PLAN.md) · [操作手册](docs/J210-USB-HOST-RUNBOOK.md) · [主机检查](docs/results/J210-USB-HOST-270.md)。先核对 J210 运行镜像来源与 complex 接口，缺少受控接口则走内核适配。当前禁用节点草案不可引导。复核 `node tools/check.mjs`、`git diff --check`。
+
 [第 269 轮 · A12 主机选择对照](docs/results/J210-USB-HOST-269.md) · 先对照 Linux #559，核对 changeset 生效前的主机选择与回滚。XS 已出 HID，J210 尚未验证，供电路径不同。复核 `node tools/check.mjs`、`git diff --check`。
 
 [第 268 轮 · DL-6950](research/J210-DISPLAYLINK.md) · 先核对坞型号和 USB 2.0 回退。在线运行 `/usr/bin/python3 -B tools/full/desktop.py host-status`，待真实下游枚举与 16 KB 页驱动验证。复核 `node tools/check.mjs`、`git diff --check`。
