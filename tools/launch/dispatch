@@ -4,7 +4,7 @@ set -eu
 umask 077
 usage() {
     echo '正式 ./iphonedock.sh [desktop|--net]
-desktop 已启动时直接连接，否则按原流程引导 GPU 桌面。跳过整机测试，内放未通。
+desktop 已启动时直接连接并进入 USB Host；USB 网卡不可用时走本机 Wi-Fi SSH。否则按原流程引导 GPU 桌面。跳过整机测试，内放未通。
 调试 ./iphonedock_test.sh [online|workspace|full|gpu-dma|wifi-power|wifi|touch-v2|smc|touch|gpu-test|gpu|--net]
 gpu-dma 独立实验项，登录 GL 应用与 MCA DMA 检查，功放保持禁用。可能黑屏。
 workspace 在已登录的桌面打开临时 GPU 工作区。
@@ -30,6 +30,9 @@ case "$mode:$#:${1-}" in
         case "$usb" in
             *"Debian GNU/Linux"*) exec /usr/bin/python3 -Bu tools/full/desktop.py online ;;
         esac
+        if /usr/bin/python3 -B tools/full/desktop.py reachable; then
+            exec /usr/bin/python3 -Bu tools/full/desktop.py online
+        fi
         name=日常桌面; entry=j210-gpu-dma; id=desktop ;;
     stable:0:) name=正式; entry=debian-22a31a18-7.3.0-rc1-orchard-apple-16k; id=relaunch ;;
     debug:0:|debug:1:wifi-power) name=无线供电调试; entry=j210-wifi-power; id=wifi-power ;;

@@ -123,11 +123,17 @@ import sys,os
 print('desktop',sys.argv[1])
 if sys.argv[1]=='online':
     sys.exit(int(os.getenv('ONLINE_RC','0')))
+if sys.argv[1]=='reachable':
+    sys.exit(0 if os.getenv('WIFI_OK')=='1' else 1)
 PY
 rm -f "$d/mock-data"
 USB_DEVICE='Debian GNU/Linux@1' PATH="$d/bin:$PATH" "$a" desktop > "$d/result"
 grep -qx 'desktop online' "$d/result"
 if ONLINE_RC=3 USB_DEVICE='Debian GNU/Linux@1' PATH="$d/bin:$PATH" "$a" desktop > "$d/result"; then exit 1; fi
+test ! -e "$d/mock-data"
+rm -f "$d/mock-data"
+WIFI_OK=1 PATH="$d/bin:$PATH" "$a" desktop > "$d/result"
+grep -qx 'desktop online' "$d/result"
 test ! -e "$d/mock-data"
 if "$b" desktop >/dev/null 2>&1; then exit 1; fi
 cat > "$mock" <<'MOCK'

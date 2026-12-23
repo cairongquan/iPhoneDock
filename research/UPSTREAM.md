@@ -4,7 +4,7 @@
 
 内置扬声器对照：J210 使用双 MAX98728，原厂驱动是 `AppleMAX98728Amp`。Orchard 现有 MAX98721、MAX98723 和 t8020-speakers 不能直接绑定该机。公开 MAX98728 数据手册仍缺。详见[第 218 轮](../docs/results/J210-SPEAKER-P0.md)。
 
-USB 对照：本机 Linux 把 DWC2 配成外设 gadget，供 Mac 看到网卡和串口。第 220 轮只读核对时，Lightning 转 USB 键盘未被识别，运行树没有主机控制器。详见[键盘核对](../docs/results/J210-USB-HID-220.md)。上游 [A12 USB Host 研究](https://github.com/OrchardLinux/orchard/blob/main/docs/bring-up/usb-host-a12.md)仍是未上 J210 实测的计划，不能代替本机证据。
+USB 对照：本机 Linux 把 DWC2 配成外设 gadget，供 Mac 看到网卡和串口。第 220 轮和第 243 轮只读核对时，运行树没有主机控制器，现有 S8000 角色驱动未绑定。第 244 轮在授权后加载了运行期主机模块。第 245 轮已绑定 EHCI/OHCI。第 247 轮换成 G903 接收器后仍未枚举。第 248 轮已写入方向 1 的 USB 路由。第 249 轮已写入 rLD6 三步开启码。第 250 轮做完剩余软件步骤后，USB 仍为 SE0。第 251 轮只读复核时，Lightning 身份重新识别为 USB2 相机转接头，路由已回到 0x00，USB 仍只有根集线器。第 252 轮机主报告同一套转接头在 SE2 上可工作；J210 当时识别到相机转接头且外电上线，USB 仍只有根集线器。第 253 轮在外电上线后写入方向 2 路由并完成握手和供电重开，USB 仍为 SE0。第 254 轮机主确认 USB 口有电后，PHY 线缆位仍为 0，USB 仍为 SE0。第 255 轮 G903 插回后扫完 Tristar mux，仍未枚举；当时外电离线。第 256 轮外电重新上线后复扫 mux 并重进 host，仍未枚举。第 257 轮只读复核仍是 host、外电 online、`status=0xe3`、路由 `0x1a`/`0x03`；主机 PHY 复位后仍未枚举。第 258 轮连续做完 PHY errata、ID 握手和 uart7 ACK 后仍未枚举。第 262 轮重新开机后，运行期模块消失，系统回到默认外设 USB。SE2 成功不能代替 J210 验收。详见[第 258 轮](../docs/results/J210-USB-HOST-258.md)和[第 262 轮](../docs/results/J210-USB-HOST-262.md)。上游 [A12 USB Host 研究](https://github.com/OrchardLinux/orchard/blob/main/docs/bring-up/usb-host-a12.md)仍是未上 J210 实测的计划，不能代替本机证据。
 
 | 证据 | 能确认的范围 | 下一项核对 |
 |---|---|---|

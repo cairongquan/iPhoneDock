@@ -9,6 +9,10 @@ import tempfile
 import run
 import report
 
+WIFI = Path('diagnostics/j210-ssh/wifi-target')
+HOST_KO = '/home/tablet/j210-host/mod/j210-usb-host.ko'
+SWITCH = Path('tools/peripherals/j210-host-switch.py')
+
 
 def preflight():
     if not (run.key.is_file() and run.known.is_file()):
@@ -48,6 +52,108 @@ def describe(data):
         return 3
     print('桌面已就绪，可以使用。')
     return 0
+
+
+def password_bytes():
+    path=run.install/'password'
+    if not path.is_file():
+        raise SystemExit('缺少本机 sudo 口令文件，未切换 USB Host。')
+    data=path.read_bytes().splitlines()[0]+b'\n'
+    if not data.strip():
+        raise SystemExit('本机 sudo 口令为空，未切换 USB Host。')
+    return data
+
+
+def ssh_base(target):
+    return ['ssh','-F','/dev/null','-i',str(run.key),'-oBatchMode=yes','-oIdentitiesOnly=yes',
+            '-oStrictHostKeyChecking=yes','-oUserKnownHostsFile='+str(run.known),
+            '-oHostKeyAlias=172.16.42.1','-oConnectTimeout=4','tablet@'+target]
+
+
+def j210(ssh):
+    try:
+        return subprocess.run(ssh+['grep -aq apple,j210 /proc/device-tree/compatible'],
+                              capture_output=True,timeout=6).returncode==0
+    except (OSError,subprocess.TimeoutExpired):
+        return False
+
+
+def wifi_target():
+    if not WIFI.is_file():
+        return None
+    value=WIFI.read_text().strip()
+    if not value or any(ch in value for ch in ' \t\r/@'):
+        return None
+    return value
+
+
+def try_usb():
+    try:
+        probe=subprocess.run(['sh','tools/full/usb'],capture_output=True,text=True,timeout=5)
+    except (OSError,subprocess.TimeoutExpired):
+        return None
+    if probe.returncode:
+        return None
+    target=probe.stdout.strip()
+    if not target:
+        return None
+    ssh=ssh_base(target)
+    return ssh if j210(ssh) else None
+
+
+def try_wifi():
+    target=wifi_target()
+    if not target:
+        return None
+    ssh=ssh_base(target)
+    return ssh if j210(ssh) else None
+
+
+def connect_desktop(cold):
+    if cold:
+        return run.connect('boot')
+    print('正在检查 Debian USB 网卡和 Wi-Fi SSH…',flush=True)
+    ssh=try_usb() or try_wifi()
+    if ssh:
+        print('J210 SSH 已连接，机型验证通过。',flush=True)
+        return ssh
+    raise SystemExit('未能通过 USB 或 Wi-Fi 连接已启动的 J210，未启动 DFU。')
+
+
+def reachable():
+    return 0 if try_usb() or try_wifi() else 1
+
+
+def enable_usb_host(ssh):
+    if not SWITCH.is_file():
+        raise SystemExit('缺少 USB Host 切换脚本，未切换。')
+    password=password_bytes()
+    def sudo(cmd,data=b'',limit=20):
+        result=subprocess.run(ssh+["sudo -S -p '' "+cmd],input=password+data,
+                              capture_output=True,timeout=limit)
+        if result.returncode:
+            err=(result.stderr or result.stdout).decode()[-400:].strip()
+            raise SystemExit('USB Host 切换失败：'+(err or cmd))
+        return result.stdout.decode()
+    loaded=subprocess.run(ssh+['test -r /sys/kernel/j210_usb_host/role'],
+                          capture_output=True,timeout=8)
+    if loaded.returncode:
+        exists=subprocess.run(ssh+['test -f '+HOST_KO],capture_output=True,timeout=8)
+        if exists.returncode:
+            raise SystemExit('设备上没有 j210-usb-host.ko，未切换 USB Host。')
+        sudo('insmod '+HOST_KO)
+    status=subprocess.run(ssh+['cat /sys/kernel/j210_usb_host/status'],
+                          capture_output=True,timeout=8)
+    text=status.stdout.decode()
+    if 'role=host' in text:
+        print('USB Host · 已是 host')
+        if text.strip():
+            print(text.strip())
+        return
+    out=sudo('python3 -B - host',SWITCH.read_bytes(),25)
+    print('USB Host · 已切换')
+    if out.strip():
+        print(out.strip())
 
 
 def inspect(ssh,cold):
@@ -92,9 +198,11 @@ def main(mode):
     preflight()
     if mode=='check':
         return 0
+    if mode=='reachable':
+        return reachable()
     os.umask(0o077)
     if mode in ('off','xpresent'):
-        ssh=run.connect('online')
+        ssh=connect_desktop(False)
         current=inspect(ssh,False)
         if not current['foreground'] or current.get('compositor')!='xpresent':
             raise SystemExit('桌面未就绪，未切换。')
@@ -102,16 +210,19 @@ def main(mode):
         subprocess.run(ssh+['sh -s -- '+mode],input=script,timeout=18,check=True)
         return describe(inspect(ssh,False))
     cold=mode=='boot'
-    data=inspect(run.connect('boot' if cold else 'online'),cold)
+    ssh=connect_desktop(cold)
+    data=inspect(ssh,cold)
     path=run.install/'desktop.json'
     with tempfile.NamedTemporaryFile(dir=run.install,mode='w',delete=False) as tmp:
         json.dump(data,tmp)
     Path(tmp.name).replace(path)
-    return describe(data)
+    rc=describe(data)
+    enable_usb_host(ssh)
+    return rc
 
 
 if __name__=='__main__':
-    if sys.argv[1:] not in (['boot'],['online'],['check'],['off'],['xpresent']):
+    if sys.argv[1:] not in (['boot'],['online'],['check'],['reachable'],['off'],['xpresent'],['direct']):
         raise SystemExit(2)
     try:
         sys.exit(main(sys.argv[1]))

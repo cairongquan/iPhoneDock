@@ -1,5 +1,35 @@
 # J210 接手指南 · v0.3.8
 
+[第 266 轮 · 灯不亮，只读核对 Host](docs/results/J210-USB-HOST-266.md) · 当前仍是 host。Linux 启动标识未变。附件供电模块未加载，灯不亮。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 258 轮 · 连续主机路径与 uart7](docs/results/J210-USB-HOST-258.md) · 连续主机、PHY、ID 握手和 uart7 ACK 都做过后，USB 仍只有根集线器。当时仍是 host、`0x1a`/`0x03`、`status=0xe3`。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 257 轮 · CBTL1612 到 AUSB 通路](docs/results/J210-USB-HOST-257.md) · 只读复核仍是 host、外电 online、`status=0xe3`、路由 `0x1a`/`0x03`。主机 PHY 复位后 USB 仍为 SE0，线缆位仍为 0。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 256 轮 · 供电恢复后再试](docs/results/J210-USB-HOST-256.md) · 外电已重新上线。供电条件下 mux 全扫和主机重进后，USB 仍为 SE0，PHY 线缆位仍为 0。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 255 轮 · G903 插回排查](docs/results/J210-USB-HOST-255.md) · G903 插回后 mux 全扫仍未枚举。当前外电离线，PHY 线缆位仍为 0。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 254 轮 · USB 口有电后排查](docs/results/J210-USB-HOST-254.md) · 机主确认 USB 口有电。PHY 仍看不到线缆，USB 仍为 SE0。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 253 轮 · 供电后主机路径](docs/results/J210-USB-HOST-253.md) · 方向 2 路由、握手和供电重开后，USB 仍为 SE0，接收器未出现。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 252 轮 · SE2 对照](docs/results/J210-USB-HOST-252.md) · 机主报告同一套转接头在 SE2 上可工作。J210 当前识别到相机转接头且外电上线，USB 仍只有根集线器。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 251 轮 · 转接头身份](docs/results/J210-USB-HOST-251.md) · Lightning 身份已重新识别为 USB2 相机转接头，USB 仍只有根集线器。路由已回到 0x00。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 250 轮 · 连续主机路径](docs/results/J210-USB-HOST-250.md) · 剩余软件步骤已做完，USB 仍为 SE0，接收器未出现。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 249 轮 · 附件供电](docs/results/J210-USB-HOST-249.md) · rLD6 三步开启码已写入，接收器仍未枚举。供电保持打开。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 248 轮 · 相机转接头 USB 路由](docs/results/J210-USB-HOST-248.md) · 方向 1 路由已写成 dx=0xa1、acc=0x30。接收器仍未枚举。未写 rLD6。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 247 轮 · G903 与 Tristar 只读](docs/results/J210-USB-HOST-247.md) · 接收器仍未枚举。i2c3 已启用，Tristar 路由为 0x00。未写 mux，未写 rLD6。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 246 轮 · 键盘接入后复核](docs/results/J210-USB-HOST-246.md) · 机主确认转接头已接键盘，主机端口仍无连接。rLD6 为功能键，普通读取失败。未写 rLD6。复核 `node tools/check.mjs`、`git diff --check`。
+
+[第 245 轮 · USB Host 切换](docs/results/J210-USB-HOST-245.md) · EHCI/OHCI 已绑定，端口未见设备连接。请确认转接头 USB 口是否接着外设。未写 rLD6。复核 `node tools/check.mjs`、`git diff --check`。
+
 [第 242 轮 · USB 与桌面](docs/results/J210-USB-DESKTOP-242.md) · 键盘未枚举，拔插后双路 SSH 恢复。先核实 T8020 仲裁和 SMC rLD6，再分离 XI2 更新节奏。XPresent 已恢复，测试窗口拖动改善，两模式短测均约 1.86 W。扬声器暂缓。复核 `node tools/check.mjs`、`git diff --check`、`/usr/bin/python3 -B tools/peripherals/test_host_observe.py`。
 
 [第 241 轮 · P0 实测](docs/results/J210-P0-241.md) · 当前会话低延迟读回 16.65 ms，可能撕裂，重登沿用 XPresent。先追踪 SpCl 全零来源，再核对 D2652 与附件策略，主机流编号已确认。复核 `node tools/check.mjs`、`git diff --check`、`/usr/bin/python3 -B tools/full/desktop.py online`（需在线）。无需重启。
@@ -119,6 +149,7 @@ node tools/check.mjs
 - 已安装 Debian 不会自己开机。每次重新启动仍需这台 Mac、DFU 和 usbliter8 引导板。
 - M1 已通过 USB 网络 SSH 登录和会话重连。拔插后已安装 Debian、串口和 USB 网卡会重新出现；主机地址不会自动恢复，写入静态地址后 SSH 才恢复。该项记为部分通过。
 - M2 已通过。内屏运行 Debian 13 ARM64 XFCE，终端可执行命令，窗口每秒刷新。分辨率 1536x2048，modesetting，软件 GL。输入来源为 Mac 经 USB 网络的 SSH。触控不可用。
+- 第 262 轮重启后：Wi-Fi SSH 可达。运行期主机模块已消失，DWC2 gadget 为 `not attached`，USB 总线为空。外电离线，电池放电。当前不是 host。
 - 线应继续连着这台 Mac。主机 DHCP 经常配不好 USB 网卡，Mac 侧会停在链路本地地址。该静态地址只在当前会话有效。
 - 登录账户、口令和设备标识只放忽略目录 `diagnostics/`。修补安装器也只放忽略目录。官方 `~/.local/bin/orchard` 保持未改。
 - 当日过程见 [安装记录](docs/results/J210-INSTALL-2026-12-16.md)。历史审计和旧报告不改写。
@@ -174,16 +205,15 @@ node tools/check.mjs
 
 ## 下一项工作
 
-- [第 218 轮扬声器 P0](docs/results/J210-SPEAKER-P0.md)：内置扬声器仍是第一优先级。保护、BCLK 和复位实测未完成前，保持 I²C2、功放和声卡禁用，不设置 `unsafe_speakers`。
-- [第 220 轮 USB 键盘](docs/results/J210-USB-HID-220.md)：当前 Linux 没有 USB 主机模式。未确认前不切换角色、不改设备树、不进 DFU。
+- [第 266 轮 USB Host](docs/results/J210-USB-HOST-266.md)：当前是 host，但附件供电未恢复，灯不亮。开 `rLD6` 前要先取得机主确认。不要重复第 258 轮已失败步骤。
+- [第 218 轮扬声器 P0](docs/results/J210-SPEAKER-P0.md)：保护、BCLK 和复位实测未完成前，保持 I²C2、功放和声卡禁用，不设置 `unsafe_speakers`。
 - [第 221 轮拼音与 OpenCode](docs/results/J210-IME-OPENCODE-221.md)：拼音自动测试已通过。下一步请机主用软键盘手指点按确认。
 - [第 223 轮 OpenCode 命令入口](docs/results/J210-OPENCODE-PATH-223.md)：桌面终端已能找到 `opencode`。登录和实际编程会话未测。
-- GPU、触摸和硬解不得压过扬声器保护与出声验收。
 
-1. 把 AppleMAX98728Amp 的 16 位寄存器语义、BCLK 和 GPIO 207 实测极性补成可复核条件。
-2. 在 Linux 侧具备限幅与电压电流反馈前，不绑定功放、不注册可播放声卡。
-3. 保护满足后再验证双功放绑定、ALSA、左右声道、音量和静音，并检查发热与失真。
-4. 项目版本保持 v0.3.8，除非机主要求提升。
+1. 第 266 轮只读确认当前仍是 host。Linux 没有在刚才重启。附件供电模块未加载，灯不亮。
+2. 若机主确认恢复附件供电，再加载 `j210_acc_pwr` 并写 `on`。未确认前不要写 `rLD6`。不要重复第 258 轮已失败的 PHY、mux、握手和 ACK 步骤。未枚举前不提升第 12 项。A12 不要写 `USB_CTL=3`。未枚举前不要长期切回 device。
+3. 取得真实 USB 枚举后，再验证回到设备模式后的 SSH 恢复。冷启动后的 desktop boot 加 host 本轮未再引导。
+4. 项目版本保持 v0.3.8，除非机主要求提升。Wi-Fi 地址只放在忽略目录，不要写入仓库。
 
 ## 不要做
 

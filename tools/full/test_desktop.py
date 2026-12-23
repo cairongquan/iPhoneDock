@@ -30,6 +30,36 @@ class Desktop(unittest.TestCase):
         self.assertFalse(desktop.inspect(['ssh'],False)['foreground'])
         self.assertEqual(command.call_count,2)
 
+    def test_wifi_target_rejects_junk(self):
+        from pathlib import Path
+        import tempfile
+        old=desktop.WIFI
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                path=Path(tmp)/'wifi-target'
+                desktop.WIFI=path
+                self.assertIsNone(desktop.wifi_target())
+                path.write_text('192.0.2.8\n')
+                self.assertEqual(desktop.wifi_target(),'192.0.2.8')
+                path.write_text('tablet@192.0.2.8\n')
+                self.assertIsNone(desktop.wifi_target())
+                path.write_text('192.0.2.8 extra\n')
+                self.assertIsNone(desktop.wifi_target())
+        finally:
+            desktop.WIFI=old
+
+    @patch('builtins.print')
+    @patch('desktop.password_bytes',return_value=b'x\n')
+    @patch('desktop.subprocess.run')
+    def test_host_already(self,command,password,output):
+        command.side_effect=[
+            CompletedProcess([],0),
+            CompletedProcess([],0,b'role=host dwc2_bound=0 hosts=11\n'),
+        ]
+        desktop.enable_usb_host(['ssh'])
+        self.assertIn('已是 host',str(output.call_args_list))
+        self.assertEqual(command.call_count,2)
+
     @patch('desktop.time.sleep')
     @patch('desktop.subprocess.run')
     def test_cold_login(self,command,sleep):
