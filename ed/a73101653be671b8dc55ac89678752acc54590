@@ -1,0 +1,33 @@
+HANDOFF.md
+  s_2639b4b5ec8409::t_fa57a3acc97c6a 3-4
+docs/J210-USB-HOST-RUNBOOK.md
+  s_2639b4b5ec8409::t_2eba9af24259ef 1-183
+docs/J210-USB-HOST-PLAN.md
+  s_2639b4b5ec8409::t_df4cfbc0f434e4 1-47
+docs/results/J210-USB-HOST-270.md
+  s_2639b4b5ec8409::t_fa57a3acc97c6a 1-8
+STATUS.md
+  s_2639b4b5ec8409::t_fa57a3acc97c6a 3-4
+TASKS.md
+  s_2639b4b5ec8409::t_fa57a3acc97c6a 3-4
+docs/history/README.md
+  s_2639b4b5ec8409::t_fa57a3acc97c6a 281
+CHANGELOG.md
+  s_2639b4b5ec8409::t_fa57a3acc97c6a 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "eda73101653be671b8dc55ac89678752acc54590",
+  "prompts": {},
+  "sessions": {
+    "s_2639b4b5ec8409": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0d6-8226-72f1-9a61-6d9382173eba",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
