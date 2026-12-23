@@ -1,0 +1,42 @@
+tools/peripherals/test_host_observe.py
+  s_2639b4b5ec8409::t_d262334990b038 17-44
+tools/peripherals/host-observe.py
+  s_2639b4b5ec8409::t_ceb7e3d462a478 5-6,22-29,32,37-38,46-49
+tools/full/test_desktop.py
+  s_2639b4b5ec8409::t_d262334990b038 61-73,77-92
+  s_2639b4b5ec8409::t_d503f2e1fa12ea 51-60
+tools/full/desktop.py
+  s_2639b4b5ec8409::t_ceb7e3d462a478 128-151,153-162,166-168,170-171,173-176
+  s_2639b4b5ec8409::t_d503f2e1fa12ea 4,152,244
+  s_2639b4b5ec8409::t_30b67e3068d038 62,177,222-224,245,250
+CHANGELOG.md
+  s_2639b4b5ec8409::t_2682e0980d44f5 3-4
+HANDOFF.md
+  s_2639b4b5ec8409::t_43ded33e853632 3-4
+README.md
+  s_2639b4b5ec8409::t_406b42e586b28d 3-4,47
+STATUS.md
+  s_2639b4b5ec8409::t_089ce6c826d422 3-4
+TASKS.md
+  s_2639b4b5ec8409::t_1354a0b71ba606 3-4
+docs/history/README.md
+  s_2639b4b5ec8409::t_21066ae8e868f5 278
+docs/results/J210-USB-HOST-267.md
+  s_2639b4b5ec8409::t_354a7648daad84 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "bcfeb3a4783bf2a76222b45ad858b390289e18b2",
+  "prompts": {},
+  "sessions": {
+    "s_2639b4b5ec8409": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0d6-8226-72f1-9a61-6d9382173eba",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
