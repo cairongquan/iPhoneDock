@@ -1,5 +1,7 @@
 # 变更记录
 
+[第 268 轮 · DL-6950](research/J210-DISPLAYLINK.md) · 先核对坞型号和 USB 2.0 回退。在线运行 `/usr/bin/python3 -B tools/full/desktop.py host-status`，待真实下游枚举与 16 KB 页驱动验证。复核 `node tools/check.mjs`、`git diff --check`。
+
 [第 267 轮 · USB Host 分层检查](docs/results/J210-USB-HOST-267.md) · 桌面切换前验证 Wi-Fi SSH。先在已上线的 J210 上用 Mac 运行 `/usr/bin/python3 -B tools/full/desktop.py host-status`。附件供电待确认，根端口未见下游连接。复核 `node tools/check.mjs`、`git diff --check`、`/usr/bin/python3 -B tools/peripherals/test_host_observe.py`。
 
 [第 266 轮 · 灯不亮，只读核对 Host](docs/results/J210-USB-HOST-266.md) · 当前仍是 host。Linux 启动标识未变。附件供电模块未加载，灯不亮。复核 `node tools/check.mjs`、`git diff --check`。

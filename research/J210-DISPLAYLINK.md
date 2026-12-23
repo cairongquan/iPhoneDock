@@ -17,3 +17,9 @@ DisplayLink 通过 USB 数据传送桌面更新，由扩展坞输出 HDMI 或 DP
 5. 若链路为 USB 2.0 High-Speed，理论上限 480 Mb/s。1080p、24 位、每秒 30 帧全屏原始数据约 1.49 Gb/s。分别测终端、滚动和视频，记录有效更新帧率、输入延迟、CPU 和温度。另验插电工作 8 小时无持续掉电。
 
 按[总计划](../iPhoneDock.md)第 9、12、13、15 项分别留证。当前不提升驱动状态，不改变扬声器 P0 优先级。
+
+## 第 268 轮 · 2026-12-23 · DL-6950 离线核对
+
+[Synaptics](https://www.synaptics.com/products/displaylink-graphics/integrated-chipsets/dl-6000) 确认纯 USB 图形传输。[StarTech MOD4DOCKACPD](https://www.startech.com/en-eu/products/mod4dockacpd) 明列 DL-6950、USB-A 接法和 USB 2.0 降速支持，仅作例证。待确认实际坞型号、独立供电及显示口归属。优先在正常电脑经 USB 2.0 Hub 验证同一坞的显示功能和 480M 连接。
+
+[第 267 轮](../docs/results/J210-USB-HOST-267.md) 已更新主机进展。控制器能绑定，下游仍未枚举。在线先运行 `/usr/bin/python3 -B tools/full/desktop.py host-status`，再用 `lsusb -t` 和 `lsusb` 区分坞内 Hub 与显示芯片。[Nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/displaylink/default.nix) 有 aarch64 打包路径。[官方 Ubuntu 驱动](https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu) 和 [EVDI](https://github.com/DisplayLink/evdi) 在 J210 Debian ARM64、Orchard 7.3.0-rc1、16 KB 页上仍需验证。本轮未装驱动、未接机、未出图。
