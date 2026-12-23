@@ -1,0 +1,446 @@
+docs/results/J210-DISPLAYLINK-307.md
+  s_ce367b7b7de6ad::t_8541b2787f0be0 1-2,4-8,11-20,24-26,28-36,41-50,52-58
+  s_ce367b7b7de6ad::t_9e842f379f4f57 3,9-10,21-23,27,37-40,51
+tools/peripherals/usb-host-dtb-boot.py
+  s_3d9ce09b66f24b::t_d2ec2760e61962 1-63
+docs/results/J210-USB-HOST-280.md
+  s_3d9ce09b66f24b::t_335a25c316643c 1-46
+docs/results/J210-USB-HOST-281.md
+  s_3d9ce09b66f24b::t_fa0484f1c7e581 1-35
+tools/peripherals/test_usb_host_dtb.py
+  s_3d9ce09b66f24b::t_4f0e9a150dd6a4 1-97
+docs/results/J210-USB-HOST-272.md
+  s_3d9ce09b66f24b::t_5807bf060ac1c9 1-73
+README.md
+  s_3d9ce09b66f24b::t_d14a18fa836946 30
+  s_ce367b7b7de6ad::t_4b06726447432c 3-4
+  s_ce367b7b7de6ad::t_85376d507db84d 15-16
+  s_ce367b7b7de6ad::t_63cda5ff364218 11-12
+  s_ce367b7b7de6ad::t_525e268b8c8b58 75
+  s_ce367b7b7de6ad::t_d82adab840f5a5 7-8
+  s_3d9ce09b66f24b::t_8e1bb72e463230 17-18
+  s_ce367b7b7de6ad::t_cafeb85df83199 5-6
+  s_3d9ce09b66f24b::t_6b744072004bef 21-22
+  s_3d9ce09b66f24b::t_ce54010f23ce61 23-24
+  s_3d9ce09b66f24b::t_0f1ed0d14682dd 29
+  s_3d9ce09b66f24b::t_356ba97c98b236 19-20
+  s_3d9ce09b66f24b::t_e70216e4ab2e04 25-26
+  s_ce367b7b7de6ad::t_132ed2751d13e3 9-10
+  s_ce367b7b7de6ad::t_9359e42a866cd0 13-14
+  s_3d9ce09b66f24b::t_3db065ffb9d81c 27-28
+  s_ce367b7b7de6ad::t_44997aa553bf61 69
+tools/peripherals/j210-usb-host-dtb.dtso
+  s_3d9ce09b66f24b::t_b1b52372d4d260 1-12,15-38
+  s_3d9ce09b66f24b::t_84a3bc79b7336f 13-14
+docs/results/J210-USB-HOST-287.md
+  s_3d9ce09b66f24b::t_4dc63e7aa7d57d 1-22
+tools/peripherals/usb-client-host.py
+  s_3d9ce09b66f24b::t_64ade0f15d23c2 41
+  s_3d9ce09b66f24b::t_ceb3ce53ed8d54 28-35,38-39
+  s_3d9ce09b66f24b::t_e9e13d9b261d1c 1-27,36-37,40,42-51
+tools/peripherals/usb-host-dtb-observe.py
+  s_3d9ce09b66f24b::t_fdfa3c9d0873f8 1-50
+docs/results/J210-USB-HOST-291.md
+  s_3d9ce09b66f24b::t_995a7372197290 1-21
+docs/results/J210-DISPLAYLINK-309.md
+  s_ce367b7b7de6ad::t_9f3f78fef1802b 1-59
+compatibility/drivers.json
+  s_ce367b7b7de6ad::t_ae68e4b9222cc7 109,116
+  s_ce367b7b7de6ad::t_87bc7dbb03bb17 108,114-115
+  s_ce367b7b7de6ad::t_514d3c4a027cf2 111
+  s_ce367b7b7de6ad::t_a61c8b99d01fd9 113
+  s_ce367b7b7de6ad::t_18ad3880ceb687 110
+  s_3d9ce09b66f24b::t_30867a12666aa9 95-101
+  s_ce367b7b7de6ad::t_c30092e0e7ec0a 112
+  s_3d9ce09b66f24b::t_b8f7484dfbbdbb 131-134
+docs/results/J210-DISPLAYLINK-310.md
+  s_ce367b7b7de6ad::t_0460ab8654875f 1-56
+research/J210-DISPLAYLINK.md
+  s_ce367b7b7de6ad::t_ee40fc08f5c58f 30-33
+  s_ce367b7b7de6ad::t_9e2939967c09b3 34-37
+  s_ce367b7b7de6ad::t_2e3a9d094f20cb 42-45
+  s_ce367b7b7de6ad::t_6766fe6b1bca30 38-41
+  s_ce367b7b7de6ad::t_67490bf6f967be 46-49
+  s_ce367b7b7de6ad::t_e86be729fe5fdd 26-29
+docs/results/J210-USB-HOST-301.md
+  s_3d9ce09b66f24b::t_a27bb8f959162a 1-36
+docs/results/J210-USB-HOST-305.md
+  s_3d9ce09b66f24b::t_d51e0f3b062549 1-58
+docs/results/J210-USB-HOST-306.md
+  s_3d9ce09b66f24b::t_724a3eea22d1ec 1-53
+STATUS.md
+  s_3d9ce09b66f24b::t_1ddf19812aff96 27-28
+  s_3d9ce09b66f24b::t_4625200fc1857f 57-58
+  s_3d9ce09b66f24b::t_a543e287134eec 65-66
+  s_3d9ce09b66f24b::t_73d43d9ff76135 19-20
+  s_ce367b7b7de6ad::t_216d571e17afe8 13-14
+  s_3d9ce09b66f24b::t_9222aaeaaebb77 34-35
+  s_3d9ce09b66f24b::t_4251cedd0933ad 21-22
+  s_3d9ce09b66f24b::t_f365a6de184952 61-62
+  s_ce367b7b7de6ad::t_dcb1a9ec9899b0 9-10
+  s_3d9ce09b66f24b::t_77ee560038cbaa 36-37
+  s_3d9ce09b66f24b::t_bbfb76139bac78 63-64
+  s_3d9ce09b66f24b::t_8301e65fc1a86a 59-60
+  s_ce367b7b7de6ad::t_4c5c7e3be0cc82 11-12
+  s_3d9ce09b66f24b::t_118996802e25a3 38-39
+  s_ce367b7b7de6ad::t_4f358f4eefccac 5-6
+  s_3d9ce09b66f24b::t_640aeee88ca3ef 67-68
+  s_3d9ce09b66f24b::t_b562088dafee0f 55-56
+  s_ce367b7b7de6ad::t_36f4c03d4464aa 3-4
+  s_ce367b7b7de6ad::t_806ff7d9711a06 7-8
+  s_ce367b7b7de6ad::t_1c700ceddb0c58 229
+  s_3d9ce09b66f24b::t_5e2f7bcdb13957 40-41
+  s_ce367b7b7de6ad::t_45b47e4585a1ab 15-16
+  s_3d9ce09b66f24b::t_f1ae8455fe4076 17-18
+  s_3d9ce09b66f24b::t_f53beb9ab15609 51-52
+  s_3d9ce09b66f24b::t_a7cc0decc10c1c 42-50
+  s_ce367b7b7de6ad::t_7dae502987d69e 226
+  s_3d9ce09b66f24b::t_056fc8fdf41c98 53-54
+  s_3d9ce09b66f24b::t_b223e7d8819b81 29-31
+  s_3d9ce09b66f24b::t_6d60adcb52b26d 23-24
+  s_3d9ce09b66f24b::t_6469753e98d46f 25-26
+  s_ce367b7b7de6ad::t_20ca1591149718 222
+  s_3d9ce09b66f24b::t_13d5d6863a86b4 32-33
+tools/peripherals/j210-displaylink-up-remote.py
+  s_ce367b7b7de6ad::t_435ed5e3ac6ee8 5-6
+  s_ce367b7b7de6ad::t_782ff892b2ab7d 189-198,213-214,216-229
+  s_ce367b7b7de6ad::t_410494534d7327 387-388,409,411-415,417-418,420-421
+  s_ce367b7b7de6ad::t_14062a453520e3 199-212,215
+  s_ce367b7b7de6ad::t_7e1471bd43c829 165-178
+  s_ce367b7b7de6ad::t_0a56375fffd909 416,419
+  s_ce367b7b7de6ad::t_8910a92b7229d2 361-362,367,369,375-377,382,384-386,389-392,422
+  s_ce367b7b7de6ad::t_619f9bf59ef030 393-395
+  s_ce367b7b7de6ad::t_ac779d36937a9a 250,258,262
+  s_ce367b7b7de6ad::t_4c0e9698733956 332-338
+  s_ce367b7b7de6ad::t_2dcda9ea032547 363,366
+  s_ce367b7b7de6ad::t_1768b799ad25d1 396-408,410
+  s_ce367b7b7de6ad::t_8339bf803924ae 179-188
+  s_ce367b7b7de6ad::t_37dce374287ac7 21,23-30
+  s_ce367b7b7de6ad::t_a787d86391114e 445
+  s_ce367b7b7de6ad::t_5e702977bfbb3b 121-134,139-147,149-157,159-160,163-164,230-249,251-257,259-261,263-268
+  s_ce367b7b7de6ad::t_fc1fa746794590 1-4,7-20,22,31-120,135-138,148,158,161-162,269-331,339-360,364-365,368,370-374,378-381,383,423-444,446-450
+tools/peripherals/j210-displaylink-up.py
+  s_ce367b7b7de6ad::t_0424c0357298ed 1-30,32-41
+  s_ce367b7b7de6ad::t_0cbcca973ece9d 31
+docs/results/J210-STAGE-FREEZE-313.md
+  s_ce367b7b7de6ad::t_d0340f1a61e77a 1-26,28-46
+  s_ce367b7b7de6ad::t_c07cf1d2b6eb2e 27
+tools/peripherals/patches/j210-usbcomplex-client.patch
+  s_3d9ce09b66f24b::t_0d9d68e28491a5 1-241
+tools/launch/test.sh
+  s_3d9ce09b66f24b::t_0b62bab73f5392 167-175
+  s_3d9ce09b66f24b::t_5f8336d4d44e37 159
+  s_3d9ce09b66f24b::t_cb58b19e3e97de 144,148
+  s_3d9ce09b66f24b::t_b9243146255494 94
+  s_3d9ce09b66f24b::t_7faf22a342068d 95
+  s_3d9ce09b66f24b::t_51e8c689535d9b 157-158,160,162-163,165-166
+  s_3d9ce09b66f24b::t_b560bb5a598fa4 151-152
+  s_3d9ce09b66f24b::t_66355b71a217c4 161,164
+TASKS.md
+  s_ce367b7b7de6ad::t_e81ceb8ba11a28 11-12
+  s_3d9ce09b66f24b::t_95ab07f5610d6e 32-33
+  s_3d9ce09b66f24b::t_d805b32ad89876 27-28
+  s_3d9ce09b66f24b::t_c88b4fea20c7c7 36-37
+  s_ce367b7b7de6ad::t_e5fb05b9d88528 15-16
+  s_3d9ce09b66f24b::t_d2a5c814768802 53-54
+  s_3d9ce09b66f24b::t_e23d5e171cbe9c 67-68
+  s_3d9ce09b66f24b::t_88eba483da645a 17-18
+  s_3d9ce09b66f24b::t_3a52c8b30ff0a5 23-24
+  s_ce367b7b7de6ad::t_012e6fc533faa5 9-10
+  s_ce367b7b7de6ad::t_27103369b0e67f 5-6
+  s_3d9ce09b66f24b::t_907bb2a4efad99 38-39
+  s_3d9ce09b66f24b::t_b6a69e6064364b 51-52
+  s_ce367b7b7de6ad::t_b7a46c2d1e63bd 229,232
+  s_3d9ce09b66f24b::t_c9f030376ddeac 25-26
+  s_3d9ce09b66f24b::t_7b8883a39ff663 34-35
+  s_3d9ce09b66f24b::t_f82e4d2f6a560a 59-60
+  s_3d9ce09b66f24b::t_618990b6155a54 61-62
+  s_3d9ce09b66f24b::t_9bb1348bdff954 65-66
+  s_ce367b7b7de6ad::t_43390759ab4620 13-14
+  s_3d9ce09b66f24b::t_34a8fca1b4cb92 57-58
+  s_3d9ce09b66f24b::t_755c6afe588df0 21-22
+  s_3d9ce09b66f24b::t_4802de560f2e08 40-41
+  s_3d9ce09b66f24b::t_12b7d6d93ed0cc 29-31
+  s_3d9ce09b66f24b::t_1627c65513d883 55-56
+  s_3d9ce09b66f24b::t_c5a5f4456bc502 63-64
+  s_3d9ce09b66f24b::t_80d8a05d3d836e 19-20
+  s_3d9ce09b66f24b::t_e050fc78531fb0 42-50
+  s_ce367b7b7de6ad::t_835ea75a9cd07b 3-4
+  s_ce367b7b7de6ad::t_869e62c672543b 227
+  s_ce367b7b7de6ad::t_b5e9802ba526a2 7-8
+tools/full/desktop.py
+  s_ce367b7b7de6ad::t_3c1872b5ca8ea4 303
+  s_ce367b7b7de6ad::t_aebbf64da019dd 181-188
+  s_3d9ce09b66f24b::t_400ef16522eeb3 210-213
+  s_3d9ce09b66f24b::t_81b58dbe4a795e 29
+  s_3d9ce09b66f24b::t_81810ac2ae6071 170-180
+  s_3d9ce09b66f24b::t_27187c5e190171 16-17
+  s_88414014547c29::t_9a51726aee00e8 53-54,60,262-266,285,288
+  s_ce367b7b7de6ad::t_0a953f21828bd3 31-32
+  s_ce367b7b7de6ad::t_3a59fb09211471 18
+  s_3d9ce09b66f24b::t_e6779882fb855f 122-138,141
+  s_3d9ce09b66f24b::t_19868a772a250c 30
+  s_3d9ce09b66f24b::t_043261181d734a 204-209
+docs/results/J210-USB-HOST-296.md
+  s_3d9ce09b66f24b::t_11b00105ab8285 1-31
+tools/peripherals/build-j210-usb-host-dtb.sh
+  s_3d9ce09b66f24b::t_7b182ac2e0878c 1-117
+tools/peripherals/patches/j210-usb-host-test.patch
+  s_3d9ce09b66f24b::t_b158f0e6236757 3
+  s_3d9ce09b66f24b::t_eff88263eada56 1-2,4-37
+docs/history/README.md
+  s_3d9ce09b66f24b::t_7b9a0fc2d4ce61 289-290
+  s_3d9ce09b66f24b::t_bf0feaef8474c8 314
+  s_3d9ce09b66f24b::t_4a30a5bde28d9e 293
+  s_ce367b7b7de6ad::t_f0de2c7eb1f765 318
+  s_ce367b7b7de6ad::t_f4b46cba608f91 319
+  s_3d9ce09b66f24b::t_35ede7183b6d25 288
+  s_3d9ce09b66f24b::t_e5d1308002a5e6 295-299
+  s_ce367b7b7de6ad::t_7012a0a425011a 322
+  s_3d9ce09b66f24b::t_f3987d043156c8 283
+  s_3d9ce09b66f24b::t_1226e1e19e3147 311
+  s_3d9ce09b66f24b::t_2f4a43976ece58 291
+  s_3d9ce09b66f24b::t_f11648277fb275 317
+  s_3d9ce09b66f24b::t_6db6ebd64da76f 284
+  s_3d9ce09b66f24b::t_6f2d120f2b4d4f 282
+  s_3d9ce09b66f24b::t_c80e15d57b580b 312
+  s_3d9ce09b66f24b::t_86d40f97ce49b2 286
+  s_3d9ce09b66f24b::t_c8a1c10be77aec 285
+  s_3d9ce09b66f24b::t_dfcf4866ed5ddc 301-307
+  s_3d9ce09b66f24b::t_971df88a5f632a 294
+  s_3d9ce09b66f24b::t_ad0e4e7b24fb7e 287
+  s_ce367b7b7de6ad::t_0e29076ae66205 323
+  s_3d9ce09b66f24b::t_0531f55e49a8b1 308
+  s_3d9ce09b66f24b::t_a924e4d3033f53 310
+  s_3d9ce09b66f24b::t_65556df737e9ec 315
+  s_ce367b7b7de6ad::t_79c4e2d386655d 324
+  s_ce367b7b7de6ad::t_8881d21d1a4cb0 321
+  s_3d9ce09b66f24b::t_e0d1221194f0fa 313
+  s_3d9ce09b66f24b::t_c097527d74149f 309
+  s_3d9ce09b66f24b::t_48e40c0c23d684 300
+  s_3d9ce09b66f24b::t_a9ae4680916479 316
+  s_3d9ce09b66f24b::t_8f8dc241f2676c 292
+  s_ce367b7b7de6ad::t_98263f3e0593a2 320
+tools/peripherals/patches/j210-usb-host-nodes.patch
+  s_3d9ce09b66f24b::t_5ae51a1c98c1d9 3
+  s_3d9ce09b66f24b::t_97c7470ee1aece 1-2,4-14,17-26,29-38
+  s_3d9ce09b66f24b::t_f41938c6d770c8 15-16,27-28
+docs/results/J210-USB-HOST-274.md
+  s_3d9ce09b66f24b::t_c14931d82b9347 1-111
+tools/peripherals/build-j210-host-dtb.sh
+  s_3d9ce09b66f24b::t_02bf4f4c6c59bf 22,25
+  s_3d9ce09b66f24b::t_994bd1a9ce2be9 43
+  s_3d9ce09b66f24b::t_d9c7f35d9a6393 2-4,16,18,48-54,62,71,74-76,79-139,152-153,155-157
+  s_3d9ce09b66f24b::t_6b8376880a91f7 77-78
+  s_3d9ce09b66f24b::t_d2130e52a88a4a 1,5-15,17,19-21,23-24,26-42,44-47,56-61,63-70,72-73,140-151,154,158
+  s_3d9ce09b66f24b::t_b47d9d454c115d 55
+docs/results/J210-USB-HOST-282.md
+  s_3d9ce09b66f24b::t_1ed930338d0d8a 1-45,47-61
+  s_3d9ce09b66f24b::t_ae8f34f62b32f8 46
+docs/results/J210-USB-HOST-283.md
+  s_3d9ce09b66f24b::t_324827bae4e595 1-46
+docs/results/J210-USB-HOST-297.md
+  s_3d9ce09b66f24b::t_5af05cc8fd2c49 1-31
+docs/results/J210-DISPLAYLINK-308.md
+  s_ce367b7b7de6ad::t_5b279e611dc0b0 1-49
+docs/results/J210-DISPLAYLINK-311.md
+  s_ce367b7b7de6ad::t_0c8989e82260a5 1-72
+tools/peripherals/j210-usb-host-nodes.c
+  s_3d9ce09b66f24b::t_c51928b5f97efc 244-245
+  s_3d9ce09b66f24b::t_0aa476026e471d 17-18
+  s_3d9ce09b66f24b::t_ae6670507690ad 1-6,8-16,19-53,73-243,246-272
+  s_3d9ce09b66f24b::t_e8bcc694a74748 54-62,65-72
+  s_3d9ce09b66f24b::t_986e479f9e12cd 7
+  s_3d9ce09b66f24b::t_7c15bd7a228ce7 63-64
+tools/peripherals/j210-usbdev-off.dtso
+  s_3d9ce09b66f24b::t_bd49bc00493adf 1-9
+docs/results/J210-USB-HOST-286.md
+  s_3d9ce09b66f24b::t_42936a83f04f2a 1-19
+tools/peripherals/usb-client-observe.py
+  s_3d9ce09b66f24b::t_863b216a8a68d5 1-27,31-44
+  s_3d9ce09b66f24b::t_22dd786412c4a9 28-30
+docs/results/J210-USB-HOST-294.md
+  s_3d9ce09b66f24b::t_a56f117894e9b4 1-20
+docs/results/J210-USB-HOST-303.md
+  s_3d9ce09b66f24b::t_d48ad0cccf4c07 1-64
+docs/results/J210-USB-HOST-299.md
+  s_3d9ce09b66f24b::t_dfb0f959a9c850 1-37
+tools/peripherals/usb-client-boot.py
+  s_3d9ce09b66f24b::t_b789ed5baf3a13 1-52
+docs/results/J210-USB-HOST-304.md
+  s_3d9ce09b66f24b::t_921fedf362a63d 1-45
+tools/full/test_desktop.py
+  s_3d9ce09b66f24b::t_442c25fe7db437 103
+  s_3d9ce09b66f24b::t_9eab4a5092c5ff 106-111,113-114,117
+  s_3d9ce09b66f24b::t_d80f987d73f4c0 91,94,98
+  s_88414014547c29::t_9a51726aee00e8 21-22,35-40
+  s_3d9ce09b66f24b::t_16388e47141199 112,115-116
+  s_ce367b7b7de6ad::t_96c1c6bf44b445 119-128
+  s_3d9ce09b66f24b::t_cc89a22c00757f 70,74,82,84,89
+  s_88414014547c29::t_e0f640a253e2a1 41
+  s_3d9ce09b66f24b::t_99f7efea667465 118
+docs/results/J210-USB-HOST-288.md
+  s_3d9ce09b66f24b::t_8616576d1600a5 1-33,35-62
+  s_3d9ce09b66f24b::t_81824a35d7d107 34
+docs/results/J210-USB-HOST-289.md
+  s_3d9ce09b66f24b::t_3320203e162d83 1-44
+.gitattributes
+  s_ce367b7b7de6ad::t_75979895ce051a 1-3
+tools/peripherals/install-usb-host-dtb.py
+  s_3d9ce09b66f24b::t_0a4756203e16c4 1-91
+tools/launch/dispatch
+  s_3d9ce09b66f24b::t_855062886d0843 38
+  s_ce367b7b7de6ad::t_4c6e0e1727cbce 87
+  s_3d9ce09b66f24b::t_3550de060135ce 8,11
+  s_3d9ce09b66f24b::t_1947a69021ca30 71
+  s_ce367b7b7de6ad::t_fb27faace4adad 7
+  s_3d9ce09b66f24b::t_720f9cce0062cc 92-94
+  s_3d9ce09b66f24b::t_d2d8b5c8a3aa9f 51
+  s_3d9ce09b66f24b::t_2b051c23778975 95-97
+  s_3d9ce09b66f24b::t_655cf0563cf635 10
+  s_3d9ce09b66f24b::t_f438ed93622270 52
+docs/results/J210-USB-HOST-278.md
+  s_3d9ce09b66f24b::t_ecc7e10dad10e4 1-47
+docs/results/J210-DISPLAYLINK-312.md
+  s_ce367b7b7de6ad::t_4d1bc3059c31c2 1-60
+docs/results/J210-USB-HOST-284.md
+  s_3d9ce09b66f24b::t_55496615dc430f 1-22
+HANDOFF.md
+  s_3d9ce09b66f24b::t_e56dc71e0577d7 69-70
+  s_3d9ce09b66f24b::t_7e267ce37e7127 25-26
+  s_3d9ce09b66f24b::t_f2e11ae6113ea2 64
+  s_ce367b7b7de6ad::t_ff4d360458d49e 294
+  s_ce367b7b7de6ad::t_7261308addbe4f 5-6
+  s_ce367b7b7de6ad::t_802083ecdf084f 295-296
+  s_ce367b7b7de6ad::t_dd451ffc807252 15
+  s_3d9ce09b66f24b::t_1d43049a48e81f 21-22
+  s_3d9ce09b66f24b::t_b63adefa3c1172 52-53
+  s_ce367b7b7de6ad::t_5026538b5b19c3 13-14
+  s_3d9ce09b66f24b::t_95fb1ad64d7735 29-31
+  s_ce367b7b7de6ad::t_da3f5fdb0a62fb 3-4
+  s_3d9ce09b66f24b::t_c873d1195bddd0 75-76
+  s_3d9ce09b66f24b::t_e46fff1df26004 19-20
+  s_3d9ce09b66f24b::t_6b5047311b9f29 34-35
+  s_ce367b7b7de6ad::t_2b198bd2d56c67 16
+  s_3d9ce09b66f24b::t_06d5b6ad22debe 38-51
+  s_3d9ce09b66f24b::t_be3bcc64d879b5 71-72
+  s_3d9ce09b66f24b::t_552895adf3c6f7 23-24
+  s_3d9ce09b66f24b::t_251693b50612ad 67-68
+  s_3d9ce09b66f24b::t_5984a133841762 36-37
+  s_3d9ce09b66f24b::t_6f0873d167ad4f 77-78
+  s_3d9ce09b66f24b::t_3c0bdeec32d156 79-80
+  s_3d9ce09b66f24b::t_94a1c5c760a0ab 32-33
+  s_ce367b7b7de6ad::t_344e8502105ba0 304
+  s_ce367b7b7de6ad::t_55a1f06f6e2419 7-8
+  s_3d9ce09b66f24b::t_aead9154b1b5c5 27-28
+  s_3d9ce09b66f24b::t_c7be573584b549 73-74
+  s_3d9ce09b66f24b::t_fe29900b6f380d 65-66
+  s_ce367b7b7de6ad::t_bd33128cc16f89 11-12
+  s_3d9ce09b66f24b::t_0edec6c139d8d6 54-63
+  s_ce367b7b7de6ad::t_d168d6d58966db 301-302
+  s_3d9ce09b66f24b::t_689c01f801b6ef 305
+  s_3d9ce09b66f24b::t_ba0dcb24dbd853 17-18
+  s_ce367b7b7de6ad::t_54d8c69aa6d5a7 303
+  s_ce367b7b7de6ad::t_964f2b8f261a6c 9-10
+docs/results/J210-USB-HOST-285.md
+  s_3d9ce09b66f24b::t_f8869923c4acd0 1-23
+docs/results/J210-USB-HOST-295.md
+  s_3d9ce09b66f24b::t_7c733e7221123c 1-20
+docs/results/J210-USB-HOST-300.md
+  s_3d9ce09b66f24b::t_d300b1b84e477b 1-24
+tools/full/xfwm-latency.sh
+  s_88414014547c29::t_9a51726aee00e8 2,4,8-9,22-32
+docs/results/J210-USB-HOST-271.md
+  s_3d9ce09b66f24b::t_0f2f17b4705f09 1-50
+docs/results/J210-USB-HOST-292.md
+  s_3d9ce09b66f24b::t_4d9f0576ed214b 1-23
+docs/results/J210-USB-HOST-302.md
+  s_3d9ce09b66f24b::t_060c36fa061618 1-45
+tools/motion/wm-drag.py
+  s_88414014547c29::t_03056a75bb75db 73-74,76
+  s_88414014547c29::t_829495124bba96 75
+  s_88414014547c29::t_855f415bbdcc90 1-72,77-104
+docs/results/J210-USB-HOST-277.md
+  s_3d9ce09b66f24b::t_5e97a0ae3bea18 1-60
+CHANGELOG.md
+  s_3d9ce09b66f24b::t_e3bc1004e8ea2f 67-68
+  s_3d9ce09b66f24b::t_1b22f4d8f43d85 59-60
+  s_3d9ce09b66f24b::t_bab2b1fc3aed54 19-20
+  s_3d9ce09b66f24b::t_b38d5beee91adf 25-26
+  s_ce367b7b7de6ad::t_e281d57c0d393c 7-8
+  s_ce367b7b7de6ad::t_a8f8fcbc27de01 5-6
+  s_3d9ce09b66f24b::t_bc22a35904c84f 53-54
+  s_ce367b7b7de6ad::t_5e597de11c5c5c 11-12
+  s_3d9ce09b66f24b::t_01b0f127b762b7 23-24
+  s_3d9ce09b66f24b::t_a12e3c311653fb 17-18
+  s_3d9ce09b66f24b::t_3db9ee24676957 27-28
+  s_3d9ce09b66f24b::t_9f47c510cc05d1 65-66
+  s_3d9ce09b66f24b::t_6e8c3a8ecc76e1 57-58
+  s_3d9ce09b66f24b::t_d4e9625c25c331 61-62
+  s_3d9ce09b66f24b::t_0c95b31d4db646 29-30
+  s_3d9ce09b66f24b::t_ee0ec6f9843501 21-22
+  s_3d9ce09b66f24b::t_ffab873c7fce95 38
+  s_3d9ce09b66f24b::t_7014a6e7896077 55-56
+  s_3d9ce09b66f24b::t_f5a0d71376e007 51-52
+  s_3d9ce09b66f24b::t_b4f58baf238f20 63-64
+  s_ce367b7b7de6ad::t_6c58dc917e637f 3-4
+  s_3d9ce09b66f24b::t_6644662ea96753 31-33
+  s_3d9ce09b66f24b::t_c3eeeb6374c876 39-41
+  s_3d9ce09b66f24b::t_c73d79b3509302 35-37
+  s_ce367b7b7de6ad::t_5ef74fdcd74fc9 9-10
+  s_3d9ce09b66f24b::t_13c2eaa9e4e68f 34
+  s_3d9ce09b66f24b::t_ddcf2e58d2ef52 42-50
+  s_ce367b7b7de6ad::t_ac5832a45c431b 13-14
+  s_ce367b7b7de6ad::t_939d8ea1fe2a4f 15-16
+docs/results/J210-USB-HOST-298.md
+  s_3d9ce09b66f24b::t_4d034c08cc0de0 1-31
+docs/results/J210-USB-HOST-293.md
+  s_3d9ce09b66f24b::t_ac5fc64359ba26 1-19
+tools/peripherals/usb-client-host-remote.py
+  s_3d9ce09b66f24b::t_0f204cb88e5dbb 7
+  s_3d9ce09b66f24b::t_cc54c64f5ce574 304,306
+  s_3d9ce09b66f24b::t_3336af43042a0e 93-101
+  s_3d9ce09b66f24b::t_1cab0404567650 59-66
+  s_3d9ce09b66f24b::t_f89fe9cd750f96 293-295
+  s_3d9ce09b66f24b::t_848179ca62c5b1 314
+  s_3d9ce09b66f24b::t_58158ba14004ff 1-6,8-58,67-92,102-292,296-303,305,307-313,315-320,322-326,328-333
+  s_3d9ce09b66f24b::t_930e1bc9f3e9f1 321,327
+docs/results/J210-USB-HOST-290.md
+  s_3d9ce09b66f24b::t_99f8bd9f6cb6a9 1-30
+tools/peripherals/build-j210-usb-client-dtb.sh
+  s_3d9ce09b66f24b::t_40a0dacd82247d 1-57
+tools/peripherals/j210-usb-host-nodes.Makefile
+  s_3d9ce09b66f24b::t_e4401a60907fa9 1-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "59d2937a25c40338ceb37277f7d10e042ea1efcf",
+  "prompts": {},
+  "sessions": {
+    "s_3d9ce09b66f24b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "ba37b01a-b65e-4524-8123-9091f6b5336b",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_88414014547c29": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29baf-d679-7a43-93ce-171af4734003",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_ce367b7b7de6ad": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "8decbb65-7ba3-4fbc-946c-57f86c44e31d",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
