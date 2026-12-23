@@ -1,0 +1,38 @@
+--- a/arch/arm64/boot/dts/apple/t8020-j210.dts
++++ b/arch/arm64/boot/dts/apple/t8020-j210.dts
+@@ -15,3 +15,35 @@
+ 	model = "Apple iPad mini 5 (Wi-Fi)";
+ 	chassis-type = "tablet";
+ };
++
++/*
++ * J210 USB host controllers. Kept disabled so DWC2 stays the default
++ * peripheral path. Enabling them still needs a later role hand-off.
++ * Resources follow the J210 ADT: EHCI 0x239200000/AIC 446/DART 1,
++ * OHCI 0x239300000/AIC 447/DART 2. T8020 has no separate OHCI power domain.
++ */
++&{/soc/bus@239000000} {
++	usb_ehci: ehci@239200000 {
++		compatible = "apple,t8020-ehci", "generic-ehci";
++		reg = <0x2 0x39200000 0x0 0x10000>;
++		interrupt-parent = <&aic>;
++		interrupts = <AIC_IRQ 446 IRQ_TYPE_LEVEL_HIGH>;
++		power-domains = <&ps_usb2host0>;
++		phys = <&ausbphy0 PHY_TYPE_USB2>;
++		phy-names = "usb2-phy";
++		iommus = <&dart_usb 1>;
++		status = "disabled";
++	};
++
++	usb_ohci: ohci@239300000 {
++		compatible = "apple,t8020-ohci", "generic-ohci";
++		reg = <0x2 0x39300000 0x0 0x10000>;
++		interrupt-parent = <&aic>;
++		interrupts = <AIC_IRQ 447 IRQ_TYPE_LEVEL_HIGH>;
++		power-domains = <&ps_usb2host0>;
++		phys = <&ausbphy0 PHY_TYPE_USB2>;
++		phy-names = "usb2-phy";
++		iommus = <&dart_usb 2>;
++		status = "disabled";
++	};
++};

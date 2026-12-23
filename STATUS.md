@@ -1,5 +1,71 @@
 # J210 当前状态 · v0.3.8
 
+第 313 轮 · [阶段性封板并同步 GitHub](docs/results/J210-STAGE-FREEZE-313.md)。当前阶段成果准备入库并推送。版本保持 v0.3.8。第 13 项仍为实验会话结论。扬声器 P0 仍阻塞。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 312 轮 · [外屏中文界面和输入法](docs/results/J210-DISPLAYLINK-312.md)。外屏已恢复中文界面和 Fcitx5。OpenCode 汉字可显示。手指输入待确认。第 13 项仍为实验会话结论。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 311 轮 · [封板并整合正式启动命令](docs/results/J210-DISPLAYLINK-311.md)。机主确认缩放、热插拔、充电和扩展屏都正常。正式命令已覆盖 USB Host 和外屏。在线重连通过。整合后的 DFU 冷启动未测。第 13 项仍为实验会话结论。第 9 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 310 轮 · [外屏图标缩放](docs/results/J210-DISPLAYLINK-310.md)。外屏已单独缩小 DPI 和图标。内屏未改。物理观感待机主确认。热插拔未测。第 13 项仍为实验会话部分通过。第 9 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 309 轮 · [HDMI 独立 XFCE 桌面](docs/results/J210-DISPLAYLINK-309.md)。机主确认物理 1080p。外屏截图已是 XFCE 桌面。物理外屏桌面待机主确认。热插拔未测。第 13 项仍为实验会话部分通过。第 9 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 308 轮 · [HDMI 提升到 1080p](docs/results/J210-DISPLAYLINK-308.md)。软件已切到 1920x1080 绿色测试画面。物理显示器待机主确认。独立 XFCE 未测。第 13 项仍为实验会话部分通过。第 9 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 307 轮 · [DL-6950 HDMI 外屏](docs/results/J210-DISPLAYLINK-307.md)。机主确认外接显示器为绿色。HDMI 为 1280x720 第二块 X 屏。独立 1080p XFCE 未测。第 13 项为实验会话部分通过。第 9 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 306 轮 · [DFU 后进入 USB Host](docs/results/J210-USB-HOST-306.md)。USB Host 已发布，接收器已枚举。本会话同时在充电。第 9 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 305 轮 · [DFU 后日常 gpu-dma 充电对照](docs/results/J210-USB-HOST-305.md)。日常入口已充电。当前会话不是 USB Host。第 9 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 304 轮 · [充电口重新插上后只读复核](docs/results/J210-USB-HOST-304.md)。充电口重新插入后，外电仍离线，电池仍放电，Tristar 仍是 `0xe0`。USB 仍枚举。第 9 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 303 轮 · [供电口已插，只读核对充电通路](docs/results/J210-USB-HOST-303.md)。供电口已确认插入。外电仍离线，电池仍放电，Tristar 仍未见 VBUS。USB 仍枚举。第 9 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 302 轮 · [USB 已通，只读核对供电](docs/results/J210-USB-HOST-302.md)。USB 下游已枚举。外电离线，电池放电。第 9 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 301 轮 · [正式桌面入口整合 USB Host](docs/results/J210-USB-HOST-301.md)。`./iphonedock.sh desktop` 已改用 client 选择内核和完整 Host 路径。在线重连通过。整合后的冷启动未测。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/launch/test.sh`。
+
+第 300 轮 · [机主确认滚轮和指针操作](docs/results/J210-USB-HOST-300.md)。接收器和鼠标仍在，机主确认滚轮等操作正常。第 15 项为实验会话部分通过。当前走 Wi-Fi SSH。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 299 轮 · [核对多次拔插记录](docs/results/J210-USB-HOST-299.md)。接收器 4 次断开后均重枚举，当前在线。第 12 项为实验会话通过，日常入口未切换。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 298 轮 · [插回 G903 接收器](docs/results/J210-USB-HOST-298.md)。插回后接收器和 HID 重新出现。一次拔插通过。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 297 轮 · [拔下 G903 接收器](docs/results/J210-USB-HOST-297.md)。接收器和 HID 已消失，转接头 Hub 仍在。client 仍为 4。第 12 项不提升到已验证。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 296 轮 · [发布主机节点并识别 G903 接收器](docs/results/J210-USB-HOST-296.md)。EHCI 枚举到 USB Hub 和 Logitech USB Receiver `046d:c539`，HID 已绑定。第 12 项不提升到已验证。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 289 轮 · [client 选择内核内存启动](docs/results/J210-USB-HOST-289.md)。`j210-usb-client` 已引导。`usbdev` 禁用，EHCI/OHCI 未发布，client 为 1。第 12 项不提升。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/launch/test.sh`。
+
+第 288 轮 · [准备 client 选择内核](docs/results/J210-USB-HOST-288.md)。独立启动项 `j210-usb-client` 已写入并回读。默认项和日常树未变。未启动新内核。第 12 项不提升。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/launch/test.sh`。
+
+第 287 轮 · [转接头识别与 Power ACK](docs/results/J210-USB-HOST-287.md)。识别和握手通过。G903 仍未枚举。第 12 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 286 轮 · [打开附件 bm3](docs/results/J210-USB-HOST-286.md)。`bm3` 写入通过。G903 仍未枚举。第 12 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 285 轮 · [打开附件供电](docs/results/J210-USB-HOST-285.md)。`rLD6` 请求成功。G903 仍未枚举。第 12 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 284 轮 · [按方向写入 USB 路由](docs/results/J210-USB-HOST-284.md)。方向 1 路由回读为 `0xa1` / `0x30`。G903 仍未枚举。第 12 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 283 轮 · [启用 i2c3 并只读 Tristar](docs/results/J210-USB-HOST-283.md)。G903 仍未枚举。Tristar 三次读数一致：路由 `0x00`，状态 `0xa0`，修订号 `0x89`。未写供电，未改路由，未改 client。第 12 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 282 轮 · [G903 与计划对照](docs/results/J210-USB-HOST-282.md)。接收器已插上，端口仍未连接，无 USB HID。J210 附件电源是 `rLD6`，Tristar 在 i2c3。未写供电，未改 client。第 12 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 281 轮 · [插入转接头后只读观察](docs/results/J210-USB-HOST-281.md)。测试树会话仍在。根 Hub 保持，插入转接头后端口仍未连接，下游设备为 0。未写供电，未启用 Tristar。第 12 项不提升。复核 `node tools/check.mjs`、`git diff --check`。
+
+第 280 轮 · [测试 DTB 内存启动](docs/results/J210-USB-HOST-280.md)。`j210-usb-host-dtb` 已引导。EHCI/OHCI 根 Hub 出现，端口未连接，下游设备为 0。当前走 Wi-Fi SSH，USB SSH 不可用。第 12 项不提升。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/launch/test.sh`。
+
+第 279 轮 · [独立启动项已写入](docs/results/J210-USB-HOST-278.md)。`j210-usb-host-dtb` 已安装并回读。默认项和日常 `j210-gpu-dma` 未变。未启动，根 Hub 未验证。下一步先取得 DFU 确认。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/peripherals/build-j210-usb-host-dtb.sh`。
+
+第 277 轮 · [专用 USB Host DTB 测试](docs/results/J210-USB-HOST-277.md)。已按日常 `j210-gpu-dma` 树生成独立测试 DTB。`./iphonedock_test.sh usb-host-dtb` 只核对产物，不安装、不启动。第 274 轮源码树 DTB 不能直接引导。下一步先取得写入启动项和 DFU 确认。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/peripherals/build-j210-usb-host-dtb.sh`。
+
+第 274 轮 · [PHY 与 usb-complex 审查](docs/results/J210-USB-HOST-274.md)。参数 3 不选择设备模式。固定内核不做 client 选择。正式基线 DTB 未变。测试 DTB 已离线生成，未启动，根 Hub 未验证。下一步等设备在身边并确认 Wi-Fi SSH 后，再申请内存启动测试 DTB。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/peripherals/build-j210-host-dtb.sh`。
+
+第 272 轮 · [EHCI/OHCI 离线编译](docs/results/J210-USB-HOST-272.md)。J210 设备树已加入禁用的主机节点并完成 DTB 编译。节点未启用，实机未验证，根 Hub 不会出现。下一步仍不改角色切换，不引导该 DTB。复核 `node tools/check.mjs`、`git diff --check`、`sh tools/peripherals/build-j210-host-dtb.sh`。
+
+第 271 轮 · [t8020 设备树节点](docs/results/J210-USB-HOST-271.md)。固定内核已有 USB 复合总线、PHY、DWC2、USB DART 和 i2c3，没有 EHCI、OHCI 或 Tristar。先核对运行镜像是否仍对应该锁，再按移植计划做内核适配。当前禁用节点草案不可引导。复核 `node tools/check.mjs`、`git diff --check`。
+
 第 270 轮 · [USB Host 移植计划](docs/J210-USB-HOST-PLAN.md) · [操作手册](docs/J210-USB-HOST-RUNBOOK.md) · [主机检查](docs/results/J210-USB-HOST-270.md)。先核对 J210 运行镜像来源与 complex 接口，缺少受控接口则走内核适配。当前禁用节点草案不可引导。复核 `node tools/check.mjs`、`git diff --check`。
 
 [第 269 轮 · A12 主机选择对照](docs/results/J210-USB-HOST-269.md) · 先对照 Linux #559，核对 changeset 生效前的主机选择与回滚。XS 已出 HID，J210 尚未验证，供电路径不同。复核 `node tools/check.mjs`、`git diff --check`。
@@ -153,12 +219,11 @@
 
 ## 当前阻塞与下一步
 
-- [第 266 轮 USB Host](docs/results/J210-USB-HOST-266.md)：当前是 host。附件供电未加载，灯不亮。开供电前要机主确认。
+- [第 313 轮阶段性封板](docs/results/J210-STAGE-FREEZE-313.md)：当前阶段成果入库并推送。扬声器 P0 仍阻塞。整合后的 DFU 冷启动和外屏手指输入未测。
 - [第 218 轮扬声器 P0](docs/results/J210-SPEAKER-P0.md)：实机仍无声卡。阻塞是 MAX98728 Linux 驱动、BCLK、复位实测和扬声器保护。未完成前不播放。
-- [第 220 轮 USB 键盘](docs/results/J210-USB-HID-220.md)：Lightning 转 USB 键盘未被识别。第 263 轮主机控制器已绑定，端口仍无外设连接。Wi-Fi SSH 仍可用。
 - [第 221 轮拼音与 OpenCode](docs/results/J210-IME-OPENCODE-221.md)：Fcitx5 拼音自动测试通过。手指点按软键盘未测。
 - [第 223 轮 OpenCode 命令入口](docs/results/J210-OPENCODE-PATH-223.md)：桌面终端已能启动 OpenCode。登录未测。
-- GPU 读回、触摸保留和硬解后置，不改变扬声器第一优先级。
+- GPU 读回、触摸保留和硬解后置，不压过 HDMI 1080p 与扬声器验收。
 - 2026-12-17 [触摸首测](docs/results/J210-TOUCH.md)进入 XFCE，SPI 别名未触发自动加载，手工加载后模拟供电超时。已更新同名测试项 j210-touch-test 提前加载模块与固件，下一次启动验证。默认项未变。
 
-Debian 已整盘写入，并曾再次启动到内屏 XFCE。M1 已通过 USB 网络 SSH 登录和会话重连。M2 已通过内屏 XFCE、终端命令和窗口刷新。X11/XFCE 仍为 llvmpipe；GBM/Wayland/labwc 路径已见 G11P。启动仍需 Mac、DFU 和引导板。触控基本可用。外屏、读回验收、AVD 和独立启动另验。
+Debian 已整盘写入，并曾再次启动到内屏 XFCE。M1 已通过 USB 网络 SSH 登录和会话重连。M2 已通过内屏 XFCE、终端命令和窗口刷新。X11/XFCE 仍为 llvmpipe；GBM/Wayland/labwc 路径已见 G11P。启动仍需 Mac、DFU 和引导板。触控基本可用。HDMI 外屏已是 1080p XFCE 桌面，机主确认缩放和热插拔正常。外屏已恢复中文界面和拼音输入法，手指输入待确认。正式命令已覆盖 USB Host 和外屏，整合后的 DFU 冷启动、单桌面扩展、读回验收、AVD 和独立启动另验。

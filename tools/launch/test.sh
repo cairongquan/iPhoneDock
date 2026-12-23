@@ -91,6 +91,8 @@ for script in "$a" "$b";do
     if "$script" --net extra 2>/dev/null || "$script" unknown 2>/dev/null; then exit 1; fi
 done
 if "$a" smc 2>/dev/null; then exit 1; fi
+if "$a" usb-host-dtb 2>/dev/null; then exit 1; fi
+if "$a" usb-client 2>/dev/null; then exit 1; fi
 echo 'PASS two entry points, defaults, fallbacks and isolated network action'
 (
     unset HTTPS_PROXY https_proxy ALL_PROXY all_proxy NO_PROXY no_proxy
@@ -139,15 +141,35 @@ if "$b" desktop >/dev/null 2>&1; then exit 1; fi
 cat > "$mock" <<'MOCK'
 #!/bin/sh
 set -eu
-test "$*" = 'launch --entry j210-gpu-dma --wait 0 --log diagnostics/j210-install/launch-desktop.log'
+test "$*" = 'launch --entry j210-usb-client --wait 0 --log diagnostics/j210-install/launch-desktop.log'
 test -d "$ORCHARD_DATA"
 echo 'Run log, test' >> "$7"
 if [ "${SEND_GFX:-}" = yes ]; then echo 'ibss: Sending the GFX firmware' >> "$7"; fi
-echo 'launcher: start command sent for j210-gpu-dma' >> "$7"
+echo 'launcher: start command sent for j210-usb-client' >> "$7"
 MOCK
 SEND_GFX=yes PATH="$d/bin:$PATH" "$a" desktop > "$d/result"
-grep -qx 'desktop boot' "$d/result"
+tail -n 1 "$d/result" | grep -qx 'desktop boot'
+grep -q 'client 选择内核' "$d/result"
 if grep -q '^mode ' "$d/result"; then exit 1; fi
 if PATH="$d/bin:$PATH" "$a" desktop > "$d/result" 2>&1; then exit 1; fi
 if grep -q '^desktop boot' "$d/result"; then exit 1; fi
 echo 'PASS desktop reconnect, no relaunch, GFX evidence and no full suite'
+mkdir -p "$d/tools/peripherals"
+echo 'print("observe boot")' > "$d/tools/peripherals/usb-host-dtb-boot.py"
+sed -e s/j210-usb-client/j210-usb-host-dtb/g -e s/launch-desktop/launch-usb-host-dtb/g "$mock" > "$mock.new"
+cat "$mock.new" > "$mock"
+rm -f "$d/mock-data"
+SEND_GFX=yes "$b" usb-host-dtb > "$d/result"
+grep -qx 'observe boot' "$d/result"
+if "$b" usb-host-dtb > "$d/result" 2>&1; then exit 1; fi
+if grep -q '^observe boot' "$d/result"; then exit 1; fi
+echo 'PASS usb-host-dtb launch waits for GFX evidence then observes over Wi-Fi'
+echo 'print("observe client")' > "$d/tools/peripherals/usb-client-boot.py"
+sed -e s/j210-usb-host-dtb/j210-usb-client/g -e s/launch-usb-host-dtb/launch-usb-client/g "$mock" > "$mock.new"
+cat "$mock.new" > "$mock"
+rm -f "$d/mock-data"
+SEND_GFX=yes "$b" usb-client > "$d/result"
+grep -qx 'observe client' "$d/result"
+if "$b" usb-client > "$d/result" 2>&1; then exit 1; fi
+if grep -q '^observe client' "$d/result"; then exit 1; fi
+echo 'PASS usb-client launch waits for GFX evidence then observes over Wi-Fi'

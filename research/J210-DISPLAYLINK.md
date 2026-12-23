@@ -23,3 +23,27 @@ DisplayLink 通过 USB 数据传送桌面更新，由扩展坞输出 HDMI 或 DP
 [Synaptics](https://www.synaptics.com/products/displaylink-graphics/integrated-chipsets/dl-6000) 确认纯 USB 图形传输。[StarTech MOD4DOCKACPD](https://www.startech.com/en-eu/products/mod4dockacpd) 明列 DL-6950、USB-A 接法和 USB 2.0 降速支持，仅作例证。待确认实际坞型号、独立供电及显示口归属。优先在正常电脑经 USB 2.0 Hub 验证同一坞的显示功能和 480M 连接。
 
 [第 267 轮](../docs/results/J210-USB-HOST-267.md) 已更新主机进展。控制器能绑定，下游仍未枚举。在线先运行 `/usr/bin/python3 -B tools/full/desktop.py host-status`，再用 `lsusb -t` 和 `lsusb` 区分坞内 Hub 与显示芯片。[Nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/displaylink/default.nix) 有 aarch64 打包路径。[官方 Ubuntu 驱动](https://www.synaptics.com/products/displaylink-graphics/downloads/ubuntu) 和 [EVDI](https://github.com/DisplayLink/evdi) 在 J210 Debian ARM64、Orchard 7.3.0-rc1、16 KB 页上仍需验证。本轮未装驱动、未接机、未出图。
+
+## 第 307 轮 · 2026-12-23 · J210 已出 720p HDMI 测试画面
+
+[第 307 轮](../docs/results/J210-DISPLAYLINK-307.md)在当前 USB Host 会话装入 EVDI 1.15.1 和 DisplayLink 6.4 用户态。坞 `17e9:6000` 仍以 480M 枚举。HDMI 接到第二块 X 屏，模式 1280x720。机主确认外接显示器为绿色。独立 1080p XFCE、热插拔和单桌面扩展未测。第 13 项只记为实验会话部分通过。专有用户态不进入仓库。
+
+## 第 308 轮 · 2026-12-23 · HDMI 软件路径已切到 1080p
+
+[第 308 轮](../docs/results/J210-DISPLAYLINK-308.md)只把 `DVI-I-1` 从 1280x720 切到 1920x1080@60。X 屏和截图均为 1920x1080 绿色。内屏 XFCE、鼠标和充电仍在。物理 1080p 画面待机主确认。独立 XFCE 未测。第 13 项不提升到已验收。
+
+## 第 309 轮 · 2026-12-23 · HDMI 已出现独立 XFCE 桌面
+
+[第 309 轮](../docs/results/J210-DISPLAYLINK-309.md)机主确认物理 1080p 绿色和鼠标可移动。随后只在 `DISPLAY=:0.1` 启动独立 XFCE。外屏截图已是 1920x1080 桌面，内屏原桌面仍在。当前是双 X 屏，窗口不能跨屏拖动。物理外屏桌面待机主确认。热插拔未测。第 13 项不提升到已验收。
+
+## 第 310 轮 · 2026-12-23 · 外屏图标已单独缩小
+
+[第 310 轮](../docs/results/J210-DISPLAYLINK-310.md)机主确认双 X 屏可用，同时指出外屏图标过大。外屏改用独立 XFCE 配置，DPI 96、桌面图标 48、面板缩小。内屏仍是平板缩放。物理观感待机主确认。热插拔未测。
+
+## 第 311 轮 · 2026-12-23 · 外屏已收进正式启动命令
+
+[第 311 轮](../docs/results/J210-DISPLAYLINK-311.md)机主确认缩放和热插拔正常，包括充电加扩展屏。`./iphonedock.sh desktop` 在 USB Host 之后自动拉起 DisplayLink。在线重连通过。双屏配置成功后收起。整合后的 DFU 冷启动未测。专有用户态不进入仓库。第 13 项不写成已验证。
+
+## 第 312 轮 · 2026-12-23 · 外屏已恢复中文和拼音输入法
+
+[第 312 轮](../docs/results/J210-DISPLAYLINK-312.md)外屏独立会话原先没有中文 locale 和输入法。现已补上 `zh_CN.UTF-8` 和 Fcitx5。截图可见中文界面，OpenCode 汉字可显示。手指输入待确认。内屏未改。

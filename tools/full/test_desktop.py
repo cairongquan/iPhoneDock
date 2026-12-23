@@ -18,6 +18,8 @@ class Desktop(unittest.TestCase):
         self.assertIn('内放未就绪',str(output.call_args_list))
         self.assertEqual(desktop.describe(dict(data,xfwm='low-latency')),0)
         self.assertIn('可能撕裂',str(output.call_args_list))
+        self.assertEqual(desktop.describe(dict(data,compositor='direct')),0)
+        self.assertIn('直接显示窗口',str(output.call_args_list))
         for change in [dict(foreground=False),dict(gl='fallback'),dict(compositor='unconfirmed'),
                        dict(links=dict(LINKS,empty=1)),dict(links=dict(LINKS,launchers=0)),
                        dict(media=dict(MEDIA,unsafe_cmdline=True)),dict(media=dict(MEDIA,unsafe_module='on'))]:
@@ -29,6 +31,13 @@ class Desktop(unittest.TestCase):
                              [json.dumps(MEDIA),ACTIVE.replace('no','yes')]]
         self.assertFalse(desktop.inspect(['ssh'],False)['foreground'])
         self.assertEqual(command.call_count,2)
+
+    @patch('desktop.subprocess.run')
+    def test_direct_login_preserved(self,command):
+        command.side_effect=[CompletedProcess([],0,x.encode()) for x in
+                             [json.dumps(MEDIA),ACTIVE,'null','A12',ACTIVE,json.dumps(LINKS),'direct',ACTIVE]]
+        self.assertEqual(desktop.inspect(['ssh'],True)['compositor'],'direct')
+        self.assertEqual(command.call_count,8)
 
     def test_wifi_target_rejects_junk(self):
         from pathlib import Path
@@ -58,10 +67,11 @@ class Desktop(unittest.TestCase):
         self.assertEqual(command.call_count,1)
         self.assertEqual(command.call_args.args[0],['ssh','python3 -B - --once'])
 
+    @patch('desktop.delayed_usb_client',return_value=False)
     @patch('desktop.password_bytes')
     @patch('desktop.try_wifi')
     @patch('desktop.subprocess.run')
-    def test_host_requires_wireless(self,command,wifi,password):
+    def test_host_requires_wireless(self,command,wifi,password,delayed):
         wifi.return_value=None
         with self.assertRaises(SystemExit):desktop.enable_usb_host()
         command.assert_not_called()
@@ -69,27 +79,53 @@ class Desktop(unittest.TestCase):
         command.return_value=CompletedProcess([],1)
         with self.assertRaises(SystemExit):desktop.enable_usb_host()
         password.assert_not_called()
+        delayed.assert_not_called()
 
+    @patch('desktop.delayed_usb_client',return_value=False)
     @patch('desktop.try_wifi',return_value=['ssh','wifi'])
     @patch('builtins.print')
     @patch('desktop.password_bytes',return_value=b'x\n')
     @patch('desktop.subprocess.run')
-    def test_host_already_and_switch(self,command,password,output,wifi):
+    def test_host_already_and_switch(self,command,password,output,wifi,delayed):
         def ok(**data):return CompletedProcess([],0,json.dumps(data).encode())
+        enabled=CompletedProcess([],0,b'okay')
         host=ok(status='role=host dwc2_bound=0 hosts=11',hosts=2,ports=['not attached']*2,
                 downstream=0,interfaces=[],accessory_request='unknown')
-        command.side_effect=[ok(),host]
+        command.side_effect=[ok(),enabled,host]
         desktop.enable_usb_host()
         password.assert_not_called()
         self.assertIn('未测电压',str(output.call_args_list))
-        command.side_effect=[ok(),ok(status='unavailable'),ok(),ok(status='role=device'),ok(),host]
+        command.side_effect=[ok(),enabled,ok(status='unavailable'),ok(),ok(status='role=device'),ok(),host]
         desktop.enable_usb_host()
         for call in command.call_args_list:
             self.assertEqual(call.args[0][:2],['ssh','wifi'])
             self.assertNotIn('rLD6',call.args[0][-1])
-        command.side_effect=[ok(),ok(status='role=host dwc2_bound=0 hosts=10',hosts=1)]
+        command.side_effect=[ok(),enabled,ok(status='role=host dwc2_bound=0 hosts=10',hosts=1)]
         with self.assertRaises(SystemExit):desktop.enable_usb_host()
         password.assert_called_once()
+        delayed.assert_called()
+
+    @patch('desktop.delayed_usb_client',return_value=True)
+    @patch('desktop.try_wifi',return_value=['ssh','wifi'])
+    @patch('desktop.subprocess.run')
+    def test_delayed_host_uses_client_path(self,command,wifi,delayed):
+        command.side_effect=[CompletedProcess([],0),CompletedProcess([],0,b'disabled'),CompletedProcess([],0)]
+        desktop.enable_usb_host()
+        self.assertEqual(command.call_args_list[0].args[0][:2],['ssh','wifi'])
+        self.assertEqual(command.call_args_list[2].args[0][:2],['/usr/bin/python3','-Bu'])
+        self.assertTrue(str(command.call_args_list[2].args[0][2]).endswith('usb-client-host.py'))
+        delayed.assert_called_once()
+
+    @patch('desktop.enable_displaylink')
+    @patch('desktop.enable_usb_host')
+    @patch('desktop.inspect',return_value=dict(media=MEDIA,links=LINKS,foreground=True,gl='A12',compositor='direct'))
+    @patch('desktop.connect_desktop',return_value=['ssh'])
+    @patch('desktop.preflight')
+    @patch('builtins.print')
+    def test_online_enables_host_then_displaylink(self,output,preflight,connect,inspect,host,display):
+        desktop.main('online')
+        host.assert_called_once_with()
+        display.assert_called_once_with()
 
     @patch('desktop.time.sleep')
     @patch('desktop.subprocess.run')

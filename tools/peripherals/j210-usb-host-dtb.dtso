@@ -1,0 +1,38 @@
+/dts-v1/;
+/plugin/;
+
+/* Dedicated RAM-test overlay. Daily gpu-dma tree stays the base.
+ * EHCI/OHCI okay, usbdev disabled. No Tristar, i2c3 or accessory power.
+ * PHY arg 3 is PHY_TYPE_USB2 and does not select host or device.
+ */
+&usbdev {
+	status = "disabled";
+};
+
+&{/soc/bus@239000000} {
+	#address-cells = <2>;
+	#size-cells = <2>;
+	usb_ehci: ehci@239200000 {
+		compatible = "apple,t8020-ehci", "generic-ehci";
+		reg = <0x2 0x39200000 0x0 0x10000>;
+		interrupt-parent = <&aic>;
+		interrupts = <0 446 4>;
+		power-domains = <&ps_usb2host0>;
+		phys = <&ausbphy0 3>;
+		phy-names = "usb2-phy";
+		iommus = <&dart_usb 1>;
+		status = "okay";
+	};
+
+	usb_ohci: ohci@239300000 {
+		compatible = "apple,t8020-ohci", "generic-ohci";
+		reg = <0x2 0x39300000 0x0 0x10000>;
+		interrupt-parent = <&aic>;
+		interrupts = <0 447 4>;
+		power-domains = <&ps_usb2host0>;
+		phys = <&ausbphy0 3>;
+		phy-names = "usb2-phy";
+		iommus = <&dart_usb 2>;
+		status = "okay";
+	};
+};

@@ -1,0 +1,241 @@
+--- a/drivers/bus/apple-usbcomplex.c	2026-12-23 19:45:12
++++ b/drivers/bus/apple-usbcomplex.c	2026-12-23 19:48:31
+@@ -3,11 +3,17 @@
+  * Apple USB Complex
+  *
+  * Copyright (C) 2025 Nick Chan
++ *
++ * J210 lab addition: T8020 client select sysfs. Default stays device (1).
++ * Host select writes USB_CTL[2:0] = 4, never 3. Host controllers must be
++ * unbound while the client changes.
+  */
+ 
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/io.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of.h>
+ #include <linux/of_device.h>
+ #include <linux/of_platform.h>
+@@ -15,6 +21,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm.h>
+ #include <linux/pm_runtime.h>
++#include <linux/sysfs.h>
+ 
+ /* S5L8960X remap registers */
+ #define USBX_REMAP_EN_S5L8960X		BIT(8)
+@@ -40,6 +47,10 @@
+ 					 USBX_REMAP_VAL_MASK1_T8011 | \
+ 					 USBX_REMAP_VAL_MASK2_T8011)
+ #define USBX_CTL_MODE_MASK_T8011	GENMASK(2, 0)
++#define USBX_CTL_HOST_T8020		BIT(2)
++#define USBX_EHCI_CFG_T8020		0x24
++#define USBX_EHCI_INCR_MASK_T8020	GENMASK(16, 13)
++#define USBX_EHCI_INCR_T8020		0x1a000
+ 
+ /* T8011 remap registers */
+ #define USBX_USB3DEV_REMAP_CTL_T8011	0x18
+@@ -62,6 +73,9 @@
+ 
+ #define USBX_REMAP_ADDR_MASK		GENMASK(35, 32)
+ 
++#define AUSB_CTL			0x00
++#define AUSB_CTL_RESET			BIT(0)
++
+ struct apple_usbcomplex_hw {
+ 	u32 remap_regs[5];
+ 	u32 hi_remap_regs[2];
+@@ -87,6 +101,10 @@
+ 	u32 hi_bits;
+ 	int num_clks;
+ 	bool initialized;
++	bool host;
++	u32 saved_incr;
++	struct mutex lock;
++	struct device *dev;
+ };
+ 
+ static u32 apple_usbcomplex_remap_reg_value_s5l8960x(u32 hi_bits)
+@@ -172,6 +190,133 @@
+ 	clk_bulk_disable_unprepare(complex->num_clks, complex->clks);
+ }
+ 
++static int apple_usbcomplex_update(void __iomem *reg, u32 mask, u32 val)
++{
++	writel((readl(reg) & ~mask) | val, reg);
++	return (readl(reg) & mask) == val ? 0 : -EIO;
++}
++
++static bool apple_usbcomplex_hosts_bound(void)
++{
++	struct device_node *np;
++	struct platform_device *pdev;
++	bool bound = false;
++
++	np = of_find_node_by_path("/soc/bus@239000000/ehci@239200000");
++	if (np) {
++		pdev = of_find_device_by_node(np);
++		of_node_put(np);
++		if (pdev) {
++			bound = pdev->dev.driver != NULL;
++			put_device(&pdev->dev);
++		}
++	}
++	if (bound)
++		return true;
++	np = of_find_node_by_path("/soc/bus@239000000/ohci@239300000");
++	if (np) {
++		pdev = of_find_device_by_node(np);
++		of_node_put(np);
++		if (pdev) {
++			bound = pdev->dev.driver != NULL;
++			put_device(&pdev->dev);
++		}
++	}
++	return bound;
++}
++
++static int apple_usbcomplex_phy_reset(void)
++{
++	struct device_node *np;
++	void __iomem *base;
++
++	np = of_find_node_by_path("/soc/bus@239000000/phy@239000060");
++	if (!np)
++		return -ENODEV;
++	base = of_iomap(np, 0);
++	of_node_put(np);
++	if (!base)
++		return -ENOMEM;
++	writel(readl(base + AUSB_CTL) | AUSB_CTL_RESET, base + AUSB_CTL);
++	usleep_range(20, 40);
++	writel(readl(base + AUSB_CTL) & ~AUSB_CTL_RESET, base + AUSB_CTL);
++	usleep_range(1000, 1500);
++	iounmap(base);
++	return 0;
++}
++
++static int apple_usbcomplex_set_host(struct apple_usbcomplex *complex, bool enable)
++{
++	void __iomem *ctl, *cfg;
++	int ret, err;
++
++	if (complex->hw->enable != apple_usbcomplex_enable_t8020)
++		return -ENODEV;
++	if (apple_usbcomplex_hosts_bound())
++		return -EBUSY;
++
++	ctl = complex->base + USBX_CTL_T8011;
++	cfg = complex->base + USBX_EHCI_CFG_T8020;
++	if (!enable) {
++		if (!complex->host)
++			return 0;
++		ret = apple_usbcomplex_update(ctl, USBX_CTL_MODE_MASK_T8011,
++					      USBX_CTL_EN_T8011);
++		err = apple_usbcomplex_update(cfg, USBX_EHCI_INCR_MASK_T8020,
++					      complex->saved_incr);
++		if (!ret && !err)
++			complex->host = false;
++		return ret ?: err;
++	}
++
++	if (complex->host)
++		return 0;
++	if ((readl(ctl) & USBX_CTL_MODE_MASK_T8011) != USBX_CTL_EN_T8011)
++		return -EBUSY;
++
++	complex->saved_incr = readl(cfg) & USBX_EHCI_INCR_MASK_T8020;
++	complex->host = true;
++	ret = apple_usbcomplex_update(ctl, USBX_CTL_MODE_MASK_T8011,
++				      USBX_CTL_HOST_T8020);
++	if (ret)
++		return ret;
++	ret = apple_usbcomplex_phy_reset();
++	if (ret)
++		return ret;
++	return apple_usbcomplex_update(cfg, USBX_EHCI_INCR_MASK_T8020,
++				       USBX_EHCI_INCR_T8020);
++}
++
++static ssize_t client_show(struct device *dev, struct device_attribute *attr,
++			   char *buf)
++{
++	struct apple_usbcomplex *complex = dev_get_drvdata(dev);
++
++	return sysfs_emit(buf, "%lu\n",
++			  (unsigned long)(readl(complex->base + USBX_CTL_T8011) &
++					  USBX_CTL_MODE_MASK_T8011));
++}
++
++static ssize_t client_store(struct device *dev, struct device_attribute *attr,
++			    const char *buf, size_t count)
++{
++	struct apple_usbcomplex *complex = dev_get_drvdata(dev);
++	unsigned int val;
++	int ret;
++
++	if (kstrtouint(buf, 0, &val))
++		return -EINVAL;
++	if (val != 1 && val != 4)
++		return -EINVAL;
++
++	mutex_lock(&complex->lock);
++	ret = apple_usbcomplex_set_host(complex, val == 4);
++	mutex_unlock(&complex->lock);
++	return ret ? ret : count;
++}
++
++static DEVICE_ATTR_RW(client);
++
+ static int apple_usbcomplex_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -225,6 +370,8 @@
+ 	if (complex->num_clks < 0)
+ 		return dev_err_probe(dev, complex->num_clks, "failed to get clocks\n");
+ 
++	mutex_init(&complex->lock);
++	complex->dev = dev;
+ 	dev_set_drvdata(dev, complex);
+ 
+ 	ret = devm_pm_runtime_enable(dev);
+@@ -249,9 +396,23 @@
+ 		apple_usbcomplex_init(complex);
+ 	}
+ 
+-	return devm_of_platform_populate(dev);
++	ret = devm_of_platform_populate(dev);
++	if (ret)
++		return ret;
++
++	if (complex->hw->enable == apple_usbcomplex_enable_t8020)
++		return device_create_file(dev, &dev_attr_client);
++	return 0;
+ }
+ 
++static void apple_usbcomplex_remove(struct platform_device *pdev)
++{
++	struct apple_usbcomplex *complex = dev_get_drvdata(&pdev->dev);
++
++	if (complex && complex->hw->enable == apple_usbcomplex_enable_t8020)
++		device_remove_file(&pdev->dev, &dev_attr_client);
++}
++
+ static int apple_usbcomplex_runtime_suspend(struct device *dev)
+ {
+ 	struct apple_usbcomplex *complex = dev_get_drvdata(dev);
+@@ -344,6 +505,7 @@
+ 
+ static struct platform_driver apple_usbcomplex_driver = {
+ 	.probe = apple_usbcomplex_probe,
++	.remove = apple_usbcomplex_remove,
+ 	.driver = {
+ 		.name = "apple-usb-complex",
+ 		.of_match_table = apple_usbcomplex_of_match,
+@@ -355,3 +517,4 @@
+ 
+ MODULE_DESCRIPTION("Apple USB Complex Remapper");
+ MODULE_AUTHOR("Nick Chan <towinchenmi@gmail.com>");
++MODULE_LICENSE("GPL");

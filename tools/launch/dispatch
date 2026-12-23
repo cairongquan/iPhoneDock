@@ -4,9 +4,11 @@ set -eu
 umask 077
 usage() {
     echo '正式 ./iphonedock.sh [desktop|--net]
-desktop 已启动时直接连接并进入 USB Host；USB 网卡不可用时走本机 Wi-Fi SSH。否则按原流程引导 GPU 桌面。跳过整机测试，内放未通。
-调试 ./iphonedock_test.sh [online|workspace|full|gpu-dma|wifi-power|wifi|touch-v2|smc|touch|gpu-test|gpu|--net]
+desktop 已启动时直接连接。若当前是 client 选择内核，走 Wi-Fi SSH，完成 USB Host，并自动拉起 DisplayLink 外屏。否则按原流程引导 j210-usb-client：探测前选择 client 4，再发布主机节点，随后拉起外屏。跳过整机测试，内放未通。USB SSH 在该入口不可用。
+调试 ./iphonedock_test.sh [online|workspace|full|gpu-dma|usb-host-dtb|usb-client|wifi-power|wifi|touch-v2|smc|touch|gpu-test|gpu|--net]
 gpu-dma 独立实验项，登录 GL 应用与 MCA DMA 检查，功放保持禁用。可能黑屏。
+usb-host-dtb 专用 USB Host 设备树测试。需 DFU。起来后走 Wi-Fi SSH，只看根 Hub。
+usb-client 专用 client 选择内核。需 DFU。起来后走 Wi-Fi SSH，确认主机节点尚未发布。
 workspace 在已登录的桌面打开临时 GPU 工作区。
 online 直接测试正在运行的 iPad，不启动、不重启。
 full 使用 j210-full 与 GFX，等 USB SSH 后自动测试。可能黑屏。
@@ -33,7 +35,7 @@ case "$mode:$#:${1-}" in
         if /usr/bin/python3 -B tools/full/desktop.py reachable; then
             exec /usr/bin/python3 -Bu tools/full/desktop.py online
         fi
-        name=日常桌面; entry=j210-gpu-dma; id=desktop ;;
+        name=日常桌面; entry=j210-usb-client; id=desktop ;;
     stable:0:) name=正式; entry=debian-22a31a18-7.3.0-rc1-orchard-apple-16k; id=relaunch ;;
     debug:0:|debug:1:wifi-power) name=无线供电调试; entry=j210-wifi-power; id=wifi-power ;;
     debug:1:wifi) name=无线总线调试; entry=j210-wifi-test; id=wifi-test ;;
@@ -46,6 +48,8 @@ case "$mode:$#:${1-}" in
         /usr/bin/python3 -B tools/full/run.py check ;;
     debug:1:gpu-dma) name=GPU与音频传输实验; entry=j210-gpu-dma; id=gpu-dma
         /usr/bin/python3 -B tools/full/run.py check ;;
+    debug:1:usb-host-dtb) name='USB Host 设备树测试'; entry=j210-usb-host-dtb; id=usb-host-dtb ;;
+    debug:1:usb-client) name='USB client 内核测试'; entry=j210-usb-client; id=usb-client ;;
     debug:1:gpu-test) name=GFX固件对照; entry=j210-wifi-power; id=gpu-test ;;
     debug:1:gpu)
         echo '上次 AGX 卡死并出现黑屏。已停止，未启动设备。' >&2
@@ -64,7 +68,7 @@ $(/usr/sbin/scutil --proxy 2>/dev/null || true)
 PROXY
 fi
 set -- "$launcher" launch --entry "$entry" --wait 0 --log "$log"
-if [ "$id" = desktop ] || [ "$id" = gpu-test ] || [ "$id" = full ] || [ "$id" = gpu-dma ]; then
+if [ "$id" = desktop ] || [ "$id" = gpu-test ] || [ "$id" = full ] || [ "$id" = gpu-dma ] || [ "$id" = usb-host-dtb ] || [ "$id" = usb-client ]; then
     stage=$(mktemp -d "$PWD/diagnostics/gfx-test.XXXXXXXX")
     trap 'rm -rf "$stage"' EXIT
     node tools/launch/gfx-data.mjs "$stage/data"
@@ -80,10 +84,17 @@ if [ "$id" = desktop ] || [ "$id" = gpu-test ] || [ "$id" = full ] || [ "$id" = 
         END { exit !sent }'; then
         echo '已记录本次 GFX 发送和启动命令。仍需核对 Linux AGX 状态。'
         if [ "$id" = desktop ]; then
+            echo '日常入口已改用 client 选择内核。起来后走 Wi-Fi SSH，完成 USB Host，并拉起 DisplayLink 外屏。'
             /usr/bin/python3 -Bu tools/full/desktop.py boot
         elif [ "$id" = full ] || [ "$id" = gpu-dma ]; then
             echo '等待 USB SSH，结果保存在 diagnostics/j210-install/full-result.log'
             /usr/bin/python3 -Bu tools/full/run.py boot
+        elif [ "$id" = usb-host-dtb ]; then
+            echo '测试树已禁用 usbdev。等待 Wi-Fi SSH 后只读核对根 Hub。'
+            /usr/bin/python3 -Bu tools/peripherals/usb-host-dtb-boot.py
+        elif [ "$id" = usb-client ]; then
+            echo '测试树已禁用 usbdev。等待 Wi-Fi SSH 后只读核对延迟主机树和 client 接口。'
+            /usr/bin/python3 -Bu tools/peripherals/usb-client-boot.py
         fi
         exit 0
     fi

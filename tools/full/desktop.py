@@ -13,6 +13,9 @@ import report
 WIFI = Path('diagnostics/j210-ssh/wifi-target')
 HOST_KO = '/home/tablet/j210-host/mod/j210-usb-host.ko'
 SWITCH = Path('tools/peripherals/j210-host-switch.py')
+CLIENT_OBSERVE = Path('tools/peripherals/usb-client-observe.py')
+CLIENT_HOST = Path('tools/peripherals/usb-client-host.py')
+DISPLAYLINK_UP = Path('tools/peripherals/j210-displaylink-up.py')
 
 
 def preflight():
@@ -23,6 +26,10 @@ def preflight():
     for name in ('login_probe','launcher_probe','media_status'):
         if not Path('tools/full',name+'.py').is_file():
             raise SystemExit('缺少桌面检查文件，未启动。')
+    if not CLIENT_OBSERVE.is_file() or not CLIENT_HOST.is_file() or not Path('tools/peripherals/usb-client-host-remote.py').is_file():
+        raise SystemExit('缺少 USB Host 启动文件，未启动。')
+    if not DISPLAYLINK_UP.is_file() or not Path('tools/peripherals/j210-displaylink-up-remote.py').is_file():
+        raise SystemExit('缺少 DisplayLink 启动文件，未启动。')
 
 
 def describe(data):
@@ -43,12 +50,14 @@ def describe(data):
         print('XFWM4 · A12 GLX 输出，XRender 合成，XPresent 为回退设置')
     elif data.get('xfwm')=='low-latency':
         print('XFWM4 · 当前会话低延迟合成，可能撕裂，保存设置仍为 XPresent')
+    elif data['compositor']=='direct':
+        print('XFWM4 · 直接显示窗口，桌面合成已关闭，拖动保留窗口内容')
     elif data['compositor']=='xpresent':
         print('XFWM4 · 桌面配置为 XPresent，未检测到实验性 GLX 上传')
     else:
         print('XFWM4 · 桌面合成设置未确认')
     print('面板启动器 ·',links.get('launchers',0),'项关联正常' if valid else '项，关联待检查')
-    if data['gl']!='A12' or not valid or data['compositor']!='xpresent':
+    if data['gl']!='A12' or not valid or data['compositor'] not in ('xpresent','direct'):
         print('桌面状态未完全确认，保留当前会话。')
         return 3
     print('桌面已就绪，可以使用。')
@@ -110,9 +119,26 @@ def try_wifi():
     return ssh if j210(ssh) else None
 
 
+def wait_wifi(limit=180):
+    deadline=time.monotonic()+limit
+    notice=0
+    print('测试树已禁用 usbdev。等待 Wi-Fi SSH…',flush=True)
+    while time.monotonic()<deadline:
+        ssh=try_wifi()
+        if ssh:
+            print('J210 Wi-Fi SSH 已连接，机型验证通过。',flush=True)
+            return ssh
+        now=time.monotonic()
+        if now>=notice:
+            print(f'等待 Wi-Fi SSH（已等待 {int(limit-(deadline-now))} 秒）',flush=True)
+            notice=now+5
+        time.sleep(2)
+    raise SystemExit('Wi-Fi SSH 超时。当前入口已禁用 usbdev，不能改等 USB SSH。')
+
+
 def connect_desktop(cold):
     if cold:
-        return run.connect('boot')
+        return wait_wifi()
     print('正在检查 Debian USB 网卡和 Wi-Fi SSH…',flush=True)
     ssh=try_usb() or try_wifi()
     if ssh:
@@ -141,6 +167,25 @@ def show_host(info):
     print('根端口',info['ports'],'下游 USB 设备数',info['downstream'],'接口',info['interfaces'])
 
 
+def delayed_usb_client(ssh):
+    if not CLIENT_OBSERVE.is_file():
+        return False
+    result=subprocess.run(ssh+['python3 -B -'],input=CLIENT_OBSERVE.read_bytes(),
+                          capture_output=True,timeout=15)
+    if result.returncode:
+        return False
+    info=json.loads(result.stdout)
+    return info.get('usbdev')=='disabled' and info.get('client') not in (None,'unavailable')
+
+
+def enable_displaylink():
+    if not DISPLAYLINK_UP.is_file():
+        raise SystemExit('缺少 DisplayLink 启动脚本。')
+    result=subprocess.run(['/usr/bin/python3','-Bu',str(DISPLAYLINK_UP)])
+    if result.returncode:
+        raise SystemExit('DisplayLink 启动失败，请经 Wi-Fi 复核外屏。')
+
+
 def enable_usb_host():
     ssh=try_wifi()
     if not ssh:
@@ -156,6 +201,16 @@ def enable_usb_host():
         exit 1"""
     if subprocess.run(ssh+[verify],capture_output=True,timeout=8).returncode:
         raise SystemExit('未确认 SSH 走无线接口，未切换 Host。')
+    delayed=delayed_usb_client(ssh)
+    usbdev=subprocess.run(ssh+['cat /sys/firmware/devicetree/base/soc/bus@239000000/usbdev@239100000/status'],
+                          capture_output=True,timeout=8)
+    if b'disabled' in usbdev.stdout:
+        if not delayed:
+            raise SystemExit('延迟主机树已生效，但 client 接口不可用，未加载旧主机模块。')
+        result=subprocess.run(['/usr/bin/python3','-Bu',str(CLIENT_HOST)])
+        if result.returncode:
+            raise SystemExit('USB Host 切换失败，请经 Wi-Fi 复核。')
+        return
     info=host_snapshot(ssh)
     if 'role=host' in info['status'].split():
         show_host(info)
@@ -204,9 +259,11 @@ def inspect(ssh,cold):
     data['links']=json.loads(probe('launcher_probe'))
     mode=remote('export DISPLAY=:0 XDG_RUNTIME_DIR=/run/user/$(id -u); '
                 'export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus; '
-                'test "$(xfconf-query -c xfwm4 -p /general/use_compositing)" = true && '
-                'xfconf-query -c xfwm4 -p /general/vblank_mode || echo unknown')
-    data['compositor']='xpresent' if mode=='xpresent' else 'unconfirmed'
+                'case "$(xfconf-query -c xfwm4 -p /general/use_compositing)" in '
+                'true) xfconf-query -c xfwm4 -p /general/vblank_mode || echo unknown;; '
+                'false) pgrep -u "$(id -u)" -x xfwm4 >/dev/null && echo direct || echo unknown;; '
+                '*) echo unknown;; esac')
+    data['compositor']=mode if mode in ('xpresent','direct') else 'unconfirmed'
     if data['gl']=='A12' and mode=='xpresent' and active():
         script=Path('tools/full/xfwm-session.sh').read_bytes()
         output=remote('sh -s -- '+('boot' if cold else 'online'),script,28)
@@ -225,10 +282,10 @@ def main(mode):
     if mode=='reachable':
         return reachable()
     os.umask(0o077)
-    if mode in ('off','xpresent'):
+    if mode in ('off','xpresent','direct'):
         ssh=connect_desktop(False)
         current=inspect(ssh,False)
-        if not current['foreground'] or current.get('compositor')!='xpresent':
+        if not current['foreground'] or current.get('compositor') not in ('xpresent','direct'):
             raise SystemExit('桌面未就绪，未切换。')
         script=Path('tools/full/xfwm-latency.sh').read_bytes()
         subprocess.run(ssh+['sh -s -- '+mode],input=script,timeout=18,check=True)
@@ -243,6 +300,7 @@ def main(mode):
     rc=describe(data)
     if not rc:
         enable_usb_host()
+        enable_displaylink()
     return rc
 
 

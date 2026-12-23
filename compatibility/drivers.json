@@ -92,16 +92,28 @@
     "priority": "P0",
     "module": "USB Host",
     "acceptance": "iPad作为主机完成设备枚举与反复插拔",
-    "status": "待研究",
-    "evidence": []
+    "status": "实机实验会话已完成枚举与反复插拔，日常入口未切换",
+    "evidence": [
+      "docs/results/J210-USB-HOST-296.md",
+      "docs/results/J210-USB-HOST-297.md",
+      "docs/results/J210-USB-HOST-298.md",
+      "docs/results/J210-USB-HOST-299.md"
+    ]
   },
   {
     "id": "13",
     "priority": "P0",
     "module": "外接显示器",
     "acceptance": "J210 输出独立 1080p 桌面，热插拔后恢复，内屏输入与键鼠共存，注明输出路径",
-    "status": "待研究",
-    "evidence": []
+    "status": "实机实验会话已确认 1080p HDMI 独立 XFCE、外屏缩放、热插拔和中文输入法，充电与鼠标共存。正式启动命令冷启动未测",
+    "evidence": [
+      "docs/results/J210-DISPLAYLINK-307.md",
+      "docs/results/J210-DISPLAYLINK-308.md",
+      "docs/results/J210-DISPLAYLINK-309.md",
+      "docs/results/J210-DISPLAYLINK-310.md",
+      "docs/results/J210-DISPLAYLINK-311.md",
+      "docs/results/J210-DISPLAYLINK-312.md"
+    ]
   },
   {
     "id": "14",
@@ -116,8 +128,10 @@
     "priority": "P1",
     "module": "USB HID",
     "acceptance": "键盘组合键、鼠标滚轮及拖动正常",
-    "status": "待研究",
-    "evidence": []
+    "status": "实机实验会话鼠标滚轮与拖动已确认，键盘组合键未测，日常入口未切换",
+    "evidence": [
+      "docs/results/J210-USB-HOST-300.md"
+    ]
   },
   {
     "id": "16",

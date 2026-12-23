@@ -1,11 +1,12 @@
 #!/bin/sh
-# Change only this login session. Preserve the saved XPresent preference.
+# Direct mode persists via xfconf. Restore compositing with xpresent.
 set -eu
-case "${1:-}" in off|xpresent) mode=$1;; *) exit 2;; esac
+case "${1:-}" in off|xpresent|direct) mode=$1;; *) exit 2;; esac
 export DISPLAY=:0 XDG_RUNTIME_DIR="/run/user/$(id -u)"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
 tr '\000' '\n' </proc/device-tree/compatible | grep -qx apple,j210
-test "$(xfconf-query -c xfwm4 -p /general/use_compositing)" = true
+enabled=$(xfconf-query -c xfwm4 -p /general/use_compositing)
+case "$enabled" in true|false) ;; *) exit 1;; esac
 test "$(xfconf-query -c xfwm4 -p /general/vblank_mode)" = xpresent
 owner() {
     id=$(xprop -root _NET_SUPPORTING_WM_CHECK | awk '{print $NF}')
@@ -18,6 +19,17 @@ owner() {
 pid=$(owner)
 test "$(readlink "/proc/$pid/exe")" = /usr/bin/xfwm4
 if grep -Eq 'xfwm-(damage-)?upload.so' "/proc/$pid/maps"; then exit 1; fi
+if [ "$mode" = direct ]; then
+    xfconf-query -c xfwm4 -p /general/use_compositing -s false
+    test "$(xfconf-query -c xfwm4 -p /general/use_compositing)" = false
+    echo direct
+    exit 0
+fi
+if [ "$enabled" = false ]; then
+    xfconf-query -c xfwm4 -p /general/use_compositing -s true
+    sleep 1
+    test "$(owner)" = "$pid"
+fi
 if tr '\000' '\n' <"/proc/$pid/cmdline" | grep -qx -- "--vblank=$mode"; then
     echo "$mode"
     exit 0

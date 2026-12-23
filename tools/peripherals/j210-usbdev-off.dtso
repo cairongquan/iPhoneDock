@@ -1,0 +1,9 @@
+/dts-v1/;
+/plugin/;
+
+/* Daily gpu-dma tree with gadget disabled. Host nodes stay unpublished
+ * until client select. No Tristar, i2c3 or accessory power.
+ */
+&usbdev {
+	status = "disabled";
+};
