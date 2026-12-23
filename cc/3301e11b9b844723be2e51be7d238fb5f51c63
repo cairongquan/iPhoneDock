@@ -1,0 +1,288 @@
+tools/full/test_desktop.py
+  s_87a02ae582d792::t_f56cfb99bb98a5 33-62
+docs/history/README.md
+  s_88a6ba346d63b2::t_b4696a6c747ec1 262
+  s_88a6ba346d63b2::t_56690bd6662e61 264
+  s_87a02ae582d792::t_f1a63f99e04cb5 269
+  s_87a02ae582d792::t_a19f34d6ed5a3c 272
+  s_88a6ba346d63b2::t_fe3d26b64d6147 267
+  s_87a02ae582d792::t_d3ca41d2ddbb94 270
+  s_87a02ae582d792::t_741e16cb4c2d60 268
+  s_88a6ba346d63b2::t_f3a213bde14378 254
+  s_88a6ba346d63b2::t_a75dc6c9a1e03d 255
+  s_88a6ba346d63b2::t_7983ac46e2a31c 263
+  s_87a02ae582d792::t_f1264a3184e6e0 271
+  s_87a02ae582d792::t_ba5c6b3a7f9d62 275
+  s_88a6ba346d63b2::t_c40f2e0f2e84d5 257
+  s_88a6ba346d63b2::t_f73e14fcf0ce36 258
+  s_87a02ae582d792::t_62b7fc38a3b027 276
+  s_87a02ae582d792::t_520c5e142a1922 277
+  s_88a6ba346d63b2::t_ea825e163bdb30 256
+  s_88a6ba346d63b2::t_d03bd13731df5f 261
+  s_87a02ae582d792::t_33bc0ed07884a6 274
+  s_88a6ba346d63b2::t_863191366a4658 260
+  s_88a6ba346d63b2::t_e8b348c7d2401c 266
+  s_87a02ae582d792::t_afbb433aa7ff7a 273
+  s_88a6ba346d63b2::t_68f101fbd412b8 265
+  s_88a6ba346d63b2::t_a78c593ae9898a 259
+docs/results/J210-USB-HOST-248.md
+  s_88a6ba346d63b2::t_38db7e749363f6 16-20
+  s_88a6ba346d63b2::t_a00096300f9e9b 39
+  s_88a6ba346d63b2::t_f4c98f896f664c 1-15,21-38
+tools/peripherals/j210-usb-host.c
+  s_88a6ba346d63b2::t_b1c0588a6063da 55
+  s_88a6ba346d63b2::t_d898200988fb47 16
+  s_88a6ba346d63b2::t_b792083eb7b60e 37,47
+  s_88a6ba346d63b2::t_fee8354ef125ac 264-265,268,272-275,278,282-283,289
+  s_88a6ba346d63b2::t_3cce59b80da8ef 179-181
+  s_88a6ba346d63b2::t_2dc34e68d314e5 266
+  s_88a6ba346d63b2::t_01711a6b47c57f 20
+  s_88a6ba346d63b2::t_055dca90603cd3 162
+  s_88a6ba346d63b2::t_8574aae5a3a072 1-15,17-19,21-36,38-46,48-54,56-161,163-178,182-263,267,269-271,276-277,279-281,284-288,290-421
+docs/results/J210-USB-HOST-254.md
+  s_88a6ba346d63b2::t_d1a894b02ae7e4 1-40
+docs/results/J210-USB-HOST-262.md
+  s_87a02ae582d792::t_06d97b3299118c 1-6,8,10-51
+  s_2639b4b5ec8409::t_608711970d53e3 7,9
+tools/peripherals/j210-acc-pwr.Makefile
+  s_88a6ba346d63b2::t_aba8806bd7dd2e 1-8
+docs/results/J210-USB-HOST-263.md
+  s_2639b4b5ec8409::t_608711970d53e3 13,15,37,39,45,47,55
+  s_87a02ae582d792::t_7384252cd603e9 1-12,14,16-36,38,40-44,46,48-54,56-87
+README.md
+  s_88a6ba346d63b2::t_e0873583578314 31
+  s_87a02ae582d792::t_d865996397f937 45
+  s_87a02ae582d792::t_9e9dc66653d25b 6
+  s_88a6ba346d63b2::t_ed601de4d33c9d 32
+  s_87a02ae582d792::t_fe90046ffa2dda 4-5
+  s_88a6ba346d63b2::t_de5273b01f48f7 23-24
+  s_88a6ba346d63b2::t_30148fc483510e 21-22
+  s_88a6ba346d63b2::t_49fa99f6590758 9-10
+  s_88a6ba346d63b2::t_7b685c76fd8d3f 29-30
+  s_88a6ba346d63b2::t_0be54bffebc7b6 17-18
+  s_87a02ae582d792::t_a64a0dea42b5f0 3
+  s_88a6ba346d63b2::t_c14f2e70f1b144 25-26
+  s_88a6ba346d63b2::t_2abd07c5f79f00 27-28
+  s_88a6ba346d63b2::t_9bc562e0e42350 15-16
+  s_87a02ae582d792::t_fbea3fc7a44e2a 7-8
+  s_88a6ba346d63b2::t_6ef8dd0ae4b1c2 13-14
+  s_88a6ba346d63b2::t_7e65c49ea6bd78 11-12
+  s_88a6ba346d63b2::t_26eedba129946b 19-20
+docs/results/J210-USB-HOST-257.md
+  s_87a02ae582d792::t_db40563b4314f6 1-52
+docs/results/J210-USB-HOST-255.md
+  s_88a6ba346d63b2::t_43d276ce6b9cb8 1-39
+research/UPSTREAM.md
+  s_87a02ae582d792::t_0eab5f40632be9 7
+tools/full/desktop.py
+  s_87a02ae582d792::t_0f7337f02a3e78 213-214,219
+  s_87a02ae582d792::t_5e500b6dd83819 57-157
+  s_87a02ae582d792::t_0c740a7c28180e 12-15
+  s_87a02ae582d792::t_69e6dff1b23a88 158
+  s_87a02ae582d792::t_4bda0671a8292b 220-221
+HANDOFF.md
+  s_88a6ba346d63b2::t_a92cb175409a59 23-24
+  s_87a02ae582d792::t_64ede4e5b70cd0 4-5
+  s_87a02ae582d792::t_fc288cbb113476 7-8
+  s_88a6ba346d63b2::t_c8545ff8a657de 27-28
+  s_88a6ba346d63b2::t_abfdafebc68bac 9-10
+  s_88a6ba346d63b2::t_cdf83d9473ada3 32
+  s_88a6ba346d63b2::t_d08e7804c6b985 13-14
+  s_87a02ae582d792::t_a1af674fa078b2 208
+  s_87a02ae582d792::t_84aebe25b89314 6
+  s_88a6ba346d63b2::t_6d4c4af8b49734 29-30
+  s_88a6ba346d63b2::t_8de2fc8ecf1376 209
+  s_88a6ba346d63b2::t_c909673813a354 17-18
+  s_88a6ba346d63b2::t_0a884424b6c04d 21-22
+  s_88a6ba346d63b2::t_5bfe7535b69210 15-16
+  s_87a02ae582d792::t_840c052be65e97 3
+  s_88a6ba346d63b2::t_7103e57ac98459 11-12
+  s_88a6ba346d63b2::t_39e139b746e342 25-26
+  s_88a6ba346d63b2::t_81768b6ae4ba19 19-20
+  s_88a6ba346d63b2::t_ebfd909939ba88 31
+  s_87a02ae582d792::t_f631d6e9c87d68 152
+  s_87a02ae582d792::t_3cbbaa5f33a981 213-214
+  s_87a02ae582d792::t_984bcc85109a0f 215-216
+tools/peripherals/j210-tristar-route.py
+  s_88a6ba346d63b2::t_df69574d30c6f0 1-179
+docs/results/J210-USB-HOST-264.md
+  s_87a02ae582d792::t_16664fe992bb4d 1-10,12-25,27,32-33,35-61
+  s_2639b4b5ec8409::t_608711970d53e3 11,26,28-31,34
+docs/results/J210-USB-HOST-258.md
+  s_87a02ae582d792::t_fc76b471cefe7c 3,7,9,11-12,19-21,23-24,26,29,31-70,105-107,110
+  s_87a02ae582d792::t_0bc2af4732e57b 1-2,4-6,8,10,13-18,22,25,27-28,30,71-104,108-109
+tools/peripherals/j210-host-switch.py
+  s_88a6ba346d63b2::t_a73a558d865760 1-36,45-76
+  s_88a6ba346d63b2::t_64c5a3fbf79934 37-44
+tools/peripherals/j210-tristar-idbus.py
+  s_88a6ba346d63b2::t_0d944432914da3 1-257
+tools/peripherals/j210-i2c3-enable.c
+  s_88a6ba346d63b2::t_805f60241a9194 81
+  s_88a6ba346d63b2::t_7ce0305d4502fa 1-65,68-80,82-142
+  s_88a6ba346d63b2::t_cd28f3e15b06e7 66-67
+docs/results/J210-USB-HOST-246.md
+  s_88a6ba346d63b2::t_749673dcea9d47 1-33
+CHANGELOG.md
+  s_88a6ba346d63b2::t_392d605496e5f2 19-20
+  s_87a02ae582d792::t_a79889013bae67 6
+  s_88a6ba346d63b2::t_10c69966403e7e 27-28
+  s_88a6ba346d63b2::t_d8bd103bee1320 11-12
+  s_88a6ba346d63b2::t_be43e4388fbe03 32
+  s_88a6ba346d63b2::t_03dd96aa00badc 13-14
+  s_88a6ba346d63b2::t_d237db40dd7edf 29-30
+  s_88a6ba346d63b2::t_084f362f779c14 31
+  s_87a02ae582d792::t_e1f6f9de697dea 3
+  s_88a6ba346d63b2::t_cd59d18dac67dd 25-26
+  s_87a02ae582d792::t_643855bdd07de2 4-5
+  s_88a6ba346d63b2::t_74dbb78ba739e1 21-22
+  s_87a02ae582d792::t_a2344142dc01b9 7-8
+  s_88a6ba346d63b2::t_8ac467328512d2 9-10
+  s_88a6ba346d63b2::t_a166ad563d88cf 15-16
+  s_88a6ba346d63b2::t_7b97ed196cd504 23-24
+  s_88a6ba346d63b2::t_d74ccb5bc12911 17-18
+docs/results/J210-USB-HOST-245.md
+  s_88a6ba346d63b2::t_ac3d4d3af4b195 1-33
+docs/results/J210-USB-HOST-256.md
+  s_88a6ba346d63b2::t_418fa83c1457f5 1-39
+iPhoneDock.md
+  s_88a6ba346d63b2::t_d150664c75eefd 32
+  s_88a6ba346d63b2::t_d4fc566b1bab64 11-12
+  s_88a6ba346d63b2::t_322f948ae7126b 31
+  s_88a6ba346d63b2::t_1a4adf114ae839 29-30
+  s_87a02ae582d792::t_ab5207ae951901 7-8
+  s_88a6ba346d63b2::t_064a278180c5d0 21-22
+  s_88a6ba346d63b2::t_851fbc550d398b 25-26
+  s_87a02ae582d792::t_a036ea0f0a2b16 3
+  s_88a6ba346d63b2::t_6de8f301ba516c 27-28
+  s_87a02ae582d792::t_d5cc36cc4d16f9 6
+  s_88a6ba346d63b2::t_aab2a1b4841c0b 17-18
+  s_88a6ba346d63b2::t_72614e6a2fffe5 13-14
+  s_88a6ba346d63b2::t_e608527d5f5070 23-24
+  s_88a6ba346d63b2::t_a76b74bb781b51 15-16
+  s_88a6ba346d63b2::t_5e738e32b70cf6 9-10
+  s_87a02ae582d792::t_ca0512f5147a1a 4-5
+  s_88a6ba346d63b2::t_557505e9d2cefe 19-20
+docs/results/J210-USB-HOST-266.md
+  s_87a02ae582d792::t_e74b091d6b0356 1-12,14-41
+  s_2639b4b5ec8409::t_608711970d53e3 13
+tools/launch/dispatch
+  s_87a02ae582d792::t_6e35f7400fe5e0 33-35
+  s_87a02ae582d792::t_c38daa96282961 7
+docs/results/J210-USB-HOST-247.md
+  s_88a6ba346d63b2::t_e5398b58dec8a0 1-42
+TASKS.md
+  s_87a02ae582d792::t_e3d619b2ed5839 153
+  s_88a6ba346d63b2::t_883437a90619a7 11-12
+  s_87a02ae582d792::t_f84df600e6602d 4-5
+  s_88a6ba346d63b2::t_6741abaa85975a 13-14
+  s_88a6ba346d63b2::t_55614b2a17389d 23-24
+  s_88a6ba346d63b2::t_ae33bf3f74a221 27-28
+  s_87a02ae582d792::t_53fd24cf01ba5b 7-8
+  s_88a6ba346d63b2::t_6bf606480dd2ca 19-20
+  s_87a02ae582d792::t_fe0e7139b97dfd 3
+  s_87a02ae582d792::t_8b952b26aca4e3 6
+  s_88a6ba346d63b2::t_dcd2198e196160 9-10
+  s_88a6ba346d63b2::t_ef7870c35d5255 29-30
+  s_88a6ba346d63b2::t_bd4ace79c11a9d 31
+  s_88a6ba346d63b2::t_be68801a54bf43 32
+  s_87a02ae582d792::t_4d8dff61ac9a64 155
+  s_88a6ba346d63b2::t_c54a6a3110ee50 25-26
+  s_88a6ba346d63b2::t_6d3bb3b456c530 17-18
+  s_88a6ba346d63b2::t_7a9782e80e2b98 21-22
+  s_88a6ba346d63b2::t_aa386f5773b4a4 15-16
+docs/results/J210-USB-HOST-252.md
+  s_88a6ba346d63b2::t_4f02e446224544 1-36
+tools/peripherals/j210-i2c3-enable.Makefile
+  s_88a6ba346d63b2::t_8d22317bba478a 1-8
+STATUS.md
+  s_87a02ae582d792::t_18358fdd1911b7 4-5
+  s_88a6ba346d63b2::t_3181c4dec985e3 32
+  s_87a02ae582d792::t_bd2cf07d18b900 7-8
+  s_88a6ba346d63b2::t_f15cf08d6389a7 31
+  s_88a6ba346d63b2::t_df8c41019f3c31 27-28
+  s_88a6ba346d63b2::t_476c428377c305 29-30
+  s_88a6ba346d63b2::t_368abc993c4a6e 11-12
+  s_88a6ba346d63b2::t_af9729728dc5af 15-16
+  s_88a6ba346d63b2::t_5970396c0748da 25-26
+  s_87a02ae582d792::t_9a91fe5497a853 148
+  s_88a6ba346d63b2::t_bbe9288a3440ec 9-10
+  s_88a6ba346d63b2::t_809f62859d88ee 21-22
+  s_88a6ba346d63b2::t_4e8d55ea0f57fe 23-24
+  s_88a6ba346d63b2::t_9e181d6d6bc08b 13-14
+  s_87a02ae582d792::t_de6f104d49b478 3
+  s_87a02ae582d792::t_cabf14bcf77a48 6
+  s_88a6ba346d63b2::t_ca32ca242981a9 17-18
+  s_87a02ae582d792::t_31ca8ee5f434f8 150
+  s_88a6ba346d63b2::t_34c794b42ea052 19-20
+docs/results/J210-USB-HOST-251.md
+  s_88a6ba346d63b2::t_cf2ed297fe09bc 1-34
+docs/results/J210-USB-HOST-250.md
+  s_88a6ba346d63b2::t_13d7248ef1393d 1-37
+tools/launch/test.sh
+  s_87a02ae582d792::t_8bfa7b2f7ca65c 126-127,134-136
+  s_87a02ae582d792::t_f8c6f9bc14dbb7 137
+tools/peripherals/j210-usb-host.Makefile
+  s_88a6ba346d63b2::t_6a5ea136e9061f 1-8
+tools/peripherals/j210-smc-vbus.c
+  s_88a6ba346d63b2::t_ae4b8e9e787ab3 39-40
+  s_88a6ba346d63b2::t_dcd939e945bd00 1-38,41-64
+tools/peripherals/j210-smc-vbus.Makefile
+  s_88a6ba346d63b2::t_9b558bc17b808b 1-8
+docs/results/J210-USB-HOST-244.md
+  s_88a6ba346d63b2::t_e4cb588d9b7f2e 1-43
+tools/peripherals/j210-acc-pwr.c
+  s_88a6ba346d63b2::t_c9398e679f8a62 1-23,26-34,37-48,50-55,58-59,62-95,98-109,121-213
+  s_88a6ba346d63b2::t_af8aa4af57e222 49,56-57,60-61
+  s_88a6ba346d63b2::t_b8f04433375860 96-97
+  s_88a6ba346d63b2::t_9637a1e446537e 24-25
+  s_88a6ba346d63b2::t_7cdaadc9ab6086 35-36
+  s_88a6ba346d63b2::t_31da3d82e114b8 110-120
+docs/results/J210-USB-HOST-253.md
+  s_88a6ba346d63b2::t_dc2968954e2ba3 1-39
+tools/peripherals/j210-uart7-enable.Makefile
+  s_87a02ae582d792::t_790f4155d9f2d7 1-8
+docs/results/J210-USB-HOST-249.md
+  s_88a6ba346d63b2::t_14299929f90e1c 1-43
+tools/peripherals/j210-uart7-enable.c
+  s_87a02ae582d792::t_4ca35bd04a8cce 1-209
+docs/results/J210-USB-HOST-243.md
+  s_88a6ba346d63b2::t_11a57c73bcac14 1-51
+docs/results/J210-USB-HOST-265.md
+  s_87a02ae582d792::t_7958a14602f861 1-13,15-21,23,26-27,29-33,35-60
+  s_2639b4b5ec8409::t_608711970d53e3 14,22,24-25,28,34
+tools/peripherals/j210-tristar-read.py
+  s_88a6ba346d63b2::t_f5b6435749e42e 1-31,44-85
+  s_88a6ba346d63b2::t_e11ca76ec06af2 32-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "cc3301e11b9b844723be2e51be7d238fb5f51c63",
+  "prompts": {},
+  "sessions": {
+    "s_2639b4b5ec8409": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2a0d6-8226-72f1-9a61-6d9382173eba",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_87a02ae582d792": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "2dcec6e9-5826-4772-bdd1-e825760d4034",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    },
+    "s_88a6ba346d63b2": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "131d80b6-1ace-4005-bbe6-87b656bd2f75",
+        "model": "default"
+      },
+      "human_author": "cairongquan <cairq@tongbaninfo.com>"
+    }
+  }
+}
