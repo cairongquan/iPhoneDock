@@ -48,17 +48,48 @@ class Desktop(unittest.TestCase):
         finally:
             desktop.WIFI=old
 
+    @patch('desktop.preflight')
+    @patch('desktop.connect_desktop',return_value=['ssh'])
+    @patch('desktop.subprocess.run',return_value=CompletedProcess([],0,b'{}'))
+    @patch('builtins.print')
+    def test_read_only(self,output,command,connect,preflight):
+        self.assertEqual(desktop.main('host-status'),0)
+        connect.assert_called_once_with(False)
+        self.assertEqual(command.call_count,1)
+        self.assertEqual(command.call_args.args[0],['ssh','python3 -B - --once'])
+
+    @patch('desktop.password_bytes')
+    @patch('desktop.try_wifi')
+    @patch('desktop.subprocess.run')
+    def test_host_requires_wireless(self,command,wifi,password):
+        wifi.return_value=None
+        with self.assertRaises(SystemExit):desktop.enable_usb_host()
+        command.assert_not_called()
+        wifi.return_value=['ssh']
+        command.return_value=CompletedProcess([],1)
+        with self.assertRaises(SystemExit):desktop.enable_usb_host()
+        password.assert_not_called()
+
+    @patch('desktop.try_wifi',return_value=['ssh','wifi'])
     @patch('builtins.print')
     @patch('desktop.password_bytes',return_value=b'x\n')
     @patch('desktop.subprocess.run')
-    def test_host_already(self,command,password,output):
-        command.side_effect=[
-            CompletedProcess([],0),
-            CompletedProcess([],0,b'role=host dwc2_bound=0 hosts=11\n'),
-        ]
-        desktop.enable_usb_host(['ssh'])
-        self.assertIn('已是 host',str(output.call_args_list))
-        self.assertEqual(command.call_count,2)
+    def test_host_already_and_switch(self,command,password,output,wifi):
+        def ok(**data):return CompletedProcess([],0,json.dumps(data).encode())
+        host=ok(status='role=host dwc2_bound=0 hosts=11',hosts=2,ports=['not attached']*2,
+                downstream=0,interfaces=[],accessory_request='unknown')
+        command.side_effect=[ok(),host]
+        desktop.enable_usb_host()
+        password.assert_not_called()
+        self.assertIn('未测电压',str(output.call_args_list))
+        command.side_effect=[ok(),ok(status='unavailable'),ok(),ok(status='role=device'),ok(),host]
+        desktop.enable_usb_host()
+        for call in command.call_args_list:
+            self.assertEqual(call.args[0][:2],['ssh','wifi'])
+            self.assertNotIn('rLD6',call.args[0][-1])
+        command.side_effect=[ok(),ok(status='role=host dwc2_bound=0 hosts=10',hosts=1)]
+        with self.assertRaises(SystemExit):desktop.enable_usb_host()
+        password.assert_called_once()
 
     @patch('desktop.time.sleep')
     @patch('desktop.subprocess.run')

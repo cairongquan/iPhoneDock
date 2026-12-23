@@ -14,6 +14,34 @@ class Host(unittest.TestCase):
             for a,b in [(0,0),(128,192),(-1,-1)]:
                 self.assertEqual(classify(a,b,data),'unstable-or-absent')
 
+    def test_port_power_and_topology(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t)
+            devices=root/'bus/usb/devices'
+            devices.mkdir(parents=True)
+            host=root/'239200000.ehci'
+            port=host/'usb1/1-0:1.0/usb1-port1'
+            port.mkdir(parents=True)
+            (port/'state').write_text('not attached')
+            (devices/'1-0:1.0').symlink_to(port.parent)
+            (devices/'usb1').symlink_to(port.parent.parent)
+            (port.parent.parent/'bDeviceClass').write_text('09')
+            state=m['snapshot'](root)
+            self.assertEqual(state['ports'],['not attached'])
+            self.assertEqual(state['downstream'],0)
+            self.assertEqual(state['accessory_request'],'unknown')
+            control=root/'kernel/j210_acc_pwr/control'
+            control.parent.mkdir(parents=True)
+            control.write_text('on=1 bm3=1')
+            for base,name in [(host,'1-1'),(host,'1-1.2'),(root,'3-1')]:
+                entry=base/name
+                entry.mkdir()
+                (entry/'bDeviceClass').write_text('09')
+                (devices/name).symlink_to(entry)
+            state=m['snapshot'](root)
+            self.assertEqual(state['downstream'],2)
+            self.assertEqual(state['accessory_request'],'1')
+
     def test_usb_scope(self):
         with tempfile.TemporaryDirectory() as t:
             root=Path(t)

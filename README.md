@@ -1,5 +1,7 @@
 # iPhoneDock
 
+[第 267 轮 · USB Host 分层检查](docs/results/J210-USB-HOST-267.md) · 桌面切换前验证 Wi-Fi SSH。先在已上线的 J210 上用 Mac 运行 `/usr/bin/python3 -B tools/full/desktop.py host-status`。附件供电待确认，根端口未见下游连接。复核 `node tools/check.mjs`、`git diff --check`、`/usr/bin/python3 -B tools/peripherals/test_host_observe.py`。
+
 [第 266 轮 · 灯不亮，只读核对 Host](docs/results/J210-USB-HOST-266.md) · 当前仍是 host。Linux 启动标识未变。附件供电模块未加载，灯不亮。复核 `node tools/check.mjs`、`git diff --check`。
 
 [第 258 轮 · 连续主机路径与 uart7](docs/results/J210-USB-HOST-258.md) · 连续主机、PHY、ID 握手和 uart7 ACK 都做过后，USB 仍只有根集线器。当时仍是 host、`0x1a`/`0x03`、`status=0xe3`。复核 `node tools/check.mjs`、`git diff --check`。
@@ -42,7 +44,7 @@
 
 [内屏 GLX 与 Firefox 兼容说明](docs/results/J210-GLX-233.md) · 第 233 轮实验使用 XRender 合成与 A12 GLX 输出，项目浏览器使用 WebGL 1，内放仍未通。
 
-日常桌面用 `./iphonedock.sh desktop`，沿用原引导准备，运行中直接连接，不跑整机压力测试。USB 网卡不可用时走本机忽略目录中的 Wi-Fi SSH，桌面检查后进入 USB Host。应用 GL 已验证 A12，内放未通。[使用说明和限制](docs/results/J210-DESKTOP-232.md)
+日常桌面用 `./iphonedock.sh desktop`，沿用原引导准备，运行中直接连接，不跑整机压力测试。USB 网卡不可用时走本机忽略目录中的 Wi-Fi SSH，桌面检查和 Wi-Fi 返回路由验证通过后进入 USB Host。应用 GL 已验证 A12，内放未通。[使用说明和限制](docs/results/J210-DESKTOP-232.md)
 
 [第 223 轮 OpenCode 命令入口](docs/results/J210-OPENCODE-PATH-223.md) · 桌面终端已能找到 `opencode`。登录未测。
 

@@ -1,6 +1,7 @@
 """Host-side J210 daily startup. No test bundle, playback or interactive prompts."""
 import json
 import os
+import shlex
 from pathlib import Path
 import subprocess
 import sys
@@ -58,7 +59,7 @@ def password_bytes():
     path=run.install/'password'
     if not path.is_file():
         raise SystemExit('缺少本机 sudo 口令文件，未切换 USB Host。')
-    data=path.read_bytes().splitlines()[0]+b'\n'
+    data=path.read_bytes().partition(b'\n')[0].rstrip(b'\r')+b'\n'
     if not data.strip():
         raise SystemExit('本机 sudo 口令为空，未切换 USB Host。')
     return data
@@ -124,36 +125,56 @@ def reachable():
     return 0 if try_usb() or try_wifi() else 1
 
 
-def enable_usb_host(ssh):
+def host_snapshot(ssh):
+    source=Path('tools/peripherals/host-observe.py').read_bytes()
+    result=subprocess.run(ssh+['python3 -B - --once'],input=source,capture_output=True,
+                          check=True,timeout=8)
+    return json.loads(result.stdout)
+
+
+def show_host(info):
+    fields=info['status'].split()
+    if not {'role=host','dwc2_bound=0','hosts=11'}.issubset(fields) or info['hosts']!=2:
+        raise SystemExit('USB Host 绑定未确认，请经 Wi-Fi 复核控制器。')
+    request={'1':'已请求开启','0':'未请求开启'}.get(info['accessory_request'],'未知或模块未加载')
+    print('USB Host · EHCI/OHCI 已绑定，附件供电',request,'（未测电压）')
+    print('根端口',info['ports'],'下游 USB 设备数',info['downstream'],'接口',info['interfaces'])
+
+
+def enable_usb_host():
+    ssh=try_wifi()
+    if not ssh:
+        raise SystemExit('Wi-Fi SSH 不可用，保留 USB 网卡，未切换 Host。')
+    # Confirm that this SSH session actually terminates on a wireless address.
+    verify="""set -- $SSH_CONNECTION
+        test "$#" = 4 || exit 1
+        for dev in /sys/class/net/*; do
+            test -e "$dev/phy80211" || continue
+            ip route get "$1" from "$3" | awk '{for(i=1;i<NF;i++) if($i=="dev") print $(i+1)}' | grep -Fxq "${dev##*/}" || continue
+            ip -o addr show dev "${dev##*/}" | awk '{print $4}' | cut -d/ -f1 | grep -Fxq "$3" && exit 0
+        done
+        exit 1"""
+    if subprocess.run(ssh+[verify],capture_output=True,timeout=8).returncode:
+        raise SystemExit('未确认 SSH 走无线接口，未切换 Host。')
+    info=host_snapshot(ssh)
+    if 'role=host' in info['status'].split():
+        show_host(info)
+        return
     if not SWITCH.is_file():
         raise SystemExit('缺少 USB Host 切换脚本，未切换。')
     password=password_bytes()
-    def sudo(cmd,data=b'',limit=20):
-        result=subprocess.run(ssh+["sudo -S -p '' "+cmd],input=password+data,
-                              capture_output=True,timeout=limit)
+    def sudo(cmd):
+        result=subprocess.run(ssh+["sudo -kS -p '' "+cmd],input=password,
+                              capture_output=True,timeout=25)
         if result.returncode:
-            err=(result.stderr or result.stdout).decode()[-400:].strip()
-            raise SystemExit('USB Host 切换失败：'+(err or cmd))
-        return result.stdout.decode()
-    loaded=subprocess.run(ssh+['test -r /sys/kernel/j210_usb_host/role'],
-                          capture_output=True,timeout=8)
-    if loaded.returncode:
-        exists=subprocess.run(ssh+['test -f '+HOST_KO],capture_output=True,timeout=8)
-        if exists.returncode:
-            raise SystemExit('设备上没有 j210-usb-host.ko，未切换 USB Host。')
+            raise SystemExit('USB Host 切换失败，请经 Wi-Fi 复核角色。')
+    if info['status']=='unavailable':
         sudo('insmod '+HOST_KO)
-    status=subprocess.run(ssh+['cat /sys/kernel/j210_usb_host/status'],
-                          capture_output=True,timeout=8)
-    text=status.stdout.decode()
-    if 'role=host' in text:
-        print('USB Host · 已是 host')
-        if text.strip():
-            print(text.strip())
-        return
-    out=sudo('python3 -B - host',SWITCH.read_bytes(),25)
-    print('USB Host · 已切换')
-    if out.strip():
-        print(out.strip())
+        info=host_snapshot(ssh)
+    if 'role=device' not in info['status'].split():
+        raise SystemExit('USB 角色不明，未解绑 DWC2。')
+    sudo('python3 -B -c '+shlex.quote(SWITCH.read_text())+' host')
+    show_host(host_snapshot(ssh))
 
 
 def inspect(ssh,cold):
@@ -198,6 +219,9 @@ def main(mode):
     preflight()
     if mode=='check':
         return 0
+    if mode=='host-status':
+        print(json.dumps(host_snapshot(connect_desktop(False)),sort_keys=True))
+        return 0
     if mode=='reachable':
         return reachable()
     os.umask(0o077)
@@ -217,12 +241,13 @@ def main(mode):
         json.dump(data,tmp)
     Path(tmp.name).replace(path)
     rc=describe(data)
-    enable_usb_host(ssh)
+    if not rc:
+        enable_usb_host()
     return rc
 
 
 if __name__=='__main__':
-    if sys.argv[1:] not in (['boot'],['online'],['check'],['reachable'],['off'],['xpresent'],['direct']):
+    if sys.argv[1:] not in (['boot'],['online'],['check'],['reachable'],['host-status'],['off'],['xpresent'],['direct']):
         raise SystemExit(2)
     try:
         sys.exit(main(sys.argv[1]))
